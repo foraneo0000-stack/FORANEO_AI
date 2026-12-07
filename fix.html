@@ -43,7 +43,6 @@ select{padding:8px;border-radius:20px;border:1px solid #dbe4ff;font-weight:bold;
 <div style="font-weight:bold;color:#2b7cff;margin-top:6px">FORANEO_AI • FOREGO</div>
 <div style="font-size:12px;color:#666">Created by FORANEO (PTY) LTD • FORANEO NET (MODERN LIFE, AIs)</div>
 
-<!-- NEW: LANGUAGE + MODE -->
 <div style="margin:10px auto;max-width:500px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
 <select id="langSelect" onchange="setLang(this.value)">
 <option value="auto">🌍 Auto - Detect Language</option>
@@ -110,7 +109,6 @@ select{padding:8px;border-radius:20px;border:1px solid #dbe4ff;font-weight:bold;
 </div>
 <div class="small">FORANEO_AI • Created by FORANEO (PTY) LTD • FORANEO NET (MODERN LIFE, AIs) • FOREGO</div>
 
-<!-- BUSINESS DATA MODAL -->
 <div id="bizModal" class="modal"><div>
 <h3>🏢 My Business - FORANEO_AI will read this</h3>
 <p style="font-size:13px;color:#666">Fill this once. When customers chat, AI will use YOUR real prices & services.</p>
@@ -158,7 +156,6 @@ function handleFile(input){ let f=input.files[0]; if(!f) return; pendingFileType
 function startVoice(){ if(!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)){ alert("Voice not supported on this phone, please type."); return; } let Rec=window.SpeechRecognition || window.webkitSpeechRecognition; let r=new Rec(); r.lang="en-ZA"; r.onresult=function(e){ document.getElementById('userInput').value=e.results[0][0].transcript; sendMsg(); }; r.start(); addMsg("ai","🎤 Listening... speak now."); }
 function sleep(ms){ return new Promise(function(res){ setTimeout(res, ms); }); }
 
-// NEW: QUICK ACTIONS
 function quickAction(type){
   let inp=document.getElementById('userInput');
   if(type==='logo'){ let idea=prompt("What logo / poster do you want? e.g. Logo for FORANEO_AI, blue and white, modern"); if(!idea) return; makeImage(idea); return; }
@@ -169,19 +166,15 @@ function quickAction(type){
   if(type==='school'){ setMode('school'); inp.value="Explain this school work step-by-step like a teacher: "; inp.focus(); return; }
 }
 
-// NEW: IMAGE GENERATION - LOGO / POSTER / DESIGN
 function makeImage(promptText){
   addMsg("me","🎨 Make image: "+promptText);
   let thinking=addMsg("ai","🎨 Creating your design... please wait...");
-  // Free image generator - works without key
   let url="https://image.pollinations.ai/prompt/"+encodeURIComponent(promptText+", high quality, professional design, clean, modern")+ "?width=1024&height=1024&seed="+Math.floor(Math.random()*99999)+"&nologo=true";
   thinking.textContent="";
   let html="🎨 Here is your design for: <b>"+promptText+"</b><br><img src='"+url+"'><br>Tap and hold the image to save it. Want another style? Type: Make it red / make it simpler / add text FORANEO";
-  // Replace text node with html
   thinking.innerHTML=html;
 }
 
-// NEW: BUILD SYSTEM PROMPT FROM MODE + LANGUAGE + BUSINESS
 function buildSystemPrompt(userText){
   let b=getBiz();
   let bizText = b.name ? "\nBUSINESS DATA (USE THIS - THIS IS THE TRUTH FOR THIS BUSINESS):\nBusiness: "+b.name+"\nWhatsApp: "+b.phone+"\nLocation: "+b.location+"\nServices/Prices: "+b.services+"\nHours/Payment: "+b.hours+"\nIf customer wants to buy/book, collect their name + what they want, then tell them to tap WhatsApp button to contact owner. Never invent prices - use above. If not in list, say 'Let me check with owner'." : "\nNo business data saved yet. If user wants to sell, ask them to tap My Business Data.";
@@ -201,14 +194,9 @@ async function sendMsg(){
   if(!text && !pendingFile) return;
   if(isTrying){ addMsg("ai","⏳ I'm already trying, please wait..."); return; }
 
-  // If user asks for image/logo in chat, make image directly
   let low=text.toLowerCase();
   if(low.includes("make logo")||low.includes("make poster")||low.includes("make image")||low.includes("create logo")||low.includes("design a logo")||low.startsWith("generate image")){
     makeImage(text); input.value=""; return;
-  }
-  // If user asks to translate
-  if(low.startsWith("translate")){
-    // let AI handle it, but force translate mode for this one message
   }
 
   let key=getKey();
@@ -222,21 +210,21 @@ async function sendMsg(){
     if(pendingFile && pendingFileType.indexOf("image/")===0){
       let base64Data=pendingFile.split(",")[1];
       parts.push({inline_data:{mime_type:pendingFileType, data:base64Data}});
-      // Add edit instruction if user said edit
       if(low.includes("edit")||low.includes("change")||low.includes("make background")||low.includes("remove")){
         parts[0].text += "\nUser uploaded an image and wants it edited. Describe exactly how the edited image should look, colours, background, text, so it can be recreated. Be very specific.";
       }
     }
     pendingFile=null;
-    let models=["gemini-2.0-flash","gemini-1.5-flash","gemini-2.0-flash-lite","gemini-1.5-flash-8b"];
+    // ONLY GEMINI 3.8-FLASH - NO OTHER MODEL
+    let models=["gemini-3.8-flash"];
     let deadModels={};
     let attempt=0;
     while(true){
       attempt++;
       let model=null;
       for(let i=0;i<models.length;i++){ if(!deadModels[models[i]]){ model=models[i]; break; } }
-      if(!model){ thinking.textContent="❌ All models used up their free quota today.\n\nFIX: 1) Create NEW key with DIFFERENT Gmail at aistudio.google.com/apikey 2) Paste new key, Save Key 3) Try again. OR wait tomorrow."; break; }
-      thinking.textContent="Thinking... Trying "+model+" (try "+attempt+")...";
+      if(!model){ thinking.textContent="❌ gemini-3.8-flash quota finished today.\n\nFIX: 1) Create NEW key with DIFFERENT Gmail at aistudio.google.com/apikey 2) Paste new key, Save Key 3) Try Hi again. OR wait tomorrow - quota resets every 24h."; break; }
+      thinking.textContent="Thinking... Trying "+model+" (try "+attempt+") - will NOT give up...";
       try{
         let url="https://generativelanguage.googleapis.com/v1beta/models/"+model+":generateContent?key="+key;
         let res=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:parts}]})});
@@ -244,21 +232,21 @@ async function sendMsg(){
         if(data.error){
           let msg=data.error.message || "";
           if(msg.indexOf("API key not valid")>-1 || msg.indexOf("API_KEY_INVALID")>-1){ thinking.textContent="❌ Your key is wrong. Get NEW key at aistudio.google.com/apikey"; break; }
-          if(msg.indexOf("quota")>-1 || msg.indexOf("Quota")>-1 || msg.indexOf("exceeded")>-1 || msg.indexOf("429")>-1){ thinking.textContent="⏳ "+model+" quota finished. Jumping to next model..."; deadModels[model]=true; await sleep(2000); continue; }
-          if(msg.indexOf("high demand")>-1 || msg.indexOf("overloaded")>-1 || msg.indexOf("503")>-1){ thinking.textContent="⏳ "+model+" busy, waiting 5 sec..."; await sleep(5000); continue; }
-          thinking.textContent="⏳ "+model+" error: "+msg+" - trying next..."; deadModels[model]=true; await sleep(2000); continue;
+          if(msg.indexOf("quota")>-1 || msg.indexOf("Quota")>-1 || msg.indexOf("exceeded")>-1 || msg.indexOf("429")>-1){ thinking.textContent="❌ gemini-3.8-flash quota finished today.\n\nFIX: 1) Create NEW key with DIFFERENT Gmail at aistudio.google.com/apikey 2) Paste new key, Save Key 3) Try Hi again. OR wait tomorrow."; break; }
+          if(msg.indexOf("high demand")>-1 || msg.indexOf("overloaded")>-1 || msg.indexOf("503")>-1){ thinking.textContent="⏳ gemini-3.8-flash busy, waiting 5 sec and trying again... (try "+attempt+")"; await sleep(5000); continue; }
+          thinking.textContent="⏳ gemini-3.8-flash error: "+msg+" - trying again...";
+          await sleep(3000);
+          continue;
         }
         let reply=(data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text) || "";
         if(reply){
           thinking.textContent=reply;
-          // CUSTOMER MODE: Add WhatsApp button to send lead to owner
           let b=getBiz();
           if(currentMode==='customer' && b.phone){
             let waMsg=encodeURIComponent("Hi "+(b.name||"")+", I am interested in: "+text+" - My name is: ");
             let div=document.createElement('div');
             div.innerHTML="<br><a class='leadbtn' target='_blank' href='https://wa.me/"+b.phone+"?text="+waMsg+"'>💬 Send to Owner on WhatsApp</a><br><span style='font-size:12px;color:#666'>Tap to send this to the business owner</span>";
             thinking.appendChild(div);
-            // Save lead locally
             let leads=JSON.parse(localStorage.getItem('foraneo_leads')||"[]");
             leads.push({date:new Date().toISOString(), msg:text, biz:b.name});
             localStorage.setItem('foraneo_leads', JSON.stringify(leads));
@@ -266,7 +254,7 @@ async function sendMsg(){
           break;
         }
         thinking.textContent="⏳ Empty reply, trying again..."; await sleep(3000);
-      }catch(e){ thinking.textContent="⏳ Internet glitch - trying again in 5 sec..."; await sleep(5000); }
+      }catch(e){ thinking.textContent="⏳ Internet glitch - trying again in 5 sec... (try "+attempt+")"; await sleep(5000); }
     }
   }catch(e){ thinking.textContent="Error: "+e.message; }
   isTrying=false;
@@ -282,7 +270,6 @@ window.onload=function(){
 };
 </script>
 <script>
-// FORANEO V2 - VOICE NOTE + VOICE CALL + VIDEO CALL - AI RESPONDS + SPEAKS BACK (kept from your original)
 (function(){
   document.querySelectorAll('button').forEach(function(b){ if(b.textContent.trim()==='🎤'){ b.remove(); } });
   function getInput(){ return document.querySelector('#userInput'); }
