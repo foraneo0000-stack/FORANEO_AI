@@ -40,7 +40,7 @@ select{padding:8px;border-radius:20px;border:1px solid #dbe4ff;font-weight:bold;
 
 <div class="top">
 <img class="logo" src="https://via.placeholder.com/300x150?text=foraneo+(Pty)+Ltd" alt="foraneo">
-<div style="font-weight:bold;color:#2b7cff;margin-top:6px">FORANEO_AI • FOREGO • Powered by LLAMA 🦙</div>
+<div style="font-weight:bold;color:#2b7cff;margin-top:6px">FORANEO_AI • FOREGO • Powered by GPT-OSS ⚡</div>
 <div style="font-size:12px;color:#666">Created by FORANEO (PTY) LTD • FORANEO NET (MODERN LIFE, AIs)</div>
 
 <div style="margin:10px auto;max-width:500px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
@@ -78,10 +78,10 @@ select{padding:8px;border-radius:20px;border:1px solid #dbe4ff;font-weight:bold;
 <button id="logoutBtn" style="display:none;background:#ff4444;color:#fff;border:0" onclick="logout()">Logout</button>
 </div>
 <div class="keybox">
-<input id="apiKey" type="password" placeholder="Paste your LLAMA (Groq) Key here - starts with gsk_">
+<input id="apiKey" type="password" placeholder="Paste your Groq Key here - starts with gsk_">
 <button onclick="saveKey()">Save Key</button>
 </div>
-<div style="font-size:12px;color:#666;max-width:500px;margin:0 auto">Each person uses their OWN key. Your key stays in YOUR phone only. Get FREE Llama key at console.groq.com/keys</div>
+<div style="font-size:12px;color:#666;max-width:500px;margin:0 auto">Each person uses their OWN key. Your key stays in YOUR phone only. Get FREE key at console.groq.com/keys</div>
 </div>
 
 <div id="chat"></div>
@@ -107,7 +107,7 @@ select{padding:8px;border-radius:20px;border:1px solid #dbe4ff;font-weight:bold;
 <input id="userInput" placeholder="Ask FORANEO_AI anything..." onkeydown="if(event.key==='Enter') sendMsg()">
 <button type="button" onclick="sendMsg()">➤</button>
 </div>
-<div class="small">FORANEO_AI • Powered by LLAMA 🦙 • Created by FORANEO (PTY) LTD • FORANEO NET (MODERN LIFE, AIs) • FOREGO</div>
+<div class="small">FORANEO_AI • Powered by GPT-OSS ⚡ • Created by FORANEO (PTY) LTD • FORANEO NET (MODERN LIFE, AIs) • FOREGO</div>
 
 <div id="bizModal" class="modal"><div>
 <h3>🏢 My Business - FORANEO_AI will read this</h3>
@@ -131,6 +131,22 @@ let currentMode = localStorage.getItem('foraneo_mode')||'general';
 function getKey(){ return (localStorage.getItem('foraneo_key') || "").trim(); }
 function getUser(){ try{ let u=JSON.parse(localStorage.getItem('foraneo_user')||"null"); if(u && !u.name) u.name = u.email ? u.email.split('@')[0] : "Friend"; return u; }catch(e){ return null; } }
 function getBiz(){ try{ return JSON.parse(localStorage.getItem('foraneo_biz')||"{}"); }catch(e){ return {}; } }
+// CLEAN TEXT - removes **, ##, <br>, markdown so it looks like WhatsApp
+function cleanText(t){
+  if(!t) return "";
+  let s = t;
+  s = s.replace(/<br\s*\/?>/gi, "\n");
+  s = s.replace(/<\/?[^>]+>/g, "");
+  s = s.replace(/\*\*\*/g, "");
+  s = s.replace(/\*\*/g, "");
+  s = s.replace(/__/g, "");
+  s = s.replace(/^#{1,6}\s*/gm, "");
+  s = s.replace(/^\s*[-*]\s+/gm, "• ");
+  s = s.replace(/`{1,3}/g, "");
+  s = s.replace(/\[([^\]]+)\]\([^\)]+\)/g, "$1");
+  s = s.replace(/\n{3,}/g, "\n\n");
+  return s.trim();
+}
 function setLang(v){ currentLang=v; localStorage.setItem('foraneo_lang',v); addMsg("ai","🌍 Language set to: "+v+" - I will now answer in that language."); }
 function setMode(v){ currentMode=v; localStorage.setItem('foraneo_mode',v); document.getElementById('modeSelect').value=v; addMsg("ai","Mode changed to: "+v+" ✅"); }
 function openBusiness(){ let b=getBiz(); document.getElementById('bizName').value=b.name||""; document.getElementById('bizPhone').value=b.phone||""; document.getElementById('bizLocation').value=b.location||""; document.getElementById('bizServices').value=b.services||""; document.getElementById('bizHours').value=b.hours||""; document.getElementById('bizModal').style.display='flex'; }
@@ -148,10 +164,10 @@ function showVoiceNote(){ alert("Voice Note: Tap mic below, speak, then Send.");
 function showVoiceCall(){ alert("Voice Call: Coming soon in FORANEO_AI"); }
 function showVideoCall(){ alert("Video Call: Coming soon in FORANEO_AI"); }
 function showVideoMaker(){ alert("Video maker: Type what video you want and Send."); }
-function saveKey(){ let k=document.getElementById('apiKey').value.trim(); if(!k){ alert("Paste your key first"); return; } localStorage.setItem('foraneo_key', k); addMsg("ai", "🦙 Llama Key saved! Length: " + k.length + " — Now type Hi and Send. If key starts with gsk_ it is correct."); }
-function addMsg(who, text){ let c=document.getElementById('chat'); let d=document.createElement('div'); d.className="msg "+(who==="me"?"me":"ai"); d.textContent=text; c.appendChild(d); c.scrollTop=c.scrollHeight; return d; }
-function showHelp(){ addMsg("ai","📚 What FORANEO_AI can do - NOW POWERED BY LLAMA 🦙\n\n• Translate - choose language at top, I answer in that language\n• Read Business Data - tap My Business, fill your prices, I answer customers with YOUR info\n• Talk to Customers - use Customer Mode, I sell for you and send them to your WhatsApp\n• Work Faster - Email, Quote, CV, Business Plan\n• Design - Make Logo / Poster, Edit Pictures\n• School - Explain homework step-by-step\n• Code, Jokes, Stories, Plans, etc.\n\nBrain: Llama + Qwen + GPT-OSS + Kimi (via Groq) - 5 brains, auto-switch\nCreated by FORANEO (PTY) LTD • FOREGO"); }
-function handleFile(input){ let f=input.files[0]; if(!f) return; pendingFileType=f.type; let reader=new FileReader(); reader.onload=function(e){ pendingFile=e.target.result; addMsg("me","📎 Uploaded: "+f.name+" — Now type what you want me to do with it and Send. NOTE: Llama is text-only, so for images I will describe / help you write about it, not see pixels like Gemini did."); }; if(f.type.indexOf("image/")===0) reader.readAsDataURL(f); else reader.readAsText(f); }
+function saveKey(){ let k=document.getElementById('apiKey').value.trim(); if(!k){ alert("Paste your key first"); return; } localStorage.setItem('foraneo_key', k); addMsg("ai", "⚡ Key saved! Length: " + k.length + " — Now type Hi and Send. If key starts with gsk_ it is correct."); }
+function addMsg(who, text){ let c=document.getElementById('chat'); let d=document.createElement('div'); d.className="msg "+(who==="me"?"me":"ai"); d.textContent=cleanText(text); c.appendChild(d); c.scrollTop=c.scrollHeight; return d; }
+function showHelp(){ addMsg("ai","What FORANEO_AI can do - POWERED BY GPT-OSS\n\nTranslate - choose language at top, I answer in that language\nRead Business Data - tap My Business, fill your prices, I answer customers with YOUR info\nTalk to Customers - use Customer Mode, I sell for you and send them to your WhatsApp\nWork Faster - Email, Quote, CV, Business Plan\nDesign - Make Logo / Poster, Edit Pictures\nSchool - Explain homework step-by-step\nCode, Jokes, Stories, Plans, etc.\n\nBrain: GPT-OSS 120B (via Groq) - Fast & Free\nCreated by FORANEO (PTY) LTD - FOREGO"); }
+function handleFile(input){ let f=input.files[0]; if(!f) return; pendingFileType=f.type; let reader=new FileReader(); reader.onload=function(e){ pendingFile=e.target.result; addMsg("me","📎 Uploaded: "+f.name+" — Now type what you want me to do with it and Send."); }; if(f.type.indexOf("image/")===0) reader.readAsDataURL(f); else reader.readAsText(f); }
 function startVoice(){ if(!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)){ alert("Voice not supported on this phone, please type."); return; } let Rec=window.SpeechRecognition || window.webkitSpeechRecognition; let r=new Rec(); r.lang="en-ZA"; r.onresult=function(e){ document.getElementById('userInput').value=e.results[0][0].transcript; sendMsg(); }; r.start(); addMsg("ai","🎤 Listening... speak now."); }
 function sleep(ms){ return new Promise(function(res){ setTimeout(res, ms); }); }
 
@@ -183,7 +199,7 @@ function buildSystemPrompt(userText){
   if(currentMode==='school') modeText="You are a patient teacher. Explain step-by-step, simple words, give 1 example, then ask a small question to check understanding. Do NOT just give final answer for homework - teach how to get it. Help with maths, English, science, history.";
   if(currentMode==='design') modeText="You are a designer. Give logo ideas, poster text, colours, slogan, and describe image in detail so it can be generated. Ask what style they want.";
   if(currentMode==='translate') modeText="You are a translator. Translate exactly what user gives, keep meaning, give both original + translation if helpful. Do not add extra story.";
-  return "You are FORANEO_AI. Created by FORANEO (PTY) LTD, under FORANEO NET (MODERN LIFE, AIs). Motto is FOREGO. You help everyone. You are powered by Llama.\n"+langText+"\n"+modeText+"\n"+bizText;
+  return "You are FORANEO_AI. Created by FORANEO (PTY) LTD, under FORANEO NET (MODERN LIFE, AIs). Motto is FOREGO. You help everyone. You are powered by GPT-OSS.\nIMPORTANT FORMATTING - ALWAYS FOLLOW: Answer in clean plain text only. NEVER use **, NEVER use ##, NEVER use <br>, NEVER use markdown, NEVER use ---. Use simple paragraphs and bullet points with • only. Write like WhatsApp, clean and easy to read.\n"+langText+"\n"+modeText+"\n"+bizText;
 }
 
 async function sendMsg(){
@@ -198,8 +214,8 @@ async function sendMsg(){
   }
 
   let key=getKey();
-  if(!key){ addMsg("ai","⚠️ Paste your LLAMA key (starts with gsk_) in the white box at the TOP, tap Save Key, then ask again. Get FREE key at console.groq.com/keys"); return; }
-  if(key.indexOf("AIza")===0){ addMsg("ai","⚠️ That is a GEMINI key (AIza...). This version uses LLAMA only. Get FREE Llama key at console.groq.com/keys - it starts with gsk_"); return; }
+  if(!key){ addMsg("ai","⚠️ Paste your Groq key (starts with gsk_) in the white box at the TOP, tap Save Key, then ask again. Get FREE key at console.groq.com/keys"); return; }
+  if(key.indexOf("AIza")===0){ addMsg("ai","⚠️ That is a GEMINI key (AIza...). This version uses GPT-OSS only. Get FREE key at console.groq.com/keys - it starts with gsk_"); return; }
   addMsg("me", text || "Please read this file.");
   input.value="";
   let thinking=addMsg("ai","Thinking...");
@@ -208,33 +224,31 @@ async function sendMsg(){
     let systemPrompt=buildSystemPrompt(text);
     let userContent=text || "Please explain this file.";
     if(pendingFile){
-      if(pendingFileType.indexOf("image/")===0){ userContent += "\n\n[User uploaded an image named file. I cannot see pixels because Llama is text-only. Help them based on their description. Ask what is in the image if needed and give detailed help.]"; }
+      if(pendingFileType.indexOf("image/")===0){ userContent += "\n\n[User uploaded an image. Help them based on their description.]"; }
       else { userContent += "\n\n[File content pasted by user]:\n"+pendingFile.substring(0,8000); }
     }
     pendingFile=null;
-    // NEW BRAIN - 5 MODELS - NO GEMINI AT ALL - FIXED
-    let models=["llama-3.1-8b-instant","qwen/qwen3-32b","openai/gpt-oss-120b","moonshotai/kimi-k2-instruct","meta-llama/llama-4-maverick-17b-128e-instruct"];
+    // ONLY GPT-OSS - THE ONE THAT WORKS - NO OTHER MODELS
+    let models=["openai/gpt-oss-120b"];
     let deadModels={};
     let attempt=0;
     while(true){
       attempt++;
       let model=null;
       for(let i=0;i<models.length;i++){ if(!deadModels[models[i]]){ model=models[i]; break; } }
-      if(!model){ thinking.textContent="❌ All 5 brains are busy right now.\n\nFIX: Wait 1 minute and try Hi again. Groq resets very fast. No need for new key."; break; }
-      thinking.textContent="🦙 Thinking with "+model+" (try "+attempt+"/5)...";
+      if(!model){ thinking.textContent="❌ GPT-OSS brain is busy. Wait 1 minute and try Hi again."; break; }
+      thinking.textContent="⚡ Thinking with GPT-OSS...";
       try{
         let res=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+key},body:JSON.stringify({model:model,messages:[{role:"system",content:systemPrompt},{role:"user",content:userContent}],temperature:0.7,max_tokens:1500})});
         let data=await res.json();
         if(data.error){
           let msg=(data.error.message||"")+" "+(data.error.code||"");
-          if(msg.toLowerCase().indexOf("invalid")>-1 || msg.indexOf("401")>-1){ thinking.textContent="❌ Your Llama key is wrong. Get NEW key at console.groq.com/keys - it must start with gsk_"; break; }
-          if(msg.toLowerCase().indexOf("rate")>-1 || msg.toLowerCase().indexOf("quota")>-1 || msg.toLowerCase().indexOf("429")>-1 || msg.toLowerCase().indexOf("limit")>-1){ thinking.textContent="⏳ "+model+" hit limit. Jumping to next brain..."; deadModels[model]=true; await sleep(1000); continue; }
-          if(msg.toLowerCase().indexOf("model")>-1 && (msg.toLowerCase().indexOf("not")>-1 || msg.toLowerCase().indexOf("decommission")>-1 || msg.toLowerCase().indexOf("deleted")>-1)){ thinking.textContent="⏳ "+model+" not available, jumping to next brain..."; deadModels[model]=true; await sleep(1000); continue; }
-          thinking.textContent="⏳ Error: "+msg+" - trying next brain..."; deadModels[model]=true; await sleep(1000); continue;
+          if(msg.toLowerCase().indexOf("invalid")>-1 || msg.indexOf("401")>-1){ thinking.textContent="❌ Your key is wrong. Get NEW key at console.groq.com/keys - it must start with gsk_"; break; }
+          thinking.textContent="⏳ GPT-OSS busy: "+cleanText(msg)+" - Wait 1 min and try again."; break;
         }
         let reply=(data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || "";
         if(reply){
-          thinking.textContent=reply;
+          thinking.textContent=cleanText(reply);
           let b=getBiz();
           if(currentMode==='customer' && b.phone){
             let waMsg=encodeURIComponent("Hi "+(b.name||"")+", I am interested in: "+text+" - My name is: ");
@@ -247,8 +261,8 @@ async function sendMsg(){
           }
           break;
         }
-        thinking.textContent="⏳ Empty reply, trying next brain..."; deadModels[model]=true; await sleep(1000);
-      }catch(e){ thinking.textContent="⏳ Internet glitch - trying next brain..."; deadModels[model]=true; await sleep(1000); }
+        thinking.textContent="⏳ Empty reply, try again..."; break;
+      }catch(e){ thinking.textContent="⏳ Internet glitch - try again..."; break; }
     }
   }catch(e){ thinking.textContent="Error: "+e.message; }
   isTrying=false;
@@ -259,8 +273,8 @@ window.onload=function(){
   document.getElementById('modeSelect').value=currentMode;
   let k=getKey(); if(k) document.getElementById('apiKey').value=k;
   let u=getUser();
-  if(u) addMsg("ai","👋 Welcome back "+u.name+"! I'm FORANEO_AI - now powered by 5 brains 🦙 (Llama + Qwen + GPT-OSS + Kimi). Paste your Groq key (gsk_) and type Hi!");
-  else addMsg("ai","👋 Hi! I'm FORANEO_AI - now powered by 5 brains 🦙. Created by FORANEO (PTY) LTD, FOREGO. Get FREE key at console.groq.com/keys, paste it above, then ask me anything.");
+  if(u) addMsg("ai","👋 Welcome back "+u.name+"! I'm FORANEO_AI - now powered by GPT-OSS ⚡. Paste your Groq key (gsk_) and type Hi!");
+  else addMsg("ai","👋 Hi! I'm FORANEO_AI - now powered by GPT-OSS ⚡. Created by FORANEO (PTY) LTD, FOREGO. Get FREE key at console.groq.com/keys, paste it above, then ask me anything.");
 };
 </script>
 <script>
