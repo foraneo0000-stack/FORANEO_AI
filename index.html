@@ -150,7 +150,7 @@ function showVideoCall(){ alert("Video Call: Coming soon in FORANEO_AI"); }
 function showVideoMaker(){ alert("Video maker: Type what video you want and Send."); }
 function saveKey(){ let k=document.getElementById('apiKey').value.trim(); if(!k){ alert("Paste your key first"); return; } localStorage.setItem('foraneo_key', k); addMsg("ai", "🦙 Llama Key saved! Length: " + k.length + " — Now type Hi and Send. If key starts with gsk_ it is correct."); }
 function addMsg(who, text){ let c=document.getElementById('chat'); let d=document.createElement('div'); d.className="msg "+(who==="me"?"me":"ai"); d.textContent=text; c.appendChild(d); c.scrollTop=c.scrollHeight; return d; }
-function showHelp(){ addMsg("ai","📚 What FORANEO_AI can do - NOW POWERED BY LLAMA 🦙\n\n• Translate - choose language at top, I answer in that language\n• Read Business Data - tap My Business, fill your prices, I answer customers with YOUR info\n• Talk to Customers - use Customer Mode, I sell for you and send them to your WhatsApp\n• Work Faster - Email, Quote, CV, Business Plan\n• Design - Make Logo / Poster, Edit Pictures\n• School - Explain homework step-by-step\n• Code, Jokes, Stories, Plans, etc.\n\nBrain: Llama 3.3 70B (via Groq) - Fast & Free\nCreated by FORANEO (PTY) LTD • FOREGO"); }
+function showHelp(){ addMsg("ai","📚 What FORANEO_AI can do - NOW POWERED BY LLAMA 🦙\n\n• Translate - choose language at top, I answer in that language\n• Read Business Data - tap My Business, fill your prices, I answer customers with YOUR info\n• Talk to Customers - use Customer Mode, I sell for you and send them to your WhatsApp\n• Work Faster - Email, Quote, CV, Business Plan\n• Design - Make Logo / Poster, Edit Pictures\n• School - Explain homework step-by-step\n• Code, Jokes, Stories, Plans, etc.\n\nBrain: Llama + Qwen + GPT-OSS + Kimi (via Groq) - 5 brains, auto-switch\nCreated by FORANEO (PTY) LTD • FOREGO"); }
 function handleFile(input){ let f=input.files[0]; if(!f) return; pendingFileType=f.type; let reader=new FileReader(); reader.onload=function(e){ pendingFile=e.target.result; addMsg("me","📎 Uploaded: "+f.name+" — Now type what you want me to do with it and Send. NOTE: Llama is text-only, so for images I will describe / help you write about it, not see pixels like Gemini did."); }; if(f.type.indexOf("image/")===0) reader.readAsDataURL(f); else reader.readAsText(f); }
 function startVoice(){ if(!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)){ alert("Voice not supported on this phone, please type."); return; } let Rec=window.SpeechRecognition || window.webkitSpeechRecognition; let r=new Rec(); r.lang="en-ZA"; r.onresult=function(e){ document.getElementById('userInput').value=e.results[0][0].transcript; sendMsg(); }; r.start(); addMsg("ai","🎤 Listening... speak now."); }
 function sleep(ms){ return new Promise(function(res){ setTimeout(res, ms); }); }
@@ -212,25 +212,25 @@ async function sendMsg(){
       else { userContent += "\n\n[File content pasted by user]:\n"+pendingFile.substring(0,8000); }
     }
     pendingFile=null;
-    // LLAMA ONLY - NO GEMINI AT ALL
-    let models=["llama-3.3-70b-versatile","llama-3.1-8b-instant"];
+    // NEW BRAIN - 5 MODELS - NO GEMINI AT ALL - FIXED
+    let models=["llama-3.1-8b-instant","qwen/qwen3-32b","openai/gpt-oss-120b","moonshotai/kimi-k2-instruct","meta-llama/llama-4-maverick-17b-128e-instruct"];
     let deadModels={};
     let attempt=0;
     while(true){
       attempt++;
       let model=null;
       for(let i=0;i<models.length;i++){ if(!deadModels[models[i]]){ model=models[i]; break; } }
-      if(!model){ thinking.textContent="❌ Both Llama brains finished quota today.\n\nFIX: 1) Create NEW Groq key at console.groq.com/keys 2) Paste new key, Save Key 3) Try Hi again. OR wait - Groq resets fast."; break; }
-      thinking.textContent="🦙 Thinking with Llama... Trying "+model+" (try "+attempt+")...";
+      if(!model){ thinking.textContent="❌ All 5 brains are busy right now.\n\nFIX: Wait 1 minute and try Hi again. Groq resets very fast. No need for new key."; break; }
+      thinking.textContent="🦙 Thinking with "+model+" (try "+attempt+"/5)...";
       try{
         let res=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+key},body:JSON.stringify({model:model,messages:[{role:"system",content:systemPrompt},{role:"user",content:userContent}],temperature:0.7,max_tokens:1500})});
         let data=await res.json();
         if(data.error){
           let msg=(data.error.message||"")+" "+(data.error.code||"");
           if(msg.toLowerCase().indexOf("invalid")>-1 || msg.indexOf("401")>-1){ thinking.textContent="❌ Your Llama key is wrong. Get NEW key at console.groq.com/keys - it must start with gsk_"; break; }
-          if(msg.toLowerCase().indexOf("rate")>-1 || msg.toLowerCase().indexOf("quota")>-1 || msg.toLowerCase().indexOf("429")>-1 || msg.toLowerCase().indexOf("limit")>-1){ thinking.textContent="⏳ "+model+" hit limit. Jumping to next Llama brain..."; deadModels[model]=true; await sleep(1000); continue; }
-          if(msg.toLowerCase().indexOf("model")>-1 && (msg.toLowerCase().indexOf("not")>-1 || msg.toLowerCase().indexOf("decommission")>-1)){ thinking.textContent="⏳ "+model+" not available, jumping to next Llama..."; deadModels[model]=true; await sleep(1000); continue; }
-          thinking.textContent="⏳ Llama error: "+msg+" - trying next Llama..."; deadModels[model]=true; await sleep(1000); continue;
+          if(msg.toLowerCase().indexOf("rate")>-1 || msg.toLowerCase().indexOf("quota")>-1 || msg.toLowerCase().indexOf("429")>-1 || msg.toLowerCase().indexOf("limit")>-1){ thinking.textContent="⏳ "+model+" hit limit. Jumping to next brain..."; deadModels[model]=true; await sleep(1000); continue; }
+          if(msg.toLowerCase().indexOf("model")>-1 && (msg.toLowerCase().indexOf("not")>-1 || msg.toLowerCase().indexOf("decommission")>-1 || msg.toLowerCase().indexOf("deleted")>-1)){ thinking.textContent="⏳ "+model+" not available, jumping to next brain..."; deadModels[model]=true; await sleep(1000); continue; }
+          thinking.textContent="⏳ Error: "+msg+" - trying next brain..."; deadModels[model]=true; await sleep(1000); continue;
         }
         let reply=(data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || "";
         if(reply){
@@ -247,8 +247,8 @@ async function sendMsg(){
           }
           break;
         }
-        thinking.textContent="⏳ Empty reply, trying next Llama..."; deadModels[model]=true; await sleep(1000);
-      }catch(e){ thinking.textContent="⏳ Internet glitch - trying next Llama..."; deadModels[model]=true; await sleep(1000); }
+        thinking.textContent="⏳ Empty reply, trying next brain..."; deadModels[model]=true; await sleep(1000);
+      }catch(e){ thinking.textContent="⏳ Internet glitch - trying next brain..."; deadModels[model]=true; await sleep(1000); }
     }
   }catch(e){ thinking.textContent="Error: "+e.message; }
   isTrying=false;
@@ -259,8 +259,8 @@ window.onload=function(){
   document.getElementById('modeSelect').value=currentMode;
   let k=getKey(); if(k) document.getElementById('apiKey').value=k;
   let u=getUser();
-  if(u) addMsg("ai","👋 Welcome back "+u.name+"! I'm FORANEO_AI - now powered by LLAMA 🦙 (Llama 3.3 70B). Faster, no more Gemini busy! Paste your Groq key (gsk_) and type Hi!");
-  else addMsg("ai","👋 Hi! I'm FORANEO_AI - now powered by LLAMA 🦙. Created by FORANEO (PTY) LTD, FOREGO. Get FREE Llama key at console.groq.com/keys, paste it above, then ask me anything.");
+  if(u) addMsg("ai","👋 Welcome back "+u.name+"! I'm FORANEO_AI - now powered by 5 brains 🦙 (Llama + Qwen + GPT-OSS + Kimi). Paste your Groq key (gsk_) and type Hi!");
+  else addMsg("ai","👋 Hi! I'm FORANEO_AI - now powered by 5 brains 🦙. Created by FORANEO (PTY) LTD, FOREGO. Get FREE key at console.groq.com/keys, paste it above, then ask me anything.");
 };
 </script>
 <script>
