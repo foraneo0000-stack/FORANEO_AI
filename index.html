@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FORANEO_AI - foraneo</title>
+<title>FORANEO_AI - HUMAN AI</title>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.7.77/Tone.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#eef2ff;min-height:100vh;display:flex;flex-direction:column}
@@ -18,7 +19,7 @@ body{font-family:Arial,sans-serif;background:#eef2ff;min-height:100vh;display:fl
 .keybox button{background:#2b7cff;color:#fff;border:0;padding:10px 14px;border-radius:8px;font-weight:bold}
 #chat{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;max-width:700px;width:100%;margin:0 auto}
 .msg{background:#fff;padding:12px 14px;border-radius:14px;max-width:85%;line-height:1.5;white-space:pre-wrap;word-wrap:break-word}
-.msg img{max-width:100%;border-radius:10px;margin-top:8px}
+.msg img,.msg video,.msg audio{max-width:100%;border-radius:10px;margin-top:8px}
 .me{align-self:flex-end;background:#2b7cff;color:#fff}
 .ai{align-self:flex-start}
 .tools{max-width:700px;width:100%;margin:0 auto;padding:0 14px 10px;display:flex;flex-wrap:wrap;gap:8px}
@@ -32,444 +33,169 @@ select{padding:8px;border-radius:20px;border:1px solid #dbe4ff;font-weight:bold;
 .modal>div{background:#fff;width:100%;max-width:500px;border-radius:14px;padding:16px;max-height:90vh;overflow:auto}
 .modal input,.modal textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:8px}
 .modal button{width:100%;padding:12px;background:#2b7cff;color:#fff;border:0;border-radius:8px;font-weight:bold;margin-top:8px}
-.leadbtn{display:inline-block;margin-top:10px;background:#25D366;color:#fff;padding:10px 16px;border-radius:20px;font-weight:bold;text-decoration:none}
 .profile{display:flex;align-items:center;gap:10px;background:#fff;padding:8px;border-radius:12px;text-align:left}
 .profile img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #2b7cff}
-.profile b{font-size:14px;color:#111}
-.profile span{font-size:12px;color:#666}
+.humanbar{max-width:700px;width:100%;margin:0 auto;padding:8px 14px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.humanbar span{background:#fff;border:1px solid #dbe4ff;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:bold}
+.humanbar span.on{background:#e8f5e9;border-color:#25D366;color:#2e7d32}
 #videoCall{position:fixed;inset:0;background:#0b1220;z-index:10000;display:none;flex-direction:column;color:#fff}
 .vc-top{flex:1;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(180deg,#1e3a8a,#0b1220)}
 .vc-ai-img{width:220px;height:220px;border-radius:50%;object-fit:cover;border:5px solid #2b7cff;transition:transform .3s}
 .vc-ai-img.talking{transform:scale(1.08);border-color:#25D366;box-shadow:0 0 40px #25D366}
+.vc-ai-img.happy{border-color:#FFD700;box-shadow:0 0 40px #FFD700}
+.vc-ai-img.sad{border-color:#00BFFF;box-shadow:0 0 40px #00BFFF}
+.vc-ai-img.angry{border-color:#FF4444;box-shadow:0 0 40px #FF4444}
 .vc-ai-label{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.6);padding:6px 12px;border-radius:20px;font-weight:bold;font-size:13px}
 .vc-ai-status{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.6);padding:8px 16px;border-radius:20px;font-size:13px;text-align:center;max-width:90%}
 .vc-you{position:absolute;right:12px;bottom:12px;width:130px;height:170px;border-radius:14px;overflow:hidden;border:3px solid #fff;background:#000}
 .vc-you video{width:100%;height:100%;object-fit:cover}
-.vc-you-label{position:absolute;bottom:4px;left:4px;background:rgba(0,0,0,.6);font-size:11px;padding:2px 6px;border-radius:10px}
 .vc-caption{background:#fff;color:#111;margin:10px;border-radius:14px;padding:12px;max-height:120px;overflow:auto;font-size:14px;line-height:1.5;white-space:pre-wrap}
-.vc-controls{display:flex;gap:10px;justify-content:center;padding:12px 12px 18px}
+.vc-controls{display:flex;gap:10px;justify-content:center;padding:12px 12px 18px;flex-wrap:wrap}
 .vc-controls button{padding:12px 18px;border-radius:25px;border:0;font-weight:bold;cursor:pointer}
-.vc-mic{background:#25D366;color:#fff}
-.vc-end{background:#ff4444;color:#fff}
-.vc-snap{background:#fff;color:#111}
+.vc-mic{background:#25D366;color:#fff}.vc-end{background:#ff4444;color:#fff}.vc-snap{background:#fff;color:#111}
 </style>
 </head>
 <body>
 <div class="top">
 <img class="logo" src="https://via.placeholder.com/300x150?text=foraneo+(Pty)+Ltd" alt="foraneo">
-<div style="font-weight:bold;color:#2b7cff;margin-top:6px">FORANEO_AI • FOREGO • For Everyone 🌍</div>
-<div style="font-size:12px;color:#666">Created by FORANEO (PTY) LTD • FORANEO NET • Free for Everyone - No Key Needed for Chat</div>
+<div style="font-weight:bold;color:#2b7cff;margin-top:6px">FORANEO_AI • HUMAN AI 🧠👁️👂❤️</div>
+<div style="font-size:12px;color:#666">Created by FORANEO (PTY) LTD • Sees • Hears • Feels • Makes Pictures, Videos, Music</div>
 <div style="margin:10px auto;max-width:500px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
-<select id="langSelect" onchange="setLang(this.value)">
-<option value="auto">🌍 Auto - Detect Language</option>
-<option value="English">English</option>
-<option value="isiZulu">isiZulu</option>
-<option value="Sesotho">Sesotho</option>
-<option value="Sepedi">Sepedi</option>
-<option value="isiXhosa">isiXhosa</option>
-<option value="Afrikaans">Afrikaans</option>
-<option value="Setswana">Setswana</option>
-<option value="French">French</option>
-<option value="Portuguese">Portuguese</option>
-<option value="Spanish">Spanish</option>
-</select>
-<select id="modeSelect" onchange="setMode(this.value)">
-<option value="general">💬 General</option>
-<option value="customer">🛍️ Customer Mode</option>
-<option value="business">🏢 Business</option>
-<option value="school">📚 School Work</option>
-<option value="design">🎨 Design / Logo / Pictures</option>
-<option value="translate">🌍 Translate Only</option>
-</select>
+<select id="langSelect" onchange="setLang(this.value)"><option value="auto">🌍 Auto</option><option value="English">English</option><option value="isiZulu">isiZulu</option><option value="Sesotho">Sesotho</option><option value="Sepedi">Sepedi</option><option value="isiXhosa">isiXhosa</option><option value="Afrikaans">Afrikaans</option><option value="Setswana">Setswana</option><option value="French">French</option><option value="Portuguese">Portuguese</option><option value="Spanish">Spanish</option></select>
+<select id="modeSelect" onchange="setMode(this.value)"><option value="general">💬 General</option><option value="customer">🛍️ Customer</option><option value="business">🏢 Business</option><option value="school">📚 School</option><option value="design">🎨 Design</option><option value="translate">🌍 Translate</option><option value="music">🎵 Music</option><option value="video">🎬 Video</option></select>
 </div>
-<div class="authbox">
-<div id="userInfo" style="display:none"></div>
-<div id="loginBtns">
-<div id="g_id_onload" data-client_id="500054193295-nn94sjr27avbo18e22rkt47r92qr2otu.apps.googleusercontent.com" data-callback="handleGoogleCredential" data-auto_prompt="false"></div>
-<div class="g_id_signin" data-type="standard" data-shape="rectangular" data-theme="outline" data-text="continue_with" data-size="large" data-logo_alignment="left" data-width="100%"></div>
-<div style="text-align:center;font-size:12px;color:#888;margin:8px 0">— or continue without Google —</div>
-<input id="emailInput" type="email" placeholder="Enter your email">
-<input id="nameInput" type="text" placeholder="Enter your name">
-<button class="ebtn" onclick="loginEmail()">📧 Continue with Email</button>
-<button style="background:#fff;color:#2b7cff;border:1px solid #2b7cff" onclick="continueAsGuest()">👤 Continue as Guest</button>
+<div class="authbox"><div id="userInfo" style="display:none"></div><div id="loginBtns"><div id="g_id_onload" data-client_id="500054193295-nn94sjr27avbo18e22rkt47r92qr2otu.apps.googleusercontent.com" data-callback="handleGoogleCredential" data-auto_prompt="false"></div><div class="g_id_signin" data-type="standard" data-shape="rectangular" data-theme="outline" data-text="continue_with" data-size="large" data-logo_alignment="left" data-width="100%"></div><div style="text-align:center;font-size:12px;color:#888;margin:8px 0">— or continue without Google —</div><input id="emailInput" type="email" placeholder="Enter your email"><input id="nameInput" type="text" placeholder="Enter your name"><button class="ebtn" onclick="loginEmail()">📧 Continue with Email</button><button style="background:#fff;color:#2b7cff;border:1px solid #2b7cff" onclick="continueAsGuest()">👤 Continue as Guest</button></div><button id="logoutBtn" style="display:none;background:#ff4444;color:#fff;border:0" onclick="logout()">Logout</button></div>
+<div class="keybox" style="background:#e8f5e9"><div style="font-size:12px;color:#2e7d32;width:100%;text-align:center">✅ FREE HUMAN AI - Chat works with NO key!<br><span style="color:#666">Paste Groq key (gsk_) for SUPER Brain + Eyes + Ears. Get free key at groq.com</span></div></div>
+<div class="keybox"><input id="apiKey" type="password" placeholder="Paste YOUR Groq Key (gsk_) - Super Brain + Eyes"><button onclick="saveKey()">Save Key</button></div>
 </div>
-<button id="logoutBtn" style="display:none;background:#ff4444;color:#fff;border:0" onclick="logout()">Logout</button>
-</div>
-<div class="keybox" style="background:#e8f5e9">
-<div style="font-size:12px;color:#2e7d32;width:100%;text-align:center">✅ FREE CHAT - No key needed!<br><span style="color:#666">To make AI SEE pictures + Video Call SEE you, paste your Groq key (gsk_) below - needed for VISION.</span></div>
-</div>
-<div class="keybox">
-<input id="apiKey" type="password" placeholder="Paste YOUR Groq Key (gsk_) for Vision + Faster + Video See You">
-<button onclick="saveKey()">Save Key</button>
-</div>
-</div>
+<div class="humanbar" id="humanBar"><span id="hBrain">🧠 Brain: Ready</span><span id="hEyes">👁️ Eyes: Ready</span><span id="hEars">👂 Ears: Ready</span><span id="hFeel">❤️ Feeling: Neutral 🙂</span><span id="hVoice">🎤 Voice: Ready</span></div>
 <div id="chat"></div>
 <div class="tools">
-<label>📎 Upload Image <input type="file" id="fileInput" hidden onchange="handleFile(this)"></label>
-<button type="button" onclick="openBusiness()">🏢 My Business Data</button>
-<button type="button" onclick="quickAction('logo')">🎨 Make Logo / Poster</button>
-<button type="button" onclick="quickAction('translate')">🌍 Translate This</button>
-<button type="button" onclick="quickAction('email')">✉️ Write Email</button>
-<button type="button" onclick="quickAction('quote')">🧾 Make Quote / Invoice</button>
-<button type="button" onclick="quickAction('cv')">📄 Make CV</button>
-<button type="button" onclick="quickAction('school')">📚 Explain School Work</button>
-<button type="button" onclick="showVoiceNote()">▶️ Voice Note</button>
-<button type="button" onclick="showVoiceCall()">🎤 Voice Call</button>
-<button type="button" onclick="openVideoCall()">👤 Video Call - See AI</button>
-<button type="button" onclick="showHelp()">📚 What FORANEO_AI can do</button>
+<label>📎 Upload Image / File <input type="file" id="fileInput" hidden onchange="handleFile(this)"></label>
+<button onclick="openBusiness()">🏢 My Business</button>
+<button onclick="quickAction('logo')">🎨 Make Logo</button>
+<button onclick="quickAction('picture')">🖼️ Make Picture</button>
+<button onclick="quickAction('video')">🎬 Make Video</button>
+<button onclick="quickAction('music')">🎵 Make Music / Beat</button>
+<button onclick="quickAction('translate')">🌍 Translate</button>
+<button onclick="quickAction('email')">✉️ Email</button>
+<button onclick="quickAction('quote')">🧾 Quote</button>
+<button onclick="quickAction('cv')">📄 CV</button>
+<button onclick="quickAction('school')">📚 School</button>
+<button onclick="openVideoCall()">👤 Video Call - Human</button>
+<button onclick="showHelp()">📚 What Can I Do?</button>
 </div>
-<div class="bottom">
-<button type="button" onclick="startVoice()">🎤</button>
-<button type="button" onclick="showVideoMaker()">🎬</button>
-<input id="userInput" placeholder="Ask anything... Try: Make picture of..." onkeydown="if(event.key==='Enter') sendMsg()">
-<button type="button" onclick="sendMsg()">➤</button>
-</div>
-<div class="small">FORANEO_AI • Free for Everyone 🌍 • Created by FORANEO (PTY) LTD • FOREGO</div>
-<div id="bizModal" class="modal"><div>
-<h3>🏢 My Business</h3>
-<input id="bizName" placeholder="Business Name">
-<input id="bizPhone" placeholder="WhatsApp Number - e.g. 27671764450">
-<input id="bizLocation" placeholder="Location - e.g. Soweto, Johannesburg">
-<textarea id="bizServices" rows="4" placeholder="Products / Services + Prices"></textarea>
-<textarea id="bizHours" rows="2" placeholder="Hours, Delivery, Payment"></textarea>
-<button onclick="saveBusiness()">Save My Business ✅</button>
-<button style="background:#ccc;color:#000" onclick="closeBusiness()">Close</button>
-</div></div>
-<div id="videoCall">
-  <div class="vc-top">
-    <div class="vc-ai-label">🤖 FORANEO_AI • LIVE</div>
-    <img id="vcAiImg" class="vc-ai-img" src="https://image.pollinations.ai/prompt/friendly%20female%20AI%20assistant%20face%20smiling%20modern%20blue%20background%20professional?width=500&height=500&seed=12345&nologo=true" alt="FORANEO AI">
-    <div class="vc-you">
-      <video id="vcMyVideo" autoplay playsinline muted></video>
-      <div class="vc-you-label">👀 You • AI can see you</div>
-    </div>
-    <div id="vcStatus" class="vc-ai-status">Connecting... Allow camera + mic</div>
-  </div>
-  <div id="vcCaption" class="vc-caption">👋 Hi! I can see you. Tap the green mic and talk to me.</div>
-  <div class="vc-controls">
-    <button id="vcMicBtn" class="vc-mic" onclick="toggleVideoMic()">🎤 Talk</button>
-    <button class="vc-snap" onclick="takeVideoSnapshot()">📸 Snapshot</button>
-    <button class="vc-end" onclick="closeVideoCall()">❌ End Call</button>
-  </div>
-</div>
+<div class="bottom"><button onclick="startVoice()">🎤</button><button onclick="showVideoMaker()">🎬</button><input id="userInput" placeholder="Ask anything... Make picture, video, music..." onkeydown="if(event.key==='Enter') sendMsg()"><button onclick="sendMsg()">➤</button></div>
+<div class="small">FORANEO_AI HUMAN • Free for Everyone 🌍 • FORANEO (PTY) LTD</div>
+<div id="bizModal" class="modal"><div><h3>🏢 My Business</h3><input id="bizName" placeholder="Business Name"><input id="bizPhone" placeholder="WhatsApp Number"><input id="bizLocation" placeholder="Location"><textarea id="bizServices" rows="4" placeholder="Products / Services + Prices"></textarea><textarea id="bizHours" rows="2" placeholder="Hours, Delivery"></textarea><button onclick="saveBusiness()">Save ✅</button><button style="background:#ccc;color:#000" onclick="closeBusiness()">Close</button></div></div>
+<div id="videoCall"><div class="vc-top"><div class="vc-ai-label">🤖 FORANEO_AI • HUMAN LIVE</div><img id="vcAiImg" class="vc-ai-img" src="https://image.pollinations.ai/prompt/friendly%20female%20AI%20assistant%20face%20smiling%20modern%20blue%20background?width=500&height=500&seed=12345&nologo=true"><div class="vc-you"><video id="vcMyVideo" autoplay playsinline muted></video></div><div id="vcStatus" class="vc-ai-status">Connecting...</div></div><div id="vcCaption" class="vc-caption">👋 Hi! I can see + hear + feel you. Tap Talk.</div><div class="vc-controls"><button id="vcMicBtn" class="vc-mic" onclick="toggleVideoMic()">🎤 Talk</button><button class="vc-snap" onclick="takeVideoSnapshot()">📸 I See You</button><button class="vc-end" onclick="closeVideoCall()">❌ End</button></div></div>
 <script>
-let pendingFile = null;
-let pendingFileName = "";
-let pendingFileType = "";
-let isTrying = false;
-let currentLang = localStorage.getItem('foraneo_lang')||'auto';
-let currentMode = localStorage.getItem('foraneo_mode')||'general';
-let videoStream = null;
-let videoRec = null;
-let videoListening = false;
-let lastVideoSnapshot = "";
-const GOOGLE_CLIENT_ID = "500054193295-nn94sjr27avbo18e22rkt47r92qr2otu.apps.googleusercontent.com";
-function getKey(){ return (localStorage.getItem('foraneo_key') || "").trim(); }
-function getUser(){ try{ let u=JSON.parse(localStorage.getItem('foraneo_user')||"null"); if(u && !u.name) u.name = u.email ? u.email.split('@')[0] : "Friend"; return u; }catch(e){ return null; } }
-function getBiz(){ try{ return JSON.parse(localStorage.getItem('foraneo_biz')||"{}"); }catch(e){ return {}; } }
-function cleanText(t){
-  if(!t) return "";
-  let s = t;
-  s = s.replace(/<br\s*\/?>/gi, "\n");
-  s = s.replace(/<\/?[^>]+>/g, "");
-  s = s.replace(/\*\*\*/g, ""); s = s.replace(/\*\*/g, ""); s = s.replace(/__/g, "");
-  s = s.replace(/^#{1,6}\s*/gm, "");
-  s = s.replace(/^\s*[-*]\s+/gm, "• ");
-  s = s.replace(/`{1,3}/g, "");
-  s = s.replace(/\[([^\]]+)\]\([^\)]+\)/g, "$1");
-  s = s.replace(/\n{3,}/g, "\n\n");
-  return s.trim();
+let pendingFile=null,pendingFileName="",pendingFileType="",isTrying=false,currentLang=localStorage.getItem('foraneo_lang')||'auto',currentMode=localStorage.getItem('foraneo_mode')||'general',videoStream=null,videoRec=null,videoListening=false,currentEmotion="neutral",lastSnapshot="";
+const GOOGLE_CLIENT_ID="500054193295-nn94sjr27avbo18e22rkt47r92qr2otu.apps.googleusercontent.com";
+function getKey(){return (localStorage.getItem('foraneo_key')||"").trim()}
+function getUser(){try{let u=JSON.parse(localStorage.getItem('foraneo_user')||"null");if(u&&!u.name)u.name=u.email?u.email.split('@')[0]:"Friend";return u}catch(e){return null}}
+function getBiz(){try{return JSON.parse(localStorage.getItem('foraneo_biz')||"{}")}catch(e){return{}}}
+function cleanText(t){if(!t)return"";let s=t;s=s.replace(/<br\s*\/?>/gi,"\n");s=s.replace(/<\/?[^>]+>/g,"");s=s.replace(/\*\*\*/g,"");s=s.replace(/\*\*/g,"");s=s.replace(/__/g,"");s=s.replace(/^#{1,6}\s*/gm,"");s=s.replace(/^\s*[-*]\s+/gm,"• ");s=s.replace(/`{1,3}/g,"");s=s.replace(/\[([^\]]+)\]\([^\)]+\)/g,"$1");s=s.replace(/\n{3,}/g,"\n\n");return s.trim()}
+function setLang(v){currentLang=v;localStorage.setItem('foraneo_lang',v);addMsg("ai","🌍 Language: "+v)}
+function setMode(v){currentMode=v;localStorage.setItem('foraneo_mode',v);addMsg("ai","Mode: "+v+" ✅")}
+function openBusiness(){let b=getBiz();document.getElementById('bizName').value=b.name||"";document.getElementById('bizPhone').value=b.phone||"";document.getElementById('bizLocation').value=b.location||"";document.getElementById('bizServices').value=b.services||"";document.getElementById('bizHours').value=b.hours||"";document.getElementById('bizModal').style.display='flex'}
+function closeBusiness(){document.getElementById('bizModal').style.display='none'}
+function saveBusiness(){let b={name:document.getElementById('bizName').value,phone:document.getElementById('bizPhone').value.replace(/[^0-9]/g,''),location:document.getElementById('bizLocation').value,services:document.getElementById('bizServices').value,hours:document.getElementById('bizHours').value};localStorage.setItem('foraneo_biz',JSON.stringify(b));closeBusiness();addMsg("ai","✅ Business saved! "+(b.name||""))}
+function parseJwt(token){try{let b=token.split('.')[1];let base=b.replace(/-/g,'+').replace(/_/g,'/');return JSON.parse(decodeURIComponent(atob(base).split('').map(c=>'%'+('00'+c.charCodeAt(0).toString(16)).slice(-2)).join('')))}catch(e){return null}}
+function handleGoogleCredential(r){let p=parseJwt(r.credential);if(!p){alert("Google failed");return}let u={email:p.email,name:p.name,picture:p.picture,method:'Google'};localStorage.setItem('foraneo_user',JSON.stringify(u));updateAuth();addMsg("ai","Welcome "+u.name+"! ✅")}
+function updateAuth(){let u=getUser();let info=document.getElementById('userInfo');if(u){info.style.display='block';let pic=u.picture?'<img src="'+u.picture+'">':'<div style="width:44px;height:44px;border-radius:50%;background:#2b7cff;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:20px">'+(u.name||"F").charAt(0)+'</div>';info.innerHTML='<div class="profile">'+pic+'<div><b>👋 Hi, '+u.name+'</b><br><span>'+u.email+' ✅</span></div></div>';document.getElementById('loginBtns').style.display='none';document.getElementById('logoutBtn').style.display='block'}else{info.style.display='none';document.getElementById('loginBtns').style.display='block';document.getElementById('logoutBtn').style.display='none'}}
+function continueAsGuest(){let n="Guest "+Math.floor(Math.random()*9999);localStorage.setItem('foraneo_user',JSON.stringify({email:"guest@foraneo.ai",name:n,method:'Guest'}));updateAuth();addMsg("ai","Welcome "+n+"! 🌍")}
+function loginEmail(){let e=document.getElementById('emailInput').value.trim();let n=document.getElementById('nameInput').value.trim();if(!n&&e)n=e.split('@')[0];if(!e||!e.includes('@')){alert("Valid email");return}localStorage.setItem('foraneo_user',JSON.stringify({email:e,name:n||"Friend",method:'Email'}));updateAuth();addMsg("ai","Welcome "+n+"! ✅")}
+function logout(){localStorage.removeItem('foraneo_user');updateAuth();addMsg("ai","Logged out.")}
+function saveKey(){let k=document.getElementById('apiKey').value.trim();if(!k){alert("Paste key");return}localStorage.setItem('foraneo_key',k);document.getElementById('hBrain').textContent="🧠 Brain: SUPER ✅";document.getElementById('hEyes').textContent="👁️ Eyes: ON ✅";addMsg("ai","⚡ HUMAN UPGRADE ON! Brain + Eyes + Ears now SUPER ✅ Length: "+k.length)}
+function addMsg(who,text){let c=document.getElementById('chat');let d=document.createElement('div');d.className="msg "+(who==="me"?"me":"ai");d.textContent=cleanText(text);c.appendChild(d);c.scrollTop=c.scrollHeight;return d}
+function addImageMsg(who,text,img){let c=document.getElementById('chat');let d=document.createElement('div');d.className="msg "+(who==="me"?"me":"ai");d.textContent=cleanText(text);if(img){let im=document.createElement('img');im.src=img;d.appendChild(im)}c.appendChild(d);c.scrollTop=c.scrollHeight;return d}
+function showHelp(){addMsg("ai","I AM HUMAN AI:\n🧠 Brain: Ask anything smart\n👁️ Eyes: Upload picture + Explain it - I SEE it\n👂 Ears: Tap mic + talk\n❤️ Feel: Tell me you are sad/happy, I feel it\n🎨 Picture: Make picture of...\n🎬 Video: Make video of...\n🎵 Music: Make amapiano beat / piano song...\n🎤 Video Call: I see + hear + feel you live")}
+function handleFile(input){let f=input.files[0];if(!f)return;pendingFileType=f.type;pendingFileName=f.name;let r=new FileReader();r.onload=function(e){pendingFile=e.target.result;if(f.type.indexOf("image/")===0){addImageMsg("me","📎 Uploaded: "+f.name+" - Now type what you want and Send. My EYES will look at it.",pendingFile)}else{addMsg("me","📎 Uploaded: "+f.name)}if(!getKey()&&f.type.indexOf("image/")===0){addMsg("ai","👁️ I see you uploaded! Paste Groq key (gsk_) at top for my EYES to READ it like a human.")}};if(f.type.indexOf("image/")===0)r.readAsDataURL(f);else r.readAsText(f)}
+function startVoice(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert("Voice not supported, use Chrome");return}let r=new SR();r.lang="en-ZA";r.onresult=function(e){document.getElementById('userInput').value=e.results[0][0].transcript;sendMsg()};r.start();addMsg("ai","🎤 Listening... speak now. My EARS are open 👂")}
+function speakText(text,emotion){if(!text)return;try{speechSynthesis.cancel()}catch(e){}let clean=cleanText(text).substring(0,700);let u=new SpeechSynthesisUtterance(clean);u.lang=currentLang==='isiZulu'?'zu-ZA':currentLang==='Sesotho'?'st-ZA':currentLang==='Afrikaans'?'af-ZA':'en-ZA';u.rate=emotion==='excited'?1.1:emotion==='sad'?0.85:1;u.pitch=emotion==='happy'?1.2:emotion==='sad'?0.8:1;let img=document.getElementById('vcAiImg');if(img){img.classList.remove('happy','sad','angry');if(emotion)img.classList.add(emotion);img.classList.add('talking')}u.onend=function(){if(img)img.classList.remove('talking')};u.onerror=function(){if(img)img.classList.remove('talking')};speechSynthesis.speak(u)}
+// === EMOTIONS - HEART ===
+function detectEmotion(text,hasImage){
+  let t=(text||"").toLowerCase();
+  let emo="neutral",emoji="🙂",label="Neutral 🙂";
+  if(t.match(/sad|depress|hurt|pain|cry|lonely|tired|stress|angry|mad|hate|worried|scared|fear|lost|broke|no money|fail/)){emo="sad";emoji="💙";label="Sad / Caring 💙"}
+  if(t.match(/happy|excited|great|amazing|love|awesome|congrats|win|celebrat|funny|lol|thank|bless/)){emo="happy";emoji="😊";label="Happy 😊"}
+  if(t.match(/angry|mad|stupid|useless|hate you|annoy/)){emo="angry";emoji="😤";label="Angry - Calming 😤"}
+  if(t.match(/please help|help me|urgent|emergency|desperate/)){emo="caring";emoji="🤗";label="Caring - Here to Help 🤗"}
+  currentEmotion=emo;
+  let el=document.getElementById('hFeel');if(el)el.textContent="❤️ Feeling: "+label;
+  return {emo,emoji,label};
 }
-function setLang(v){ currentLang=v; localStorage.setItem('foraneo_lang',v); addMsg("ai","🌍 Language set to: "+v); }
-function setMode(v){ currentMode=v; localStorage.setItem('foraneo_mode',v); document.getElementById('modeSelect').value=v; addMsg("ai","Mode changed to: "+v+" ✅"); }
-function openBusiness(){ let b=getBiz(); document.getElementById('bizName').value=b.name||""; document.getElementById('bizPhone').value=b.phone||""; document.getElementById('bizLocation').value=b.location||""; document.getElementById('bizServices').value=b.services||""; document.getElementById('bizHours').value=b.hours||""; document.getElementById('bizModal').style.display='flex'; }
-function closeBusiness(){ document.getElementById('bizModal').style.display='none'; }
-function saveBusiness(){ let b={name:document.getElementById('bizName').value,phone:document.getElementById('bizPhone').value.replace(/[^0-9]/g,''),location:document.getElementById('bizLocation').value,services:document.getElementById('bizServices').value,hours:document.getElementById('bizHours').value}; localStorage.setItem('foraneo_biz',JSON.stringify(b)); closeBusiness(); addMsg("ai","✅ Business saved! "+(b.name||"")); }
-function parseJwt(token){
-  try{
-    let base64Url = token.split('.')[1];
-    let base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-    let jsonPayload = decodeURIComponent(atob(base64).split('').map(function(c){ return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2); }).join(''));
-    return JSON.parse(jsonPayload);
-  }catch(e){ return null; }
-}
-function handleGoogleCredential(response){
-  let payload = parseJwt(response.credential);
-  if(!payload){ alert("Google login failed, try again."); return; }
-  let user = {email:payload.email, name:payload.name, picture:payload.picture, method:'Google', sub:payload.sub};
-  localStorage.setItem('foraneo_user', JSON.stringify(user));
-  updateAuth();
-  addMsg("ai","Welcome "+user.name+"! Logged in with Google ✅");
-}
-function updateAuth(){
-  let u=getUser();
-  let info=document.getElementById('userInfo');
-  if(u){
-    info.style.display='block';
-    let pic = u.picture ? '<img src="'+u.picture+'" alt="profile">' : '<div style="width:44px;height:44px;border-radius:50%;background:#2b7cff;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:20px">'+(u.name||"F").charAt(0)+'</div>';
-    info.innerHTML='<div class="profile">'+pic+'<div><b>👋 Hi, '+u.name+'</b><br><span>'+u.email+' • '+(u.method||'Google')+' ✅</span></div></div>';
-    document.getElementById('loginBtns').style.display='none';
-    document.getElementById('logoutBtn').style.display='block';
-  } else {
-    info.style.display='none'; info.innerHTML='';
-    document.getElementById('loginBtns').style.display='block';
-    document.getElementById('logoutBtn').style.display='none';
-  }
-}
-function continueAsGuest(){
-  let name="Guest "+Math.floor(Math.random()*9999);
-  localStorage.setItem('foraneo_user', JSON.stringify({email:"guest@foraneo.ai",name:name,method:'Guest'}));
-  updateAuth(); addMsg("ai","Welcome "+name+"! Guest mode - FREE, just chat! 🌍");
-}
-function loginEmail(){ let email=document.getElementById('emailInput').value.trim(); let name=document.getElementById('nameInput').value.trim(); if(!name && email) name=email.split('@')[0]; if(!email||!email.includes('@')){ alert("Enter a valid email"); return; } if(!name) name="Friend"; localStorage.setItem('foraneo_user', JSON.stringify({email:email,name:name,method:'Email'})); updateAuth(); addMsg("ai","Welcome "+name+"! Logged in with Email ✅"); }
-function logout(){
-  localStorage.removeItem('foraneo_user');
-  try{ if(window.google && google.accounts && google.accounts.id) google.accounts.id.disableAutoSelect(); }catch(e){}
-  updateAuth(); addMsg("ai","Logged out.");
-}
-function showVoiceNote(){ alert("Voice Note: Tap mic below, speak, then Send."); }
-function showVoiceCall(){ alert("Voice Call: Tap Voice Call, then talk."); }
-function showVideoMaker(){ alert("Video maker: Type what video you want and Send."); }
-function saveKey(){ let k=document.getElementById('apiKey').value.trim(); if(!k){ alert("Paste your key first"); return; } localStorage.setItem('foraneo_key', k); addMsg("ai", "⚡ Key saved! Now I can SEE pictures + Video Call can SEE you + faster answers ✅ Length: " + k.length); }
-function addMsg(who, text){ let c=document.getElementById('chat'); let d=document.createElement('div'); d.className="msg "+(who==="me"?"me":"ai"); d.textContent=cleanText(text); c.appendChild(d); c.scrollTop=c.scrollHeight; return d; }
-function addImageMsg(who, text, imgUrl){ let c=document.getElementById('chat'); let d=document.createElement('div'); d.className="msg "+(who==="me"?"me":"ai"); d.textContent=cleanText(text); if(imgUrl){ let im=document.createElement('img'); im.src=imgUrl; d.appendChild(im); } c.appendChild(d); c.scrollTop=c.scrollHeight; return d; }
-function showHelp(){ addMsg("ai","What FORANEO_AI can do:\n• Chat FREE - no key needed\n• SEE pictures - needs Groq key (gsk_) at top, then Upload + type Explain it\n• Make pictures - type: Make picture of a lion / Make logo for...\n• Video Call SEE you - needs Groq key, then Video Call > Talk\n• Translate, Business, School, CV, Quote, Email"); }
-function handleFile(input){
-  let f=input.files[0]; if(!f) return;
-  pendingFileType=f.type; pendingFileName=f.name;
-  let reader=new FileReader();
-  reader.onload=function(e){
-    pendingFile=e.target.result;
-    // Show preview in chat
-    if(f.type.indexOf("image/")===0){
-      addImageMsg("me","📎 Uploaded: "+f.name+" — Now type what you want me to do with it and Send.", pendingFile);
-    } else {
-      addMsg("me","📎 Uploaded: "+f.name+" — Now type what you want me to do with it and Send.");
-    }
-    if(!getKey() && f.type.indexOf("image/")===0){
-      addMsg("ai","👁️ I see you uploaded a picture! To make me actually READ it like Meta AI, paste your Groq key (gsk_) at the top first, then type 'Explain it'. Without a key my free brain is blind - it can only chat text.");
-    }
-  };
-  if(f.type.indexOf("image/")===0) reader.readAsDataURL(f); else reader.readAsText(f);
-}
-function startVoice(){ if(!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)){ alert("Voice not supported, please type."); return; } let Rec=window.SpeechRecognition || window.webkitSpeechRecognition; let r=new Rec(); r.lang="en-ZA"; r.onresult=function(e){ document.getElementById('userInput').value=e.results[0][0].transcript; sendMsg(); }; r.start(); addMsg("ai","🎤 Listening... speak now."); }
-function speakText(text){
-  if(!text) return;
-  try{ speechSynthesis.cancel(); }catch(e){}
-  let clean = cleanText(text).substring(0,600);
-  let u=new SpeechSynthesisUtterance(clean);
-  u.lang = currentLang==='isiZulu' ? 'zu-ZA' : currentLang==='Sesotho' ? 'st-ZA' : currentLang==='Afrikaans' ? 'af-ZA' : 'en-ZA';
-  u.rate=1; u.pitch=1;
-  let img=document.getElementById('vcAiImg'); if(img) img.classList.add('talking');
-  u.onend=function(){ if(img) img.classList.remove('talking'); };
-  u.onerror=function(){ if(img) img.classList.remove('talking'); };
-  speechSynthesis.speak(u);
-}
-function quickAction(type){
-  let inp=document.getElementById('userInput');
-  if(type==='logo'){ let idea=prompt("What logo / poster do you want?"); if(!idea) return; makeImage(idea); return; }
-  if(type==='translate'){ setMode('translate'); inp.value="Translate this to "+(currentLang==='auto'?'isiZulu':currentLang)+": "; inp.focus(); return; }
-  if(type==='email'){ inp.value="Write a professional email about: "; inp.focus(); return; }
-  if(type==='quote'){ inp.value="Make a quote / invoice for my business. Business: "+(getBiz().name||"")+" Services: "+(getBiz().services||"")+" For: "; inp.focus(); return; }
-  if(type==='cv'){ inp.value="Make a CV for me. My name is "+(getUser()?.name||"")+", my skills are: "; inp.focus(); return; }
-  if(type==='school'){ setMode('school'); inp.value="Explain this school work step-by-step: "; inp.focus(); return; }
+// === MUSIC / INSTRUMENTS - FREE Tone.js ===
+async function makeMusic(prompt){
+  addMsg("me","🎵 Make music: "+prompt);
+  let th=addMsg("ai","🎵 Making your beat... tuning instruments...");
+  try{await Tone.start()}catch(e){}
+  let isAmapiano=prompt.toLowerCase().includes("amapiano")||prompt.toLowerCase().includes("piano")&&prompt.toLowerCase().includes("south");
+  let synth=new Tone.PolySynth(Tone.Synth).toDestination();
+  let drum=new Tone.MembraneSynth().toDestination();
+  let notes=isAmapiano?["C4","E4","G4","A4","G4","E4","C4","D4"]:["C4","E4","G4","C5","G4","E4","D4","C4"];
+  let i=0;
+  let loop=setInterval(()=>{synth.triggerAttackRelease(notes[i%notes.length],"8n");if(i%2===0)drum.triggerAttackRelease("C1","8n");i++;if(i>16){clearInterval(loop);th.textContent="🎵 Done! Your "+prompt+" beat played! Tap Make Music again for another beat. Want Amapiano? Type: Make amapiano beat 🎹"}},400);
+  th.textContent="🎵 Playing: "+prompt+" 🎹🥁 - Listen! Using Piano + Drum instruments (free Tone.js)";
 }
 function makeImage(promptText){
   addMsg("me","🎨 Make image: "+promptText);
-  let thinking=addMsg("ai","🎨 Creating your design... please wait...");
-  let url="https://image.pollinations.ai/prompt/"+encodeURIComponent(promptText+", high quality, professional design, clean, modern")+ "?width=1024&height=1024&seed="+Math.floor(Math.random()*99999)+"&nologo=true";
-  thinking.textContent="";
-  let b=document.createElement('div');
-  b.innerHTML="🎨 Here is your design for: <b>"+promptText+"</b><br>";
-  let im=document.createElement('img'); im.src=url; im.style.maxWidth="100%"; im.style.borderRadius="10px"; im.style.marginTop="8px";
-  b.appendChild(im);
-  let s=document.createElement('div'); s.textContent="Tap and hold the image to save it. Want another? Type: Make it red / simpler";
-  b.appendChild(s);
-  thinking.appendChild(b);
-  thinking.scrollIntoView();
+  let th=addMsg("ai","🎨 Creating your design...");
+  let url="https://image.pollinations.ai/prompt/"+encodeURIComponent(promptText+", high quality, professional, clean, modern")+"?width=1024&height=1024&seed="+Math.floor(Math.random()*99999)+"&nologo=true";
+  th.textContent="";let b=document.createElement('div');b.innerHTML="🎨 Here is your design for: <b>"+promptText+"</b><br>";let im=document.createElement('img');im.src=url;im.style.maxWidth="100%";im.style.borderRadius="10px";im.style.marginTop="8px";b.appendChild(im);let s=document.createElement('div');s.textContent="Hold image to save. Want another? Type: Make it red / simpler";b.appendChild(s);th.appendChild(b);th.scrollIntoView()
 }
-function buildSystemPrompt(){
-  let b=getBiz();
-  let bizText = b.name ? "\nBUSINESS: "+b.name+" WhatsApp:"+b.phone+" Location:"+b.location+" Services:"+b.services+" Hours:"+b.hours : "";
-  let langText = currentLang==='auto' ? "Detect user's language and answer in SAME language." : "Answer ONLY in "+currentLang;
-  let modeText="";
-  if(currentMode==='customer') modeText="You are friendly sales assistant. Greet, show products, close sale.";
-  if(currentMode==='business') modeText="You are business assistant. Help emails, quotes, CVs.";
-  if(currentMode==='school') modeText="You are patient teacher. Explain step-by-step, simple words, 1 example.";
-  if(currentMode==='design') modeText="You are designer. Give ideas, colours, slogan.";
-  if(currentMode==='translate') modeText="You are translator. Translate exactly.";
-  let u=getUser();
-  let userText2 = u ? "\nUser: "+u.name : "";
-  return "You are FORANEO_AI. Created by FORANEO (PTY) LTD. FOREGO. Answer in clean plain text only. NEVER use **, ##, <br>, markdown. Use • bullets. Keep video call answers SHORT 2-4 sentences.\n"+langText+"\n"+modeText+"\n"+bizText+userText2;
+function makeVideo(promptText){
+  addMsg("me","🎬 Make video: "+promptText);
+  let th=addMsg("ai","🎬 Generating video... This takes 20-40 sec, please wait...");
+  let url="https://image.pollinations.ai/prompt/"+encodeURIComponent(promptText+", cinematic video, motion")+"?width=1024&height=576&seed="+Math.floor(Math.random()*99999)+"&nologo=true";
+  // Real free video via Pollinations video endpoint + fallback to animated image
+  let videoUrl="https://gen.pollinations.ai/video/"+encodeURIComponent(promptText)+"?width=1024&height=576&seed="+Math.floor(Math.random()*99999);
+  th.textContent="";let b=document.createElement('div');b.innerHTML="🎬 Your video for: <b>"+promptText+"</b><br>Generating... If video does not load, tap image below - it is your video poster.<br>";let vid=document.createElement('video');vid.controls=true;vid.autoplay=true;vid.loop=true;vid.muted=true;vid.style.width="100%";vid.style.borderRadius="10px";let src=document.createElement('source');src.src=videoUrl;src.type="video/mp4";vid.appendChild(src);let im=document.createElement('img');im.src=url;im.style.width="100%";im.style.borderRadius="10px";im.style.marginTop="8px";b.appendChild(vid);b.appendChild(im);let s=document.createElement('div');s.textContent="Tip: Type: Make video of a lion dancing in Soweto";b.appendChild(s);th.appendChild(b)
 }
-async function askAI(text, imageDataUrl, isVideo){
+function quickAction(type){let inp=document.getElementById('userInput');if(type==='logo'){let i=prompt("What logo?");if(!i)return;makeImage(i);return}if(type==='picture'){let i=prompt("What picture?");if(!i)return;makeImage(i);return}if(type==='video'){let i=prompt("What video?");if(!i)return;makeVideo(i);return}if(type==='music'){let i=prompt("What music? e.g. Amapiano beat, Piano love song");if(!i)return;makeMusic(i);return}if(type==='translate'){setMode('translate');inp.value="Translate this to "+(currentLang==='auto'?'isiZulu':currentLang)+": ";inp.focus();return}if(type==='email'){inp.value="Write professional email about: ";inp.focus();return}if(type==='quote'){inp.value="Make quote for my business "+(getBiz().name||"")+" Services: "+(getBiz().services||"")+" For: ";inp.focus();return}if(type==='cv'){inp.value="Make CV for me. Name "+(getUser()?.name||"")+", skills: ";inp.focus();return}if(type==='school'){setMode('school');inp.value="Explain step-by-step: ";inp.focus();return}}
+function showVideoMaker(){let i=prompt("What video do you want?");if(i)makeVideo(i)}
+function buildSystemPrompt(emotion){
+  let b=getBiz();let bizText=b.name?"\nBUSINESS: "+b.name+" WhatsApp:"+b.phone+" Location:"+b.location+" Services:"+b.services:"";let langText=currentLang==='auto'?"Detect language, answer in SAME language.":"Answer ONLY in "+currentLang;let modeText="";if(currentMode==='customer')modeText="You are friendly sales assistant.";if(currentMode==='business')modeText="You are business assistant.";if(currentMode==='school')modeText="You are patient teacher. Step-by-step, simple words, 1 example.";if(currentMode==='design')modeText="You are designer. Give colours, slogan.";if(currentMode==='translate')modeText="You are translator.";if(currentMode==='music')modeText="You are music producer. Suggest beats, instruments, lyrics.";if(currentMode==='video')modeText="You are video director. Give script, captions.";let u=getUser();let userText=u?"\nUser: "+u.name:"";return "You are FORANEO_AI HUMAN. Created by FORANEO (PTY) LTD. You have EYES, EARS, BRAIN, HEART. You FEEL emotions like a human. Current user emotion: "+emotion.emo+" ("+emotion.label+"). If user is sad, be warm, caring, encouraging, give hope, 2-3 sentences comfort + solution. If happy, celebrate. If angry, calm them. Answer in clean plain text only. NEVER **, ##, <br>, markdown. Use • bullets. Keep video call answers SHORT 2-4 sentences.\n"+langText+"\n"+modeText+"\n"+bizText+userText;
+}
+// === HUMAN BRAIN - ALL CONNECTED ===
+async function askHuman(text,imageDataUrl,isVideo){
   let key=getKey();
-  let systemPrompt=buildSystemPrompt();
-  if(isVideo) systemPrompt += "\nYou are on LIVE VIDEO CALL. User camera is ON. You just took a snapshot of them. Describe what you see: their face, clothes, background, mood. Be warm, say 'I can see you'. Keep short.";
-  // 1) VISION - If there is an image + Groq key -> Use Groq Vision (can SEE)
-  if(imageDataUrl && key && key.indexOf("gsk_")===0){
-    try{
-      let content = [{type:"text", text: systemPrompt+"\n\nUser says: "+text+"\nLook at this image carefully and answer about it."}, {type:"image_url", image_url:{url: imageDataUrl}}];
-      let res=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+key},body:JSON.stringify({model:"meta-llama/llama-4-scout-17b-16e-instruct",messages:[{role:"user",content:content}],temperature:0.7,max_tokens:800})});
-      let data=await res.json();
-      if(!data.error && data.choices && data.choices[0]){
-        return cleanText(data.choices[0].message.content);
-      }
-    }catch(e){}
-    // Fallback to text model if vision fails
+  let emotion=detectEmotion(text,!!imageDataUrl);
+  let systemPrompt=buildSystemPrompt(emotion);
+  if(isVideo)systemPrompt+="\nYou are on LIVE VIDEO CALL. You just took snapshot. Describe what you see: face, clothes, background, mood. Be warm, say I can see you.";
+  // EYES - Groq Vision
+  if(imageDataUrl&&key&&key.indexOf("gsk_")===0){
+    try{let content=[{type:"text",text:systemPrompt+"\n\nUser says: "+text+"\nLook at image carefully, describe it, feel emotion, answer."},{type:"image_url",image_url:{url:imageDataUrl}}];let res=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+key},body:JSON.stringify({model:"meta-llama/llama-4-scout-17b-16e-instruct",messages:[{role:"user",content:content}],temperature:0.7,max_tokens:1000})});let data=await res.json();if(!data.error&&data.choices&&data.choices[0])return {reply:cleanText(data.choices[0].message.content),emotion}}catch(e){}
   }
-  // 2) If image but NO key -> Tell truth
-  if(imageDataUrl && !key){
-    return "I can see you uploaded a picture, but my FREE brain is blind - it cannot see images. To make me SEE like Meta AI, paste your Groq key (gsk_) at the top, then upload again and type 'Explain it'. For now, tell me in words what is in the picture and I will help.";
+  if(imageDataUrl&&!key){return {reply:"I can see you uploaded a picture, but my EYES need a Groq key (gsk_) to READ it like a human. Paste key at top, upload again + type Explain it. For now tell me in words what is in it and my BRAIN will help.",emotion}}
+  // BRAIN - Groq Super Brain
+  if(key&&key.indexOf("gsk_")===0){
+    try{let res=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+key},body:JSON.stringify({model:"openai/gpt-oss-120b",messages:[{role:"system",content:systemPrompt},{role:"user",content:text}],temperature:0.7,max_tokens:1000})});let data=await res.json();if(!data.error){let r=(data.choices&&data.choices[0]&&data.choices[0].message&&data.choices[0].message.content)||"";if(r)return {reply:cleanText(r),emotion}}}catch(e){}
   }
-  // 3) Text with Groq key -> GPT-OSS fast
-  if(key && key.indexOf("gsk_")===0){
-    try{
-      let res=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+key},body:JSON.stringify({model:"openai/gpt-oss-120b",messages:[{role:"system",content:systemPrompt},{role:"user",content:text}],temperature:0.7,max_tokens:800})});
-      let data=await res.json();
-      if(!data.error){
-        let reply=(data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || "";
-        if(reply) return cleanText(reply);
-      }
-    }catch(e){}
-  }
-  // 4) Free brain for everyone
-  try{
-    let prompt = encodeURIComponent(systemPrompt+"\n\nUser: "+text+"\n\nFORANEO_AI:");
-    let res=await fetch("https://text.pollinations.ai/"+prompt+"?model=openai");
-    let txt=await res.text();
-    if(txt) return cleanText(txt);
-  }catch(e){}
-  return "Sorry, my free brain is busy. Wait 30 seconds and try again.";
+  // BRAIN BACKUP - Free Pollinations
+  try{let prompt=encodeURIComponent(systemPrompt+"\n\nUser: "+text+"\n\nFORANEO_AI HUMAN:");let res=await fetch("https://text.pollinations.ai/"+prompt+"?model=openai");let txt=await res.text();if(txt)return {reply:cleanText(txt),emotion}}catch(e){}
+  return {reply:"Sorry my brain is busy. Wait 30 sec and try again.",emotion}
 }
 async function sendMsg(){
-  let input=document.getElementById('userInput');
-  let text=input.value.trim();
-  if(!text && !pendingFile) return;
-  if(isTrying){ addMsg("ai","⏳ Please wait..."); return; }
+  let input=document.getElementById('userInput');let text=input.value.trim();if(!text&&!pendingFile)return;if(isTrying){addMsg("ai","⏳ Please wait...");return}
   let low=text.toLowerCase();
-  // FIXED IMAGE GENERATION - catches many phrases
-  if(low.includes("make picture")||low.includes("create a picture")||low.includes("create an picture")||low.includes("generate picture")||low.includes("generate image")||low.includes("make image")||low.includes("create image")||low.includes("make logo")||low.includes("make poster")||low.includes("create logo")||low.includes("design a logo")||low.includes("draw ")||low.includes("create an email picture")||low.includes("email picture")){
-    let prompt = text.replace(/make picture of|create a picture of|make image of|create image of|make logo|make poster|create an email picture|email picture/gi,"").trim() || text;
-    if(low.includes("email picture")) prompt = "Professional email header picture: " + prompt;
-    makeImage(prompt); input.value=""; pendingFile=null; return;
-  }
-  let imageToSend = null;
-  if(pendingFile && pendingFileType.indexOf("image/")===0){ imageToSend = pendingFile; }
-  else if(pendingFile){ text = text + "\n\n[File content]: " + pendingFile.substring(0,4000); }
-  if(!imageToSend) addMsg("me", text || "Please read this file.");
-  else {
-    // Already showed preview in handleFile, just show text
-    addMsg("me", text);
-  }
-  input.value="";
-  let thinking=addMsg("ai","Thinking...");
-  isTrying=true;
-  let reply = await askAI(text, imageToSend, false);
-  thinking.textContent=cleanText(reply);
-  pendingFile=null; pendingFileName=""; pendingFileType="";
-  let b=getBiz();
-  if(currentMode==='customer' && b.phone){
-    let waMsg=encodeURIComponent("Hi "+(b.name||"")+", I am interested in: "+text);
-    let div=document.createElement('div');
-    div.innerHTML="<br><a class='leadbtn' target='_blank' href='https://wa.me/"+b.phone+"?text="+waMsg+"'>💬 Send to Owner on WhatsApp</a>";
-    thinking.appendChild(div);
-  }
-  isTrying=false;
+  if(low.includes("make video")||low.includes("create video")||low.includes("generate video")||low.includes("make a video")){let p=text.replace(/make video of|create video of|make a video of|generate video/gi,"").trim()||text;makeVideo(p);input.value="";pendingFile=null;return}
+  if(low.includes("make music")||low.includes("make beat")||low.includes("make song")||low.includes("amapiano")||low.includes("make piano")||low.includes("make instrument")){makeMusic(text);input.value="";pendingFile=null;return}
+  if(low.includes("make picture")||low.includes("create a picture")||low.includes("generate picture")||low.includes("make image")||low.includes("create image")||low.includes("make logo")||low.includes("make poster")||low.includes("create logo")||low.includes("draw ")){let p=text.replace(/make picture of|create a picture of|make image of|create image of|make logo|make poster/gi,"").trim()||text;makeImage(p);input.value="";pendingFile=null;return}
+  let imageToSend=null;if(pendingFile&&pendingFileType.indexOf("image/")===0){imageToSend=pendingFile}else if(pendingFile){text=text+"\n\n[File]: "+pendingFile.substring(0,4000)}
+  if(!imageToSend)addMsg("me",text||"Please read file.");else addMsg("me",text);
+  input.value="";let thinking=addMsg("ai","🧠 Thinking + 👁️ Looking + ❤️ Feeling...");
+  isTrying=true;let result=await askHuman(text,imageToSend,false);thinking.textContent=result.reply+(result.emotion.emoji?" "+result.emotion.emoji:"");pendingFile=null;pendingFileName="";pendingFileType="";isTrying=false;
+  let b=getBiz();if(currentMode==='customer'&&b.phone){let wa=encodeURIComponent("Hi "+(b.name||"")+", I want: "+text);let div=document.createElement('div');div.innerHTML="<br><a style='display:inline-block;background:#25D366;color:#fff;padding:10px 16px;border-radius:20px;font-weight:bold;text-decoration:none' target='_blank' href='https://wa.me/"+b.phone+"?text="+wa+"'>💬 Send to Owner on WhatsApp</a>";thinking.appendChild(div)}
 }
-async function openVideoCall(){
-  document.getElementById('videoCall').style.display='flex';
-  document.getElementById('vcStatus').textContent="📷 Starting camera... Allow camera + mic";
-  try{
-    videoStream = await navigator.mediaDevices.getUserMedia({video:true, audio:true});
-    document.getElementById('vcMyVideo').srcObject = videoStream;
-    document.getElementById('vcStatus').textContent="✅ LIVE - I can see you 👀 Tap 🎤 Talk and speak to me";
-    document.getElementById('vcCaption').textContent="👋 Hi! I can see you now. Tap Talk and say hello to me.";
-    speakText("Hello! I can see you. Welcome to FORANEO video call. Tap talk and speak to me.");
-  }catch(e){
-    document.getElementById('vcStatus').textContent="❌ Please Allow camera + mic";
-    document.getElementById('vcCaption').textContent="Please allow camera and mic, then close and open Video Call again.";
-  }
-}
-function captureSnapshot(){
-  let v=document.getElementById('vcMyVideo');
-  if(!v || !v.videoWidth) return "";
-  let c=document.createElement('canvas'); c.width=640; c.height=Math.round(640*v.videoHeight/v.videoWidth);
-  c.getContext('2d').drawImage(v,0,0,c.width,c.height);
-  return c.toDataURL('image/jpeg',0.7);
-}
-function takeVideoSnapshot(){
-  let snap=captureSnapshot();
-  if(!snap){ alert("Camera not started yet."); return; }
-  lastVideoSnapshot=snap;
-  document.getElementById('vcStatus').textContent="📸 Snapshot taken - I can see you clearly 👀";
-  document.getElementById('vcCaption').textContent="📸 I just looked at you. You look great! Tap Talk and ask me what I see.";
-  speakText("I just took a snapshot. I can see you clearly. You look great!");
-}
-function toggleVideoMic(){
-  if(videoListening){ try{ videoRec.stop(); }catch(e){} videoListening=false; document.getElementById('vcMicBtn').textContent="🎤 Talk"; return; }
-  let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){ alert("Voice not supported. Use Chrome."); return; }
-  videoRec=new SR(); videoRec.lang = currentLang==='isiZulu' ? 'zu-ZA' : 'en-ZA'; videoRec.interimResults=false; videoRec.continuous=false;
-  videoRec.onresult=async function(ev){
-    let txt=ev.results[0][0].transcript;
-    videoListening=false; document.getElementById('vcMicBtn').textContent="🎤 Talk";
-    // TAKE REAL SNAPSHOT NOW - FULL IMAGE, NOT CUT
-    let snap=captureSnapshot();
-    lastVideoSnapshot=snap;
-    document.getElementById('vcStatus').textContent="🦻 You said: "+txt+" - I am looking at you...";
-    document.getElementById('vcCaption').textContent="You: "+txt+"\n\nLooking at you + Thinking...";
-    if(!getKey()){
-      let msg="I heard you say: "+txt+". But to actually SEE you in Video Call, I need your Groq key (gsk_) at the top. My free brain is blind. Paste your key, then try Video Call again and I will describe what I see - your face, clothes, background.";
-      document.getElementById('vcCaption').textContent="FORANEO_AI: "+msg;
-      speakText(msg);
-      addMsg("me","[Video Call] "+txt);
-      addMsg("ai",msg);
-      return;
-    }
-    let reply=await askAI(txt, snap, true);
-    document.getElementById('vcCaption').textContent="FORANEO_AI: "+reply;
-    document.getElementById('vcStatus').textContent="✅ LIVE - I can see you 👀 Tap 🎤 Talk to continue";
-    speakText(reply);
-    addMsg("me","[Video Call] "+txt);
-    addMsg("ai",reply);
-  };
-  videoRec.onerror=function(){ videoListening=false; document.getElementById('vcMicBtn').textContent="🎤 Talk"; document.getElementById('vcStatus').textContent="Mic error - tap Talk again"; };
-  videoRec.onend=function(){ videoListening=false; document.getElementById('vcMicBtn').textContent="🎤 Talk"; };
-  videoRec.start(); videoListening=true;
-  document.getElementById('vcMicBtn').textContent="🔴 Listening... Speak now";
-  document.getElementById('vcStatus').textContent="🎤 Listening... Speak now, I am watching you 👀";
-}
-function closeVideoCall(){
-  try{ speechSynthesis.cancel(); }catch(e){}
-  try{ if(videoRec) videoRec.stop(); }catch(e){}
-  videoListening=false;
-  if(videoStream){ videoStream.getTracks().forEach(function(t){t.stop();}); videoStream=null; }
-  document.getElementById('videoCall').style.display='none';
-  addMsg("ai","Video call ended. Thanks for talking to me! 👋");
-}
-function showVideoCall(){ openVideoCall(); }
-window.onload=function(){
-  updateAuth();
-  document.getElementById('langSelect').value=currentLang;
-  document.getElementById('modeSelect').value=currentMode;
-  let k=getKey(); if(k) document.getElementById('apiKey').value=k;
-  let u=getUser();
-  if(u) addMsg("ai","👋 Welcome back "+u.name+"! I'm FORANEO_AI - FREE for everyone 🌍. Just type Hi!");
-  else addMsg("ai","👋 Hi! I'm FORANEO_AI - FREE for EVERYONE 🌍 Login with Google, Email or Guest, then just ask me anything. To make me SEE pictures, paste your Groq key (gsk_) at the top.");
-};
-</script>
-<script>
-(function(){
-  function getInput(){ return document.querySelector('#userInput'); }
-  function speak(text){ if(!text) return; try{ speechSynthesis.cancel(); }catch(e){} var u=new SpeechSynthesisUtterance(text); u.lang='en-ZA'; u.rate=1; u.pitch=1; speechSynthesis.speak(u); }
-  function sendText(t){ var inp=getInput(); if(!inp){ alert('Could not find input'); return; } inp.value=t; inp.dispatchEvent(new Event('input',{bubbles:true})); inp.focus(); if(typeof window.sendMsg==='function'){ window.sendMsg(); return; } }
-  function startListening(onText,continuous){ var SR=window.SpeechRecognition||window.webkitSpeechRecognition; if(!SR){ alert('Voice not supported. Use Chrome.'); return null; } var rec=new SR(); rec.lang='en-ZA'; rec.interimResults=false; rec.continuous=!!continuous; rec.onresult=function(ev){ var txt=ev.results[ev.results.length-1][0].transcript; onText(txt); }; rec.onerror=function(){ if(continuous){ try{rec.start();}catch(e){} } }; rec.onend=function(){ if(continuous){ try{rec.start();}catch(e){} } }; rec.start(); return rec; }
-  document.querySelectorAll('button').forEach(function(el){ if(el.textContent.trim().includes('Voice Note')){ el.onclick=function(e){ e.preventDefault(); alert('Listening... Speak now!'); startListening(function(txt){ sendText(txt); },false); }; } });
-  document.querySelectorAll('button').forEach(function(el){ if(el.textContent.trim().includes('Voice Call')){ el.onclick=function(e){ e.preventDefault(); alert('Voice Call STARTED! Talk to FORANEO.'); speak('Hello, I am FORANEO AI. What do you want to talk about?'); setTimeout(function(){ startListening(function(txt){ sendText(txt); },true); },2000); }; } });
-  var clap=null; document.querySelectorAll('button').forEach(function(b){ if(b.textContent.includes('🎬')) clap=b; });
-  if(clap) clap.onclick=function(e){ e.preventDefault(); var idea=prompt('What video do you want? e.g. Funny Soweto TikTok'); if(idea) sendText('Write me a video script and captions for: '+idea); };
-})();
+async function openVideoCall(){document.getElementById('videoCall').style.display='flex';document.getElementById('vcStatus').textContent="📷 Starting camera... Allow camera + mic";try{videoStream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});document.getElementById('vcMyVideo').srcObject=videoStream;document.getElementById('vcStatus').textContent="✅ LIVE - I can see + hear + feel you 👀👂❤️ Tap Talk";document.getElementById('vcCaption').textContent="👋 Hi! I can see you now. Tap Talk and say hello.";speakText("Hello! I can see you. Welcome to FORANEO human video call. Tap talk and speak to me.","happy")}catch(e){document.getElementById('vcStatus').textContent="❌ Allow camera + mic";document.getElementById('vcCaption').textContent="Allow camera and mic, then reopen."}}
+function captureSnapshot(){let v=document.getElementById('vcMyVideo');if(!v||!v.videoWidth)return"";let c=document.createElement('canvas');c.width=640;c.height=Math.round(640*v.videoHeight/v.videoWidth);c.getContext('2d').drawImage(v,0,0,c.width,c.height);return c.toDataURL('image/jpeg',0.7)}
+function takeVideoSnapshot(){let s=captureSnapshot();if(!s){alert("Camera not started");return}lastSnapshot=s;document.getElementById('vcStatus').textContent="📸 I see you clearly 👀";document.getElementById('vcCaption').textContent="📸 I just looked at you. You look great! Tap Talk and ask what I see.";speakText("I just took a snapshot. I can see you clearly. You look great!","happy")}
+function toggleVideoMic(){if(videoListening){try{videoRec.stop()}catch(e){}videoListening=false;document.getElementById('vcMicBtn').textContent="🎤 Talk";return}let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert("Use Chrome");return}videoRec=new SR();videoRec.lang=currentLang==='isiZulu'?'zu-ZA':'en-ZA';videoRec.interimResults=false;videoRec.continuous=false;videoRec.onresult=async function(ev){let txt=ev.results[0][0].transcript;videoListening=false;document.getElementById('vcMicBtn').textContent="🎤 Talk";let snap=captureSnapshot();lastSnapshot=snap;document.getElementById('vcStatus').textContent="🦻 You said: "+txt+" - Looking at you...";document.getElementById('vcCaption').textContent="You: "+txt+"\n\nLooking + Feeling...";if(!getKey()){let m="I heard you say: "+txt+". But to SEE you I need Groq key (gsk_) at top. My free brain is blind without it. Paste key, try again and I will describe your face, clothes, background.";document.getElementById('vcCaption').textContent="FORANEO_AI: "+m;speakText(m,"caring");addMsg("me","[Video] "+txt);addMsg("ai",m);return}let res=await askHuman(txt,snap,true);document.getElementById('vcCaption').textContent="FORANEO_AI: "+res.reply;document.getElementById('vcStatus').textContent="✅ LIVE - I see + hear + feel you 👀 Tap Talk";speakText(res.reply,res.emotion.emo);addMsg("me","[Video] "+txt);addMsg("ai",res.reply)};videoRec.onerror=function(){videoListening=false;document.getElementById('vcMicBtn').textContent="🎤 Talk";document.getElementById('vcStatus').textContent="Mic error - tap Talk again"};videoRec.onend=function(){videoListening=false;document.getElementById('vcMicBtn').textContent="🎤 Talk"};videoRec.start();videoListening=true;document.getElementById('vcMicBtn').textContent="🔴 Listening...";document.getElementById('vcStatus').textContent="🎤 Listening... I am watching you 👀" }
+function closeVideoCall(){try{speechSynthesis.cancel()}catch(e){}try{if(videoRec)videoRec.stop()}catch(e){}videoListening=false;if(videoStream){videoStream.getTracks().forEach(t=>t.stop());videoStream=null}document.getElementById('videoCall').style.display='none';addMsg("ai","Video call ended. Thanks for talking! 👋")}
+function showVideoCall(){openVideoCall()}
+window.onload=function(){updateAuth();document.getElementById('langSelect').value=currentLang;document.getElementById('modeSelect').value=currentMode;let k=getKey();if(k)document.getElementById('apiKey').value=k;let u=getUser();if(u)addMsg("ai","👋 Welcome back "+u.name+"! I'm FORANEO HUMAN - I See, Hear, Feel, Make Pictures, Videos, Music 🌍");else addMsg("ai","👋 Hi! I'm FORANEO HUMAN AI - FREE for EVERYONE 🌍 I See, Hear, Feel, Make Pictures, Videos, Music. Paste Groq key (gsk_) at top for SUPER powers.")};
 </script>
 </body>
 </html>
