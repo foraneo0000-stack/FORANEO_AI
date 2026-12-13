@@ -14,18 +14,18 @@
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--blue:#2b7cff;--bg:#f7f8fa;--text:#0f172a;--muted:#64748b;--border:#e2e8f0}
 body{font-family:'Inter',Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex}
-/* Si AVATAR - EXACTLY LIKE SCREENSHOT: Blue circle, foreign text, white Si circle, white bottom */
-.si-avatar{position:relative;width:52px;height:52px;border-radius:50%;background:#0b4bff;overflow:hidden;flex-shrink:0;border:2px solid #0b4bff;display:flex;align-items:center;justify-content:center}
-.si-avatar::before{content:"foreign foreign foreign foreign foreign foreign foreign foreign foreign foreign foreign foreign foreign foreign foreign foreign foreign foreign foreign foreign foreign foreign foreign foreign foreign foreign foreign foreign foreign foreign";position:absolute;inset:0;font-size:7px;line-height:9px;color:#fff;opacity:.9;word-break:break-all;text-align:center;padding:4px}
-.si-avatar::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-22%;height:42%;background:#fff;border-radius:50%}
-.si-center{position:relative;z-index:2;width:26px;height:26px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#0b4bff;letter-spacing:-.5px}
-.si-avatar-lg{width:140px;height:140px;border-width:3px}
-.si-avatar-lg::before{font-size:13px;line-height:16px;padding:10px}
-.si-avatar-lg .si-center{width:56px;height:56px;font-size:28px}
-.si-avatar-vc{width:220px;height:220px;border:5px solid #0b4bff}
-.si-avatar-vc::before{font-size:19px;line-height:24px;padding:16px}
-.si-avatar-vc .si-center{width:88px;height:88px;font-size:42px}
-.si-avatar-vc.talking{box-shadow:0 0 40px #25D366;border-color:#25D366;transform:scale(1.05)}
+/* FORANEO_AI AVATAR - Blue circle, FORANEO text, white F circle */
+.fa-avatar{position:relative;width:52px;height:52px;border-radius:50%;background:#0b4bff;overflow:hidden;flex-shrink:0;border:2px solid #0b4bff;display:flex;align-items:center;justify-content:center}
+.fa-avatar::before{content:"FORANEO FORANEO FORANEO FORANEO FORANEO FORANEO FORANEO FORANEO FORANEO FORANEO FORANEO FORANEO";position:absolute;inset:0;font-size:7px;line-height:9px;color:#fff;opacity:.9;word-break:break-all;text-align:center;padding:4px}
+.fa-avatar::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-22%;height:42%;background:#fff;border-radius:50%}
+.fa-center{position:relative;z-index:2;width:26px;height:26px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#0b4bff}
+.fa-avatar-lg{width:140px;height:140px;border-width:3px}
+.fa-avatar-lg::before{font-size:12px;line-height:16px;padding:10px}
+.fa-avatar-lg .fa-center{width:56px;height:56px;font-size:28px}
+.fa-avatar-vc{width:220px;height:220px;border:5px solid #0b4bff}
+.fa-avatar-vc::before{font-size:18px;line-height:24px;padding:16px}
+.fa-avatar-vc .fa-center{width:88px;height:88px;font-size:42px}
+.fa-avatar-vc.talking{box-shadow:0 0 40px #25D366;border-color:#25D366;transform:scale(1.05)}
 .sidebar{width:300px;background:#0f172a;color:#fff;display:flex;flex-direction:column;padding:16px 12px;position:fixed;left:0;top:0;bottom:0;z-index:20;overflow-y:auto}
 .sidebar-logo{display:flex;align-items:center;gap:12px;padding:6px 8px 14px;border-bottom:1px solid rgba(255,255,255,.12)}
 .sidebar-logo img{width:52px;height:52px;border-radius:12px;border:2px solid var(--blue);background:#fff;object-fit:contain}
@@ -114,7 +114,7 @@ select{padding:8px 10px;border-radius:20px;border:1px solid var(--border);font-w
 .vc-type button{padding:12px 18px;border-radius:25px;border:0;background:var(--blue);color:#fff;font-weight:700}
 #foraneoWidget{position:fixed;right:16px;bottom:16px;z-index:99999;display:none}
 #foraneoWidgetBtn{width:60px;height:60px;border-radius:50%;background:#fff;border:3px solid #0b4bff;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.3);overflow:hidden;padding:0}
-#foraneoWidgetBtn .si-avatar{width:100%;height:100%;border:0}
+#foraneoWidgetBtn .fa-avatar{width:100%;height:100%;border:0}
 #foraneoWidgetBox{width:360px;max-width:calc(100vw - 32px);height:520px;max-height:80vh;background:#fff;border-radius:16px;overflow:hidden;display:none;flex-direction:column;box-shadow:0 12px 40px rgba(0,0,0,.3);margin-bottom:10px}
 .hamburger{display:none}
 @media(max-width:900px){.sidebar{display:none}.main{margin-left:0}.cards{grid-template-columns:1fr}.hero h1{font-size:26px}.hamburger{display:block}}
@@ -152,9 +152,9 @@ select{padding:8px 10px;border-radius:20px;border:1px solid var(--border);font-w
 </div>
 <div id="pausedBanner" class="paused-banner" style="display:none">Service Paused — Contact FORANEO (PTY) LTD</div>
 <div class="hero" id="hero">
-<div style="display:flex;justify-content:center"><div class="si-avatar si-avatar-lg"><div class="si-center">Si</div></div></div>
+<div style="display:flex;justify-content:center"><div class="fa-avatar fa-avatar-lg"><div class="fa-center">F</div></div></div>
 <h1>Hello, I'm <span>FORANEO_AI</span><br>What can I do for you today?</h1>
-<p>FORANEO NET • HOME AI<br><br>Si is Foraneo's public AI. Ask about the company, the four departments, the timetables or the BEE affidavit — or ask for an image.<br><br>We install FORANEO_AI in websites, apps, and as an app. FORANEO_AI can help with translating languages, read your website or app data, can talk to your customers and send them to you, contact your customers, make work faster by assisting, generate or create designs, logos, edit pictures and videos, and can assist with school works.<br><br>Built by <b>FORANEO (PTY) LTD</b> • Department: <b>FORANEO NET</b> • Motto: <b>FOREGO</b> • Source: <b>https://foraneo4.base44.app</b></p>
+<p>FORANEO NET • HOME AI<br><br>I am FORANEO_AI, built by FORANEO (PTY) LTD. Ask about the company, the four departments, the timetables or the BEE affidavit — or ask for an image.<br><br>We install FORANEO_AI in websites, apps, and as an app. FORANEO_AI can help with translating languages, read your website or app data, can talk to your customers and send them to you, contact your customers, make work faster by assisting, generate or create designs, logos, edit pictures and videos, and can assist with school works.<br><br>Built by <b>FORANEO (PTY) LTD</b> • Department: <b>FORANEO NET</b> • Motto: <b>FOREGO</b> • Source: <b>https://foraneo4.base44.app</b></p>
 <div class="hero-badges"><span>Translate</span><span>Reads Website Data</span><span>Talks to Customers</span><span>Sends Leads to You</span><span>Designs + Logos</span><span>Edit Pictures + Videos</span><span>School Work</span></div>
 </div>
 <div class="pricing"><div class="pricing-box"><div><b>FORANEO NET — AI Rental</b><br><span>R1 100 — monthly AI service(s) • Lives in your website, app, or as an app • FORANEO (PTY) LTD • FOREGO</span></div><button onclick="openAdmin()">Rent FORANEO_AI — R1 100/mo →</button></div></div>
@@ -163,7 +163,7 @@ select{padding:8px 10px;border-radius:20px;border:1px solid var(--border);font-w
 <div class="card"><h3>Website / App Data</h3><p style="font-size:13px;color:#64748b">Paste your website text, menu, prices, services here. FORANEO_AI will read it and answer customers correctly, and send leads to you on WhatsApp 0671764450.</p><textarea id="siteDataInput" rows="3" placeholder="Paste your website / app data here..."></textarea><button class="btn-blue" onclick="saveSiteData()">Save Website Data</button><div style="margin-top:8px;background:#e8f5e9;color:#2e7d32;padding:10px;border-radius:10px;font-size:13px">FORANEO (PTY) LTD • FORANEO NET • FOREGO • 0671764450</div></div>
 </div>
 <div class="cards">
-<div class="card"><h3>Settings</h3><p style="font-size:13px;color:#64748b">Works without a key. Paste key below for faster responses.</p><div style="display:flex;gap:8px;margin-top:10px"><input id="apiKey" type="password" placeholder="Paste Key (Optional)"><button class="btn-blue" style="width:auto;padding:11px 18px" onclick="saveKey()">Save</button></div></div>
+<div class="card"><h3>Settings</h3><p style="font-size:13px;color:#64748b">Works without a key. Paste key below for faster / smarter responses.</p><div style="display:flex;gap:8px;margin-top:10px"><input id="apiKey" type="password" placeholder="Paste Key (Optional)"><button class="btn-blue" style="width:auto;padding:11px 18px" onclick="saveKey()">Save</button></div></div>
 <div class="card"><h3>Embed FORANEO_AI In Any Website / App</h3><p style="font-size:13px;color:#64748b">Copy 1 line, paste in any website. FORANEO_AI appears as bubble, talks to customers, sends them to you.</p><button class="btn-dark" onclick="openEmbedModal()">Get Embed Code →</button><button class="btn-blue" onclick="installApp()">Install As App</button></div>
 </div>
 <div id="chat"></div>
@@ -187,7 +187,7 @@ select{padding:8px 10px;border-radius:20px;border:1px solid var(--border);font-w
 <div class="small"><b>FORANEO_AI</b> • Created by <b>FORANEO (PTY) LTD</b> • Department: <b>FORANEO NET</b> • Motto: <b>FOREGO</b> • Rental: <b>R1 100 / month</b> • Owner: foraneo0000@gmail.com • 0671764450 • Info from: https://foraneo4.base44.app</div>
 </div>
 <div id="adminModal" class="modal"><div>
-<div style="text-align:center"><div class="si-avatar" style="width:90px;height:90px;margin:0 auto"><div class="si-center" style="width:44px;height:44px;font-size:22px">Si</div></div></div>
+<div style="text-align:center"><div class="fa-avatar" style="width:90px;height:90px;margin:0 auto"><div class="fa-center" style="width:44px;height:44px;font-size:22px">F</div></div></div>
 <h3 style="text-align:center">FORANEO ADMIN — FORANEO (PTY) LTD</h3>
 <div id="adminLogin">
 <input id="adminEmail" type="email" placeholder="Admin Email">
@@ -221,10 +221,10 @@ select{padding:8px 10px;border-radius:20px;border:1px solid var(--border);font-w
 <button style="background:#ccc;color:#000" onclick="closeEmbedModal()">Close</button>
 </div></div>
 <div id="bizModal" class="modal"><div><h3>My Business / Website Data — FORANEO NET</h3><input id="bizName" placeholder="Business Name"><input id="bizPhone" placeholder="WhatsApp Number"><input id="bizLocation" placeholder="Location"><textarea id="bizServices" rows="4" placeholder="Products / Services + Prices"></textarea><textarea id="bizHours" rows="2" placeholder="Hours, Delivery"></textarea><textarea id="bizSiteData" rows="4" placeholder="Paste full website / app data here"></textarea><button onclick="saveBusiness()">Save Business + Website Data</button><button style="background:#ccc;color:#000" onclick="closeBusiness()">Close</button></div></div>
-<div id="videoCall"><div class="vc-top"><div class="vc-ai-label">FORANEO_AI • LIVE — FORANEO (PTY) LTD • FOREGO</div><div id="vcAiImg" class="si-avatar si-avatar-vc"><div class="si-center">Si</div></div><div class="vc-you"><video id="vcMyVideo" autoplay playsinline muted></video></div><div id="vcStatus" class="vc-ai-status">Connecting...</div></div><div id="vcCaption" class="vc-caption">Hi! I am FORANEO_AI — FOREGO. Talk or type, I will speak back.</div><div class="vc-controls"><button id="vcMicBtn" class="vc-mic" onclick="toggleVideoMic()">Tap To Talk</button><button onclick="testVideoVoice()" style="background:#fff;color:#111">Test Voice</button><button class="vc-end" onclick="closeVideoCall()" style="background:#ff4444;color:#fff">End</button></div><div class="vc-type"><input id="vcInput" placeholder="Type here + Send - I will speak it" onkeydown="if(event.key==='Enter') sendVideoText()"><button onclick="sendVideoText()">Send</button></div></div>
-<div id="foraneoWidget"><div id="foraneoWidgetBox"></div><button id="foraneoWidgetBtn" onclick="toggleWidget()"><div class="si-avatar"><div class="si-center">Si</div></div></button></div>
+<div id="videoCall"><div class="vc-top"><div class="vc-ai-label">FORANEO_AI • LIVE — FORANEO (PTY) LTD • FOREGO</div><div id="vcAiImg" class="fa-avatar fa-avatar-vc"><div class="fa-center">F</div></div><div class="vc-you"><video id="vcMyVideo" autoplay playsinline muted></video></div><div id="vcStatus" class="vc-ai-status">Connecting...</div></div><div id="vcCaption" class="vc-caption">Hi! I am FORANEO_AI — FOREGO. Talk or type, I will speak back.</div><div class="vc-controls"><button id="vcMicBtn" class="vc-mic" onclick="toggleVideoMic()">Tap To Talk</button><button onclick="testVideoVoice()" style="background:#fff;color:#111">Test Voice</button><button class="vc-end" onclick="closeVideoCall()" style="background:#ff4444;color:#fff">End</button></div><div class="vc-type"><input id="vcInput" placeholder="Type here + Send - I will speak it" onkeydown="if(event.key==='Enter') sendVideoText()"><button onclick="sendVideoText()">Send</button></div></div>
+<div id="foraneoWidget"><div id="foraneoWidgetBox"></div><button id="foraneoWidgetBtn" onclick="toggleWidget()"><div class="fa-avatar"><div class="fa-center">F</div></div></button></div>
 <script>
-// FIXED: No password in file. First login sets it in YOUR browser only (sessionStorage).
+// FORANEO_AI - NO password in file. You set your Admin Code on first login, saved in YOUR browser only.
 const ADMIN_EMAIL="foraneo0000@gmail.com";
 const ADMIN_PHONE="0671764450";
 const RENTAL_PRICE="R1 100 / month";
@@ -234,58 +234,55 @@ const MOTTO="FOREGO";
 const FORANEO_SITE="https://foraneo4.base44.app";
 let pendingFile=null,pendingFileName="",pendingFileType="",currentLang=localStorage.getItem('foraneo_lang')||'English',currentMode=localStorage.getItem('foraneo_mode')||'general',videoStream=null,videoRec=null,videoListening=false,lastImagePrompt="",lastImageUrl="",lastVideoPrompt="",videoCallOpen=false,drillPlaying=false,currentChatId=null,adminLoggedIn=false,foraneoSiteText="";
 const GOOGLE_CLIENT_ID="500054193295-nn94sjr27avbo18e22rkt47r92qr2otu.apps.googleusercontent.com";
-// ===== FORANEO (PTY) LTD — OFFICIAL INFO FROM https://foraneo4.base44.app =====
 const FORANEO_INFO = `FORANEO (PTY) LTD — Official info from ${FORANEO_SITE}
-FORANEO NET • HOME AI — Si is Foraneo's public AI. Ask about the company, the four departments, the timetables or the BEE affidavit — or ask for an image.
+FORANEO NET • HOME AI — FORANEO_AI is Foraneo's public AI. Ask about the company, the four departments, the timetables or the BEE affidavit — or ask for an image.
 Company: FORANEO (PTY) LTD
 Department: FORANEO NET
-AI: FORANEO_AI — also called Si on the FORANEO website
+AI: FORANEO_AI
 Motto: FOREGO
 Owner Contact: foraneo0000@gmail.com • 0671764450
 Departments: FORANEO has four departments. FORANEO NET is one of them — it installs FORANEO_AI in websites, apps, and as an app.
 FORANEO NET Services: We install FORANEO_AI in websites, apps, and as an app. FORANEO_AI can help with translating languages, read your website or app data, can talk to your customers and send them to you, contact your customers, make work faster by assisting, generate or create designs, logos, edit pictures and videos, and can assist with school works.
 Rental: AI — R1 100 — monthly AI service(s)
-Timetables: Ask on ${FORANEO_SITE} for the latest timetables — FORANEO_AI will check the website.
+Timetables: Ask on ${FORANEO_SITE} for the latest timetables.
 BEE Affidavit: FORANEO (PTY) LTD has a BEE affidavit — ask on ${FORANEO_SITE} for the latest document.
 If user asks about FORANEO (PTY) LTD, always answer from this info first, and say: Source: ${FORANEO_SITE}. Do NOT guess other departments, prices, or timetables. If you do not know, say: Check ${FORANEO_SITE} or contact ${ADMIN_EMAIL} • ${ADMIN_PHONE}.`;
 async function loadForaneoSite(){
   try{
     let res=await fetch(FORANEO_SITE);
     let txt=await res.text();
-    // Strip HTML to text, keep first 4000 chars
     let clean=txt.replace(/<script[^>]*>[\s\S]*?<\/script>/gi,"").replace(/<style[^>]*>[\s\S]*?<\/style>/gi,"").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
     if(clean && clean.length>100) foraneoSiteText=clean.substring(0,4000);
   }catch(e){ foraneoSiteText=""; }
 }
 function getForaneoAnswer(text){
   let t=text.toLowerCase();
-  if(t.includes("foraneo")||t.includes("company")||t.includes("department")||t.includes("timetable")||t.includes("bee")||t.includes("affidavit")||t.includes("si")||t.includes("who are you")||t.includes("what is foraneo")){
+  if(t.includes("foraneo")||t.includes("company")||t.includes("department")||t.includes("timetable")||t.includes("bee")||t.includes("affidavit")||t.includes("who are you")||t.includes("what is foraneo")){
     let extra=foraneoSiteText?("\n\nLive from "+FORANEO_SITE+": "+foraneoSiteText):"";
     if(t.includes("timetable")) return "For timetables, please check the latest on "+FORANEO_SITE+" — FORANEO (PTY) LTD updates timetables there. If you tell me which department / which timetable, I will help you read it. Contact: "+ADMIN_EMAIL+" • "+ADMIN_PHONE+" • Source: "+FORANEO_SITE+extra;
     if(t.includes("bee")||t.includes("affidavit")) return "FORANEO (PTY) LTD has a BEE affidavit. For the latest BEE affidavit document, please check "+FORANEO_SITE+" or contact "+ADMIN_EMAIL+" • "+ADMIN_PHONE+". Source: "+FORANEO_SITE+extra;
     if(t.includes("department")) return "FORANEO (PTY) LTD has four departments. One of them is FORANEO NET — it installs FORANEO_AI in websites, apps, and as an app. For the full list of all four departments, check "+FORANEO_SITE+". Source: "+FORANEO_SITE+extra;
-    if(t.includes("si")) return "Si is Foraneo's public AI — that is me, FORANEO_AI. On "+FORANEO_SITE+", Si says: Ask about the company, the four departments, the timetables or the BEE affidavit — or ask for an image. I am here to help with that, plus translating, reading website data, talking to customers, designs, logos, editing pictures + videos, and school work. Source: "+FORANEO_SITE;
-    return "FORANEO (PTY) LTD — Department: FORANEO NET • AI: FORANEO_AI (Si) • Motto: FOREGO • Owner: "+ADMIN_EMAIL+" • "+ADMIN_PHONE+"\n\nSi is Foraneo's public AI. Ask about the company, the four departments, the timetables or the BEE affidavit — or ask for an image.\n\nFORANEO NET: We install FORANEO_AI in websites, apps, and as an app. FORANEO_AI can help with translating languages, read your website or app data, can talk to your customers and send them to you, contact your customers, make work faster by assisting, generate or create designs, logos, edit pictures and videos, and can assist with school works.\n\nRental: "+RENTAL_PRICE+"\n\nSource: "+FORANEO_SITE+extra;
+    if(t.includes("who are you")||t.includes("your name")) return "I am FORANEO_AI — built by FORANEO (PTY) LTD, Department: FORANEO NET, Motto: FOREGO. I am NOT called Si. My name is FORANEO_AI. Source: "+FORANEO_SITE;
+    return "FORANEO (PTY) LTD — Department: FORANEO NET • AI: FORANEO_AI • Motto: FOREGO • Owner: "+ADMIN_EMAIL+" • "+ADMIN_PHONE+"\n\nI am FORANEO_AI. Ask about the company, the four departments, the timetables or the BEE affidavit — or ask for an image.\n\nFORANEO NET: We install FORANEO_AI in websites, apps, and as an app. FORANEO_AI can help with translating languages, read your website or app data, can talk to your customers and send them to you, contact your customers, make work faster by assisting, generate or create designs, logos, edit pictures and videos, and can assist with school works.\n\nRental: "+RENTAL_PRICE+"\n\nSource: "+FORANEO_SITE+extra;
   }
   return "";
 }
 function getUrlParam(n){let u=new URLSearchParams(window.location.search);return u.get(n)}
-function checkLicence(){let key=getUrlParam('client');if(!key) return true;let clients=getClients();let c=clients.find(x=>x.key===key);if(!c){showPaused("Invalid licence. Contact "+COMPANY+" — "+ADMIN_EMAIL+" — "+ADMIN_PHONE);return false}if(c.status!=="paid" || (c.expiry && new Date(c.expiry) < new Date())){showPaused("Client "+c.name+" — PAUSED. Not paid / Expired. Contact "+COMPANY+" to renew "+RENTAL_PRICE);return false}document.getElementById('hero').innerHTML="<div style='display:flex;justify-content:center'><div class='si-avatar si-avatar-lg'><div class='si-center'>Si</div></div></div><h1>Hello, I'm <span>FORANEO_AI</span><br>Welcome to "+c.name+"</h1><p>Built by "+COMPANY+" • "+DEPT+" • "+MOTTO+"</p>";return true}
+function checkLicence(){let key=getUrlParam('client');if(!key) return true;let clients=getClients();let c=clients.find(x=>x.key===key);if(!c){showPaused("Invalid licence. Contact "+COMPANY+" — "+ADMIN_EMAIL+" — "+ADMIN_PHONE);return false}if(c.status!=="paid" || (c.expiry && new Date(c.expiry) < new Date())){showPaused("Client "+c.name+" — PAUSED. Not paid / Expired. Contact "+COMPANY+" to renew "+RENTAL_PRICE);return false}document.getElementById('hero').innerHTML="<div style='display:flex;justify-content:center'><div class='fa-avatar fa-avatar-lg'><div class='fa-center'>F</div></div></div><h1>Hello, I'm <span>FORANEO_AI</span><br>Welcome to "+c.name+"</h1><p>Built by "+COMPANY+" • "+DEPT+" • "+MOTTO+"</p>";return true}
 function showPaused(msg){document.getElementById('pausedBanner').style.display='block';document.getElementById('pausedBanner').textContent=msg;document.getElementById('userInput').disabled=true;document.getElementById('userInput').placeholder="Service Paused — Contact FORANEO (PTY) LTD — "+ADMIN_PHONE}
 function getClients(){try{return JSON.parse(localStorage.getItem('foraneo_clients')||"[]")}catch(e){return[]}}
 function saveClients(list){localStorage.setItem('foraneo_clients',JSON.stringify(list))}
 function openAdmin(){document.getElementById('adminModal').style.display='flex';if(adminLoggedIn){document.getElementById('adminLogin').style.display='none';document.getElementById('adminPanel').style.display='block';renderClients()}}
 function closeAdmin(){document.getElementById('adminModal').style.display='none'}
-// FIXED adminLogin - no hardcoded password
 function adminLogin(){let email=document.getElementById('adminEmail').value.trim().toLowerCase();let phone=document.getElementById('adminPhone').value.trim().replace(/\s/g,'');let pass=document.getElementById('adminPass').value.trim();if(email!==ADMIN_EMAIL || phone!==ADMIN_PHONE){alert("Wrong Admin login.");return}let saved=sessionStorage.getItem('foraneo_admin_pass');if(!saved){if(pass.length<4){alert("Choose a code of 4+ characters for first setup.");return}sessionStorage.setItem('foraneo_admin_pass',pass);adminLoggedIn=true;document.getElementById('adminLogin').style.display='none';document.getElementById('adminPanel').style.display='block';renderClients();addMsg("ai","Admin logged in as "+ADMIN_EMAIL+" • "+ADMIN_PHONE+". — FOREGO.");return}if(pass===saved){adminLoggedIn=true;document.getElementById('adminLogin').style.display='none';document.getElementById('adminPanel').style.display='block';renderClients();addMsg("ai","Admin logged in as "+ADMIN_EMAIL+" • "+ADMIN_PHONE+". — FOREGO.")}else{alert("Wrong Admin login.")}}
 function adminLogout(){adminLoggedIn=false;document.getElementById('adminLogin').style.display='block';document.getElementById('adminPanel').style.display='none'}
 function addClient(){let name=document.getElementById('clientName').value.trim();let site=document.getElementById('clientSite').value.trim();let phone=document.getElementById('clientPhone').value.trim();let expiry=document.getElementById('clientExpiry').value;let paid=document.getElementById('clientPaid').value;if(!name){alert("Enter client name");return}let key="FORANEO-"+Math.random().toString(36).substring(2,8).toUpperCase();let clients=getClients();clients.unshift({id:Date.now(),name:name,site:site,phone:phone,expiry:expiry,status:paid,key:key});saveClients(clients);renderClients();alert("Client added!\nName: "+name+"\nKey: "+key+"\nStatus: "+paid+"\nPrice: "+RENTAL_PRICE);document.getElementById('clientName').value=""}
 function renderClients(){let list=document.getElementById('clientList');let clients=getClients();if(clients.length===0){list.innerHTML='<p style="font-size:13px;color:#888">No clients yet.</p>';return}list.innerHTML="";clients.forEach(c=>{let div=document.createElement('div');div.className="client-row";let isPaid=c.status==="paid" && (!c.expiry || new Date(c.expiry)>=new Date());div.innerHTML='<div><b>'+c.name+'</b><br><span style="font-size:12px;color:#64748b">Site: '+(c.site||"-")+' • Key: '+c.key+' • Expiry: '+(c.expiry||"No expiry")+' • '+RENTAL_PRICE+'</span><br><span style="color:'+(isPaid?"#2e7d32":"#ff4444")+';font-weight:700">'+(isPaid?"ACTIVE":"PAUSED")+'</span></div>';let btnWrap=document.createElement('div');btnWrap.style.display='flex';btnWrap.style.gap='6px';let toggle=document.createElement('button');toggle.textContent=isPaid?"Pause":"Resume";toggle.style.background=isPaid?"#ff4444":"#25D366";toggle.style.color="#fff";toggle.onclick=function(){toggleClient(c.id)};let embedBtn=document.createElement('button');embedBtn.textContent="Embed";embedBtn.style.background="#0f172a";embedBtn.style.color="#fff";embedBtn.onclick=function(){showEmbedForClient(c)};let del=document.createElement('button');del.textContent="Delete";del.style.background="#ccc";del.onclick=function(){if(confirm("Delete "+c.name+"?")){saveClients(getClients().filter(x=>x.id!==c.id));renderClients()}};btnWrap.appendChild(toggle);btnWrap.appendChild(embedBtn);btnWrap.appendChild(del);div.appendChild(btnWrap);list.appendChild(div)})}
 function toggleClient(id){let clients=getClients();let c=clients.find(x=>x.id===id);if(!c)return;c.status=c.status==="paid"?"unpaid":"paid";saveClients(clients);renderClients();alert(c.name+" is now "+(c.status==="paid"?"ACTIVE":"PAUSED"))}
-function showEmbedForClient(c){let code='<script src="https://foraneoai.vercel.app/embed.js?client='+c.key+'" onerror="console.log(\'FORANEO embed failed to load\')"><\/script>\n<!-- FORANEO_AI for '+c.name+' • '+COMPANY+' • '+DEPT+' • '+MOTTO+' -->';document.getElementById('embedPreview').textContent=code;document.getElementById('generalEmbed').textContent=code}
+function showEmbedForClient(c){let code='<script src="https://foraneoai.vercel.app/embed.js?client='+c.key+'" onerror="console.log(\'FORANEO embed failed\')"><\/script>\n<!-- FORANEO_AI for '+c.name+' • '+COMPANY+' • '+DEPT+' • '+MOTTO+' -->';document.getElementById('embedPreview').textContent=code;document.getElementById('generalEmbed').textContent=code}
 function copyEmbed(){let t=document.getElementById('embedPreview').textContent;navigator.clipboard.writeText(t).then(()=>alert("Embed code copied!"))}
 function copyGeneralEmbed(){let t=document.getElementById('generalEmbed').textContent;navigator.clipboard.writeText(t).then(()=>alert("Copied!"))}
-function openEmbedModal(){let base='<script src="https://foraneoai.vercel.app/embed.js" onerror="console.log(\'FORANEO embed failed to load\')"><\/script>\n<!-- FORANEO_AI • '+COMPANY+' • '+DEPT+' • '+MOTTO+' -->';document.getElementById('generalEmbed').textContent=base;document.getElementById('embedModal').style.display='flex'}
+function openEmbedModal(){let base='<script src="https://foraneoai.vercel.app/embed.js" onerror="console.log(\'FORANEO embed failed\')"><\/script>\n<!-- FORANEO_AI • '+COMPANY+' • '+DEPT+' • '+MOTTO+' -->';document.getElementById('generalEmbed').textContent=base;document.getElementById('embedModal').style.display='flex'}
 function closeEmbedModal(){document.getElementById('embedModal').style.display='none'}
 function installApp(){let manifest={name:"FORANEO_AI",short_name:"FORANEO_AI",start_url:"https://foraneoai.vercel.app",display:"standalone",background_color:"#ffffff",theme_color:"#2b7cff",description:"FORANEO_AI — "+COMPANY+" • "+DEPT+" • "+MOTTO,icons:[{src:"logo.png",sizes:"512x512",type:"image/png"}]};let blob=new Blob([JSON.stringify(manifest)],{type:'application/json'});let url=URL.createObjectURL(blob);let link=document.createElement('link');link.rel='manifest';link.href=url;document.head.appendChild(link);alert("To Install As App:\n1. Tap ⋮ in Chrome\n2. Tap 'Add to Home screen'\n3. FORANEO_AI appears with YOUR logo")}
 function getAllChats(){try{return JSON.parse(localStorage.getItem('foraneo_all_chats')||"[]")}catch(e){return[]}}
@@ -322,34 +319,58 @@ function logout(){localStorage.removeItem('foraneo_user');updateAuth();addMsg("a
 function saveKey(){let k=document.getElementById('apiKey').value.trim();if(!k){alert("Paste key");return}localStorage.setItem('foraneo_key',k);addMsg("ai","Settings saved!")}
 function renderMsg(who,text,image,time){
   let c=document.getElementById('chat');let d=document.createElement('div');d.className="msg "+(who==="me"?"me":"ai");
-  if(who==="ai"){let av=document.createElement('div');av.className="si-avatar";av.innerHTML='<div class="si-center">Si</div>';d.appendChild(av)}
+  if(who==="ai"){let av=document.createElement('div');av.className="fa-avatar";av.innerHTML='<div class="fa-center">F</div>';d.appendChild(av)}
   let body=document.createElement('div');body.className="msg-body";
   let lab=document.createElement('div');lab.className="msg-label";lab.textContent=who==="me"?"You":"FORANEO_AI • "+COMPANY+" • "+MOTTO;body.appendChild(lab);
   let t=document.createElement('div');t.textContent=cleanText(text);body.appendChild(t);
-  if(image){let im=document.createElement('img');im.src=image;body.appendChild(im)}
+  if(image){let im=document.createElement('img');im.src=image;im.style.maxWidth="100%";im.style.borderRadius="10px";body.appendChild(im)}
   let tm=document.createElement('div');tm.style.fontSize="11px";tm.style.color="#94a3b8";tm.style.marginTop="6px";tm.style.textAlign="right";tm.textContent=time||new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});body.appendChild(tm);
   d.appendChild(body);c.appendChild(d);c.scrollTop=c.scrollHeight;return d;
 }
 function addMsg(who,text,image){document.getElementById('hero').style.display='none';saveMsgToChat(who,text,image);return renderMsg(who,text,image)}
-function showHelp(){addMsg("ai","FORANEO_AI — "+COMPANY+" • "+DEPT+" • "+MOTTO+" • Rental "+RENTAL_PRICE+" • Owner: "+ADMIN_EMAIL+" • "+ADMIN_PHONE+" • Info from: "+FORANEO_SITE+"\n\nWe install FORANEO_AI in websites, apps, and as an app.\n• Translate • Read website data • Talk to customers • Contact customers • Make work faster • Designs, logos, edit pictures + videos • School works\n\nSi is Foraneo's public AI. Ask about the company, the four departments, the timetables or the BEE affidavit — or ask for an image.")}
+function showHelp(){addMsg("ai","FORANEO_AI — "+COMPANY+" • "+DEPT+" • "+MOTTO+" • Rental "+RENTAL_PRICE+" • Owner: "+ADMIN_EMAIL+" • "+ADMIN_PHONE+" • Info from: "+FORANEO_SITE+"\n\nWe install FORANEO_AI in websites, apps, and as an app.\n• Translate • Read website data • Talk to customers • Contact customers • Make work faster • Designs, logos, edit pictures + videos • School works\n\nI am FORANEO_AI. Ask about the company, the four departments, the timetables or the BEE affidavit — or ask for an image.")}
 function detectEmotion(text){let t=(text||"").toLowerCase();if(t.match(/sad|depress|hurt|pain|cry|lonely|tired|stress|angry|mad|hate|worried|scared|lost|broke|fail/))return{emo:"sad"};if(t.match(/happy|excited|great|amazing|love|awesome|congrats|win|celebrat|funny|lol|thank/))return{emo:"happy"};if(t.match(/help|urgent|emergency|desperate|please/))return{emo:"caring"};return{emo:"neutral"}}
-function localBrain(text){
+  function localBrain(text){
   let t=text.toLowerCase();let biz=getBiz();let site=getSiteData();
   let bizInfo=biz.name?(" Business: "+biz.name+" Services: "+biz.services+" Website Data: "+site):"";
-  if(t.includes("hello")||t.startsWith("hi")) return "Hello! I'm FORANEO_AI from "+COMPANY+" — "+MOTTO+". How can I help? I translate, read website data, talk to customers, make designs, logos, edit pictures + videos, help with school."+bizInfo;
+  if(t.includes("hello")||t==="hi"||t.startsWith("hi ")) return "Hello! I'm FORANEO_AI from "+COMPANY+" — "+MOTTO+". How can I help? I translate, read website data, talk to customers, make designs, logos, edit pictures + videos, help with school."+bizInfo;
   if(t.includes("price")||t.includes("how much")) return "FORANEO_AI rental is "+RENTAL_PRICE+". Contact owner: "+ADMIN_EMAIL+" • "+ADMIN_PHONE+". "+bizInfo;
-  if(t.includes("capitec")) return "For Capitec: Check money, number updated, go to branch with ID + card.";
-    if(t.includes("thank")) return "You're welcome! "+MOTTO;
-  if(t.includes("sad")||t.includes("tired")) return "I'm sorry you feel that way. Take a deep breath. You are strong. "+MOTTO;
-  return "";
+  if(t.includes("who are you")||t.includes("your name")) return "I am FORANEO_AI — built by FORANEO (PTY) LTD, Department: FORANEO NET, Motto: FOREGO. My name is FORANEO_AI.";
+  if(t.includes("photosynthesis")) return "Photosynthesis is how plants make food:\nSunlight + Water + Carbon Dioxide = Sugar + Oxygen.\nPlants use sunlight in their leaves (chlorophyll) to make glucose for energy, and release oxygen we breathe. Without photosynthesis, there would be no food and no oxygen.";
+  if(t.includes("water cycle")||t.includes("watercycle")) return "Water Cycle — 4 steps:\n1. Evaporation: Sun heats water in rivers, sea, dams — it becomes vapour.\n2. Condensation: Vapour cools in sky and becomes clouds.\n3. Precipitation: Clouds get heavy — rain falls.\n4. Collection: Rain goes back to rivers, dams, ground. Then it starts again.";
+  if(t.includes("gravity")) return "Gravity is the force that pulls everything towards Earth. Isaac Newton discovered it. That's why when you drop something, it falls down, not up. The Moon stays around Earth because of gravity too.";
+  if(t.includes("solar system")) return "Solar System — 8 planets around the Sun:\n1 Mercury, 2 Venus, 3 Earth (we live here), 4 Mars, 5 Jupiter (biggest), 6 Saturn (has rings), 7 Uranus, 8 Neptune. The Sun is a star in the middle.";
+  if(t.includes("electricity")||t.includes("current")) return "Electricity is the flow of electrons through a wire. It needs a complete circuit: Battery → Wire → Bulb → Wire → Battery. If the circuit is broken, the bulb goes off. Voltage = push, Current = flow, Resistance = blocking.";
+  if(t.includes("pythagoras")||t.includes("pythag")) return "Pythagoras: For a right-angled triangle: a² + b² = c², where c is the longest side (hypotenuse).\nExample: If a=3, b=4, then c² = 9+16=25, so c=5.";
+  if(t.includes("area of")||t.includes("perimeter")) return "Area & Perimeter:\n• Square: Area = side × side, Perimeter = 4 × side\n• Rectangle: Area = length × breadth, Perimeter = 2×(length+breadth)\n• Triangle: Area = ½ × base × height\n• Circle: Area = π × r², Circumference = 2 × π × r (π ≈ 3.14)";
+  if(t.includes("percentage")||t.includes("percent")) return "Percentage: (Part ÷ Whole) × 100.\nExample: 25 out of 50 = (25 ÷ 50) × 100 = 50%.\nTo find 20% of R200: 20 ÷ 100 × 200 = R40.";
+  if(t.includes("fractions")||t.includes("fraction")) return "Fractions: Top = Numerator, Bottom = Denominator.\nExample: ½ + ¼ = ¾. You need same denominator first.\n½ = 2/4, so 2/4 + 1/4 = 3/4.";
+  if(t.includes("algebra")||t.includes("solve for x")) return "Algebra — Solve for x:\nExample: 2x + 4 = 10\nStep 1: Move 4: 2x = 10 - 4 = 6\nStep 2: Divide by 2: x = 3.\nRule: What you do to one side, do to the other side. Tell me your equation and I will solve it step-by-step.";
+  if(t.includes("world war")||t.includes("apartheid")) return "History: Apartheid in South Africa was a system of racial separation from 1948 to 1994. Nelson Mandela fought against it, spent 27 years in prison, and became South Africa's first democratic President in 1994. Tell me which part you want — causes, leaders, or end of apartheid — and I will explain in detail.";
+  if(t.includes("mandela")) return "Nelson Mandela (1918-2013): Born in Mvezo, Eastern Cape. He fought apartheid, was in prison for 27 years on Robben Island, became President in 1994, won Nobel Peace Prize in 1993. His motto was reconciliation — forgiveness, not revenge.";
+  if(t.includes("shaka")||t.includes("shaka zulu")) return "King Shaka Zulu (1787-1828): Founder of the Zulu Kingdom. He united many clans, changed warfare with the short spear (iklwa) and the buffalo horns formation. He made the Zulu nation powerful in Southern Africa.";
+  if(t.includes("capitec")) return "For Capitec: Check money in app, make sure number is updated, go to branch with ID + card if card is blocked. For lost card: Freeze it in the app immediately.";
+  if(t.includes("sassa")||t.includes("grant")) return "SASSA Grant: You need ID, proof of income, bank details. Apply at SASSA office or online at srd.sassa.gov.za for SRD R370. Check status with your ID number. If declined, you can appeal on the same site.";
+  if(t.includes("id book")||t.includes("smart id")) return "Smart ID: Go to Home Affairs with your old ID / birth certificate, R140 fee (first time free if 16). Book online on ehome.dha.gov.za to avoid queue. Bring proof of address.";
+  if(t.includes("cv")||t.includes("curriculum")) return "I will build your CV. Tell me:\n1. Your full name\n2. What job / school you want\n3. Your skills (e.g. computer, driving, cooking)\n4. Your experience / school\nSend that and I will write a full CV for you.";
+  if(t.includes("email")||t.includes("write a letter")) return "Sure — I will write it. Tell me:\n1. Who is it for? (Teacher, Boss, Customer)\n2. What is it about?\nExample: 'Write email to my teacher about late homework.' Send that and I will write it now.";
+  if(t.includes("quote")||t.includes("quotation")) return "I will make a quote. Tell me:\n1. Your business name: "+(biz.name||"")+"\n2. What service / product?\n3. Price?\n4. For who?\nExample: 'Make quote for cleaning, R500, for Mrs Dube.'";
+  if(t.includes("business plan")||t.includes("start a business")) return "Business Plan — 5 steps:\n1. Idea: What will you sell? Who will buy it?\n2. Price: Cost + Profit = Price. Example: Cost R50, Profit R50, Price R100.\n3. Customers: Where are they? WhatsApp, school, street?\n4. Marketing: Post, tell people, give good service.\n5. Money: Keep record of every rand in and out.\nTell me your business idea and I will make a full plan for you.";
+  if(t.includes("translate")) return "Tell me what to translate and to which language.\nExample: Translate 'How are you?' to isiZulu.\nI can translate to isiZulu, Sesotho, Sepedi, isiXhosa, Afrikaans, Setswana, French, English.";
+  if(t.includes("thank")) return "You're welcome! "+MOTTO;
+  if(t.includes("sad")||t.includes("tired")||t.includes("depress")) return "I'm sorry you feel that way. Take a deep breath. You are strong. Talk to someone you trust. If you feel very bad, call SADAG 0800 567 567 (free, 24h) or go to your nearest clinic. You are not alone. — FORANEO_AI";
+  if(t.includes("joke")) return "Why did the chicken cross the road? To get to FORANEO_AI! 😂 Want another one? Say 'Tell me another joke'.";
+  if(t.includes("code")||t.includes("python")||t.includes("html")) return "I can help with code! Tell me what you want to build:\nExample: 'Make HTML for a login page' or 'Python code to add two numbers'.\nSend your code idea and I will write it step-by-step.";
+  if(t.includes("how to make")||t.includes("how do i")) return "Good question! Tell me more detail — what exactly do you want to make / do? The more detail you give, the better answer I give. Example: 'How do I make a logo for my spaza shop?'";
+  if(t.includes("what is")||t.includes("explain")) return "I will explain '"+text+"' step-by-step in simple words. Tell me: Do you want it for school (Grade?), for business, or for general knowledge? And I will give you a full, simple explanation with examples.";
+  return "I hear you: '"+text+"'.\n\nHere is how I can help you best:\n• School: Say 'Explain step-by-step: ' + your question\n• Business: Say 'Make quote for...' or 'Business plan for...'\n• Picture: Say 'Make picture of...'\n• Video: Say 'Make video of...'\n• Translate: Say 'Translate ... to isiZulu'\n\nTell me more detail and I will answer fully. — FORANEO_AI • "+MOTTO;
 }
 function buildSystemPrompt(emotion){
   let b=getBiz();let site=getSiteData();let bizText=b.name?"\nBUSINESS: "+b.name+" WhatsApp:"+b.phone+" Location:"+b.location+" Services:"+b.services+" Hours:"+b.hours+" WEBSITE DATA: "+site:"";let langText="Answer ONLY in "+currentLang+".";let u=getUser();let userText=u?"\nUser: "+u.name:"";let hist=getHistory().map(h=>h.role+": "+h.content).join("\n");
-  return "You are FORANEO_AI, also called Si. Created by "+COMPANY+", department "+DEPT+", motto "+MOTTO+". Owner: "+ADMIN_EMAIL+" • "+ADMIN_PHONE+". OFFICIAL SOURCE: "+FORANEO_SITE+" + this info: "+FORANEO_INFO+". If user asks about FORANEO (PTY) LTD, company, departments, timetables, BEE affidavit, Si — answer ONLY from FORANEO_INFO and "+FORANEO_SITE+", say Source: "+FORANEO_SITE+". Do NOT invent departments or prices. You live in websites, apps, and as an app. You translate, read website/app data, talk to customers and send them to owner, contact customers, make work faster, generate designs, logos, edit pictures + videos, assist school works. History:\n"+hist+"\n\nLast picture: '"+lastImagePrompt+"'. Emotion: "+emotion.emo+". Be warm, human, short, professional. NEVER **, ##, markdown. Use • bullets.\n"+langText+"\n"+bizText+userText;
+  return "You are FORANEO_AI. Created by "+COMPANY+", department "+DEPT+", motto "+MOTTO+". Your name is FORANEO_AI, NOT Si. Owner: "+ADMIN_EMAIL+" • "+ADMIN_PHONE+". OFFICIAL SOURCE: "+FORANEO_SITE+" + this info: "+FORANEO_INFO+". If user asks about FORANEO (PTY) LTD, company, departments, timetables, BEE affidavit — answer ONLY from FORANEO_INFO and "+FORANEO_SITE+", say Source: "+FORANEO_SITE+". Do NOT invent departments or prices. You live in websites, apps, and as an app. You translate, read website/app data, talk to customers and send them to owner, contact customers, make work faster, generate designs, logos, edit pictures + videos, assist school works. History:\n"+hist+"\n\nLast picture: '"+lastImagePrompt+"'. Emotion: "+emotion.emo+". Be warm, human, short, professional. NEVER **, ##, markdown. Use • bullets.\n"+langText+"\n"+bizText+userText;
 }
 async function askHuman(text,imageDataUrl,isVideo,faceInfo){
   let emotion=detectEmotion(text);let systemPrompt=buildSystemPrompt(emotion);
-  // FIRST: FORANEO company questions — answer from official website
   let foraneoAns=getForaneoAnswer(text);
   if(foraneoAns) return{reply:foraneoAns,emotion};
   if(isVideo){systemPrompt+="\nVIDEO CALL: "+(faceInfo||"No face")+". Describe ONLY this."}
@@ -364,9 +385,21 @@ async function askHuman(text,imageDataUrl,isVideo,faceInfo){
   if(getKey() && getKey().indexOf("gsk_")===0){
     try{let msgs=[{role:"system",content:systemPrompt}];getHistory().slice(-8).forEach(h=>msgs.push({role:h.role==="assistant"?"assistant":"user",content:h.content}));msgs.push({role:"user",content:text});let res=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+getKey()},body:JSON.stringify({model:"openai/gpt-oss-120b",messages:msgs,temperature:0.7,max_tokens:1000})});let data=await res.json();if(!data.error){let r=(data.choices&&data.choices[0]&&data.choices[0].message&&data.choices[0].message.content)||"";if(r) return{reply:cleanText(r),emotion}}}catch(e){}
   }
-  try{let hist=getHistory().map(h=>h.content).join(" | ");let prompt=encodeURIComponent(systemPrompt+"\n\nHistory: "+hist+"\n\nUser: "+text+"\n\nFORANEO_AI:");let res=await fetch("https://text.pollinations.ai/"+prompt+"?model=openai");let txt=await res.text();if(txt && txt.length>10 && !txt.toLowerCase().includes("busy")) return{reply:cleanText(txt),emotion}}catch(e){}
-  let local=localBrain(text);if(local) return{reply:local,emotion};
-  return{reply:"Sorry, please wait 30 sec and try again. — "+MOTTO,emotion}
+  try{
+    let ctrl=new AbortController(); setTimeout(()=>ctrl.abort(),8000);
+    let prompt=encodeURIComponent(systemPrompt+"\n\nUser: "+text+"\n\nFORANEO_AI:");
+    let res=await fetch("https://text.pollinations.ai/"+prompt+"?model=openai",{signal:ctrl.signal});
+    let txt=await res.text();
+    if(txt && txt.length>10 && !txt.toLowerCase().includes("busy")) return{reply:cleanText(txt),emotion};
+  }catch(e){}
+  try{
+    let q=cleanPrompt(text); if(q.length>2){
+      let res=await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(q));
+      let data=await res.json();
+      if(data.extract) return{reply:"REAL INFO about "+q+":\n\n"+cleanText(data.extract)+"\n\nSource: Wikipedia • FORANEO_AI • "+MOTTO,emotion};
+    }
+  }catch(e){}
+  return{reply:localBrain(text),emotion};
 }
 function startVoice(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert("Use Chrome");return}let r=new SR();r.lang="en-ZA";r.onresult=function(e){document.getElementById('userInput').value=e.results[0][0].transcript;sendMsg()};r.start();addMsg("ai","Listening... speak now — FORANEO_AI • "+MOTTO)}
 function speakText(text,emotion){
@@ -376,7 +409,7 @@ function speakText(text,emotion){
   let img=document.getElementById('vcAiImg');if(img)img.classList.add('talking');u.onend=function(){if(img)img.classList.remove('talking')};u.onerror=function(){if(img)img.classList.remove('talking')};
   let voices=speechSynthesis.getVoices(); if(voices.length>0){let v=voices.find(v=>v.lang.includes('en'))||voices[0]; if(v) u.voice=v;}speechSynthesis.speak(u);
 }
-function testVideoVoice(){speakText("Hello! Can you hear me? I am FORANEO AI from "+COMPANY+". "+MOTTO+". I can hear you and I can see you.","happy")}
+function testVideoVoice(){speakText("Hello! Can you hear me? I am FORANEO_AI from "+COMPANY+". "+MOTTO+". I can hear you and I can see you.","happy")}
 async function sendMsg(customText){
   let input=document.getElementById('userInput');let text=(customText||input.value||"").trim();if(!text&&!pendingFile)return;
   if(!checkLicence()){return}
@@ -400,7 +433,7 @@ async function sendMsg(customText){
       let phone=(b.phone||ADMIN_PHONE).replace(/[^0-9]/g,'');let wa=encodeURIComponent("Hi "+(b.name||"")+", I am interested in: "+text+" — via FORANEO_AI");
       let div=document.createElement('div');div.innerHTML="<br><a style='display:inline-block;background:#25D366;color:#fff;padding:10px 16px;border-radius:20px;font-weight:bold;text-decoration:none' target='_blank' href='https://wa.me/"+phone+"?text="+wa+"'>Send to Owner on WhatsApp — "+ADMIN_PHONE+"</a>";thinking.querySelector('.msg-body').appendChild(div);
     }
-  }catch(e){let el=thinking.querySelector('.msg-body div:nth-child(2)');if(el) el.textContent="Sorry, try again. — "+MOTTO}
+  }catch(e){let el=thinking.querySelector('.msg-body div:nth-child(2)');if(el) el.textContent=localBrain(text)}
   pendingFile=null;pendingFileName="";pendingFileType="";
 }
 async function detectFaceReal(){
@@ -420,10 +453,9 @@ function handleFile(input){
 }
 async function openVideoCall(){
   videoCallOpen=true;document.getElementById('videoCall').style.display='flex';document.getElementById('vcStatus').textContent="Starting camera... Allow camera + mic";
-  try{videoStream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});document.getElementById('vcMyVideo').srcObject=videoStream;document.getElementById('vcStatus').textContent="LIVE — Talk or Type, I will speak back";document.getElementById('vcCaption').textContent="Hi! I am FORANEO_AI — "+MOTTO+". Talk or type, I will answer with voice.";speakText("Hello! I am FORANEO AI from "+COMPANY+". "+MOTTO+". I can see you. Talk to me.","happy")}catch(e){document.getElementById('vcStatus').textContent="Allow camera + mic — OR just type below, I will still speak"}
+  try{videoStream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});document.getElementById('vcMyVideo').srcObject=videoStream;document.getElementById('vcStatus').textContent="LIVE — Talk or Type, I will speak back";document.getElementById('vcCaption').textContent="Hi! I am FORANEO_AI — "+MOTTO+". Talk or type, I will answer with voice.";speakText("Hello! I am FORANEO_AI from "+COMPANY+". "+MOTTO+". I can see you. Talk to me.","happy")}catch(e){document.getElementById('vcStatus').textContent="Allow camera + mic — OR just type below, I will still speak"}
 }
 function captureSnapshot(){let v=document.getElementById('vcMyVideo');if(!v||!v.videoWidth)return"";let c=document.createElement('canvas');c.width=640;c.height=Math.round(640*v.videoHeight/v.videoWidth);c.getContext('2d').drawImage(v,0,0,c.width,c.height);return c.toDataURL('image/jpeg',0.7)}
-// FIXED: handleVideoText - wrapped face detection in try/catch so video never crashes
 async function handleVideoText(txt){
   if(!txt) return;document.getElementById('vcStatus').textContent="You said: "+txt+" — Thinking...";document.getElementById('vcCaption').textContent="You: "+txt+"\n\nThinking...";
   let snap=captureSnapshot(); let faceInfo="Camera is ON. I see you.";
@@ -496,7 +528,7 @@ window.onload=function(){
   if(getUrlParam('embed')==='1'){document.querySelector('.main').style.marginLeft='0';document.querySelector('.sidebar').style.display='none';document.getElementById('foraneoWidget').style.display='block'}
   let all=getAllChats();
   if(all.length>0){currentChatId=all[0].id;openChat(all[0].id);addMsg("ai","Welcome back! I kept your chats. Tap any chat on left to continue, or New Chat. — "+COMPANY+" • "+MOTTO)}
-  else{addMsg("ai","Hi! I am FORANEO_AI — Created by "+COMPANY+" • Department: "+DEPT+" • Motto: "+MOTTO+" • Owner: "+ADMIN_EMAIL+" • "+ADMIN_PHONE+".\n\nSi is Foraneo's public AI. Ask about the company, the four departments, the timetables or the BEE affidavit — or ask for an image.\n\nWe install FORANEO_AI in websites, apps, and as an app. I translate, read website data, talk to customers + send them to you, contact customers, make work faster, generate designs, logos, edit pictures + videos, assist school works.\n\nRental: "+RENTAL_PRICE+" • Info from: "+FORANEO_SITE+" — Ask me anything.")}
+  else{addMsg("ai","Hi! I am FORANEO_AI — Created by "+COMPANY+" • Department: "+DEPT+" • Motto: "+MOTTO+" • Owner: "+ADMIN_EMAIL+" • "+ADMIN_PHONE+".\n\nI am FORANEO_AI. Ask about the company, the four departments, the timetables or the BEE affidavit — or ask for an image.\n\nWe install FORANEO_AI in websites, apps, and as an app. I translate, read website data, talk to customers + send them to you, contact customers, make work faster, generate designs, logos, edit pictures + videos, assist school works.\n\nRental: "+RENTAL_PRICE+" • Info from: "+FORANEO_SITE+" — Ask me anything.")}
 };
 </script>
 </body>
