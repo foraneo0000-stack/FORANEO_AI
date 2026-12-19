@@ -3,77 +3,113 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>foraneo_ai — ChatGPT Style | foraneo (pty) ltd</title>
+<title>FORANEO_AI | FORANEO (PTY) LTD</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.7.77/Tone.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#343541;color:#ececf1;display:flex;height:100vh;overflow:hidden}
-.sidebar{width:260px;background:#202123;display:flex;flex-direction:column;padding:10px}
-.sidebar button{width:100%;padding:12px;border:1px solid #565869;background:transparent;color:#fff;border-radius:6px;cursor:pointer;text-align:left;margin-bottom:8px;font-size:14px}
-.sidebar button:hover{background:#2a2b32}
-.sidebar .new{background:#343541;font-weight:700}
-.hist{flex:1;overflow-y:auto}
-.hist div{padding:11px 10px;border-radius:6px;cursor:pointer;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hist div:hover{background:#2a2b32}
-.hist div.active{background:#343541}
-.foot{border-top:1px solid #444;padding:10px 4px;font-size:12px;color:#999;line-height:1.6}
-.foot b{color:#fff}
-.main{flex:1;display:flex;flex-direction:column;background:#343541;min-width:0}
-.top{padding:12px 20px;border-bottom:1px solid #444;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
-.top b{font-size:16px}.top span{font-size:12px;color:#999}
-.top button{background:#10a37f;color:#fff;border:0;padding:8px 14px;border-radius:6px;font-weight:700;cursor:pointer}
-#chat{flex:1;overflow-y:auto;padding:20px}
-.welcome{max-width:700px;margin:50px auto;text-align:center}
-.welcome h1{font-size:34px;margin-bottom:10px}
-.welcome p{color:#999;line-height:1.6;font-size:14px}
-.sug{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:700px;margin:20px auto}
-.sug button{background:#444654;border:0;color:#fff;padding:14px;border-radius:8px;cursor:pointer;text-align:left;font-size:13px}
-.msg{max-width:800px;margin:0 auto;padding:18px 20px;display:flex;gap:16px;line-height:1.7;font-size:15px;white-space:pre-wrap;word-wrap:break-word}
-.msg.me{background:#343541}
-.msg.ai{background:#444654}
-.avatar{width:36px;height:36px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
-.me .avatar{background:#10a37f}.ai .avatar{background:#7c3aed}
-.msg-body{flex:1;min-width:0}
-.msg-body img{width:100%;border-radius:10px;margin-top:10px;max-width:512px}
-.msg-body video{width:100%;border-radius:10px;margin-top:10px;max-width:512px}
-.msg-body audio{width:100%;margin-top:10px}
-.msg-body button{margin-top:10px;background:#10a37f;color:#fff;border:0;padding:8px 14px;border-radius:6px;cursor:pointer}
-.tools{max-width:800px;margin:0 auto;padding:0 20px 8px;display:flex;flex-wrap:wrap;gap:8px}
-.tools button{background:#444654;color:#fff;border:0;padding:8px 14px;border-radius:20px;cursor:pointer;font-size:12px}
-.input-wrap{max-width:800px;width:100%;margin:0 auto;padding:0 20px 12px}
-.input-box{background:#40414f;border-radius:12px;display:flex;align-items:center;padding:6px 6px 6px 16px;box-shadow:0 0 10px rgba(0,0,0,.3)}
-.input-box input{flex:1;background:transparent;border:0;outline:none;color:#fff;font-size:15px;padding:10px 0}
-.input-box button{width:36px;height:36px;border-radius:8px;border:0;background:#10a37f;color:#fff;cursor:pointer;font-size:16px}
-.input-box button.icon{background:transparent;color:#aaa}
-.small{text-align:center;font-size:11px;color:#777;padding:0 20px 12px}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:999;padding:16px}
-.modal>div{background:#202123;width:100%;max-width:500px;border-radius:12px;padding:20px;max-height:90vh;overflow:auto}
-.modal input,.modal textarea,.modal select{width:100%;padding:11px;margin:6px 0;border-radius:8px;border:1px solid #444;background:#343541;color:#fff}
-.modal button{width:100%;padding:12px;background:#10a37f;color:#fff;border:0;border-radius:8px;font-weight:700;margin-top:8px}
-@media(max-width:800px){.sidebar{display:none}.sug{grid-template-columns:1fr}}
+body{font-family:Arial,Helvetica,sans-serif;background:#F0F6FF;color:#0B2A5A;display:flex;height:100vh;overflow:hidden}
+a{color:#0A5CFF}
+
+/* SIDEBAR - WHITE + BLUE */
+.sidebar{width:270px;background:#FFFFFF;border-right:2px solid #D6E6FF;display:flex;flex-direction:column;padding:14px;z-index:2}
+.logo-box{display:flex;align-items:center;gap:10px;padding:6px 4px 14px;border-bottom:2px solid #EAF2FF;margin-bottom:12px}
+.logo-img{width:44px;height:44px;border-radius:50%;background:#0A5CFF;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;flex-shrink:0;box-shadow:0 4px 12px rgba(10,92,255,.25)}
+.logo-box b{font-size:17px;letter-spacing:.5px;color:#0A5CFF;line-height:1.1}
+.logo-box span{font-size:11px;color:#5A7AB5}
+.sidebar button{width:100%;padding:12px 14px;border:1.5px solid #D6E6FF;background:#FFFFFF;color:#0B2A5A;border-radius:12px;cursor:pointer;text-align:left;margin-bottom:8px;font-size:14px;font-weight:600}
+.sidebar button:hover{background:#EAF2FF;border-color:#0A5CFF}
+.sidebar button.primary{background:#0A5CFF;color:#fff;border-color:#0A5CFF}
+.sidebar button.primary:hover{background:#084CCF}
+.hist{flex:1;overflow-y:auto;margin-top:4px}
+.hist div{padding:11px 12px;border-radius:10px;cursor:pointer;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#F0F6FF;margin-bottom:6px;border:1px solid #EAF2FF}
+.hist div:hover{background:#D6E6FF}
+.hist div.active{background:#0A5CFF;color:#fff}
+.foot{background:#0A5CFF;color:#fff;border-radius:14px;padding:12px;margin-top:10px;font-size:12px;line-height:1.6}
+.foot b{font-size:13px}
+
+/* MAIN - WHITE */
+.main{flex:1;display:flex;flex-direction:column;background:#FFFFFF;min-width:0}
+.top{background:#0A5CFF;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.top-left{display:flex;align-items:center;gap:12px}
+.top-logo{width:42px;height:42px;border-radius:50%;background:#fff;color:#0A5CFF;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:19px;flex-shrink:0}
+.top b{font-size:18px;letter-spacing:.5px}
+.top span{font-size:12px;opacity:.9}
+.top button{background:#fff;color:#0A5CFF;border:0;padding:10px 16px;border-radius:20px;font-weight:800;cursor:pointer;font-size:13px}
+
+/* CHAT AREA */
+#chat{flex:1;overflow-y:auto;padding:20px;background:#F0F6FF}
+.welcome{max-width:680px;margin:40px auto;text-align:center;background:#fff;border:2px solid #D6E6FF;border-radius:20px;padding:28px 22px}
+.welcome-logo{width:72px;height:72px;border-radius:50%;background:#0A5CFF;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:34px;margin:0 auto 14px;box-shadow:0 8px 20px rgba(10,92,255,.3)}
+.welcome h1{font-size:30px;color:#0A5CFF;margin-bottom:8px}
+.welcome p{color:#5A7AB5;line-height:1.6;font-size:14px}
+.sug{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:680px;margin:18px auto 0}
+.sug button{background:#F0F6FF;border:1.5px solid #D6E6FF;color:#0B2A5A;padding:14px;border-radius:14px;cursor:pointer;text-align:left;font-size:13px;font-weight:600}
+.sug button:hover{background:#fff;border-color:#0A5CFF}
+
+/* BUBBLE CHATS */
+.row{display:flex;gap:10px;max-width:820px;margin:0 auto 14px;align-items:flex-end}
+.row.me{flex-direction:row-reverse}
+.row .avatar{width:42px;height:42px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;box-shadow:0 3px 10px rgba(0,0,0,.12);overflow:hidden}
+.row.ai .avatar{background:#0A5CFF;color:#fff}
+.row.me .avatar{background:#EAF2FF;color:#0A5CFF;border:2px solid #0A5CFF}
+.bubble{max-width:78%;padding:14px 16px;border-radius:18px;line-height:1.65;font-size:15px;white-space:pre-wrap;word-wrap:break-word;box-shadow:0 2px 10px rgba(10,92,255,.08)}
+.row.ai .bubble{background:#FFFFFF;border:1.5px solid #D6E6FF;color:#0B2A5A;border-bottom-left-radius:6px}
+.row.me .bubble{background:#0A5CFF;color:#fff;border-bottom-right-radius:6px}
+.bubble img{width:100%;border-radius:12px;margin-top:10px;max-width:512px;display:block}
+.bubble video{width:100%;border-radius:12px;margin-top:10px;max-width:512px}
+.bubble audio{width:100%;margin-top:10px}
+.bubble button{margin-top:10px;background:#0A5CFF;color:#fff;border:0;padding:9px 14px;border-radius:20px;cursor:pointer;font-weight:700}
+.row.me .bubble button{background:#fff;color:#0A5CFF}
+.name{font-size:11px;color:#5A7AB5;margin-bottom:4px;font-weight:700}
+.row.me .name{text-align:right}
+
+/* TOOLS */
+.tools{max-width:820px;margin:0 auto;padding:10px 20px 6px;display:flex;flex-wrap:wrap;gap:8px;background:#fff}
+.tools button{background:#F0F6FF;color:#0A5CFF;border:1.5px solid #D6E6FF;padding:9px 14px;border-radius:20px;cursor:pointer;font-size:12px;font-weight:700}
+.tools button:hover{background:#0A5CFF;color:#fff}
+.input-wrap{max-width:820px;width:100%;margin:0 auto;padding:0 20px 10px;background:#fff}
+.input-box{background:#F0F6FF;border:2px solid #D6E6FF;border-radius:24px;display:flex;align-items:center;padding:6px 6px 6px 16px}
+.input-box:focus-within{border-color:#0A5CFF;background:#fff}
+.input-box input{flex:1;background:transparent;border:0;outline:none;color:#0B2A5A;font-size:15px;padding:10px 0}
+.input-box button{width:40px;height:40px;border-radius:50%;border:0;background:#0A5CFF;color:#fff;cursor:pointer;font-size:17px;flex-shrink:0}
+.input-box button.icon{background:transparent;color:#0A5CFF;font-size:19px}
+.small{text-align:center;font-size:11px;color:#5A7AB5;padding:0 20px 12px;background:#fff}
+.modal{position:fixed;inset:0;background:rgba(11,42,90,.5);display:none;align-items:center;justify-content:center;z-index:999;padding:16px}
+.modal>div{background:#fff;width:100%;max-width:500px;border-radius:20px;padding:22px;max-height:90vh;overflow:auto;border:2px solid #D6E6FF}
+.modal h3{color:#0A5CFF;margin-bottom:10px}
+.modal input,.modal textarea,.modal select{width:100%;padding:12px;margin:6px 0;border-radius:12px;border:1.5px solid #D6E6FF;background:#F0F6FF;color:#0B2A5A}
+.modal button{width:100%;padding:13px;background:#0A5CFF;color:#fff;border:0;border-radius:12px;font-weight:800;margin-top:8px;cursor:pointer}
+@media(max-width:800px){.sidebar{display:none}.sug{grid-template-columns:1fr}.bubble{max-width:85%}}
 </style>
 </head>
 <body>
 <div class="sidebar">
-<button class="new" onclick="newChat()">＋ New chat</button>
-<button onclick="sendText('make picture: cat wearing sunglasses')">🖼️ Make Picture - FLUX Real</button>
-<button onclick="sendText('make video: cat dancing')">🎬 Make Video - Real</button>
-<button onclick="sendText('drill beat')">🥁 Drill Beat - Real MusicGen</button>
+<div class="logo-box"><div class="logo-img">F</div><div><b>FORANEO</b><br><span>FORANEO (PTY) LTD • forego</span></div></div>
+<button class="primary" onclick="newChat()">＋ New Chat</button>
+<button onclick="sendText('make picture: cat wearing sunglasses')">🖼️ Make Picture</button>
+<button onclick="sendText('make video: cat dancing')">🎬 Make Video</button>
+<button onclick="sendText('drill beat')">🥁 Drill Beat</button>
 <button onclick="sendText('piano')">🎹 Piano</button>
 <button onclick="sendText('translate hello to Zulu')">🌍 Translate</button>
 <button onclick="openAdmin()">🔐 Admin</button>
 <button onclick="openBusiness()">🏢 My Business</button>
 <button onclick="openEmbed()">🔌 Embed Code</button>
 <div class="hist" id="histList"></div>
-<button onclick="clearChats()">🗑️ Clear all</button>
-<div class="foot"><b>foraneo (pty) ltd</b><br>foraneo net • forego<br>R1100 / month<br>0671764450<br>foraneo0000@gmail.com<br>Chat: Groq (Fast)<br>Picture: FLUX (Real)<br>Video: Luma (Real)<br>Beat: MusicGen (Real)</div>
+<button onclick="clearChats()">🗑️ Clear All</button>
+<div class="foot"><b>FORANEO (PTY) LTD</b><br>FORANEO NET • forego<br>R1100 / month<br>0671764450<br>foraneo0000@gmail.com</div>
 </div>
+
 <div class="main">
-<div class="top"><div><b>foraneo_ai</b> <span>• ChatGPT-style • foraneo net • forego</span></div><button onclick="sendText('price')">R1100/mo — Rent →</button></div>
+<div class="top">
+<div class="top-left"><div class="top-logo">F</div><div><b>FORANEO_AI</b><br><span>FORANEO NET • forego • FORANEO (PTY) LTD</span></div></div>
+<button onclick="sendText('price')">R1100/mo — Rent →</button>
+</div>
+
 <div id="chat">
 <div class="welcome" id="welcome">
-<h1>foraneo_ai</h1>
-<p>Your ChatGPT-style AI by <b>foraneo (pty) ltd</b> — foraneo net • forego<br>Ask anything. School, business, code, stories, maths, translate, pictures, music, video.</p>
+<div class="welcome-logo">F</div>
+<h1>FORANEO_AI</h1>
+<p>Your FORANEO AI by <b>FORANEO (PTY) LTD</b> — FORANEO NET • forego<br>Ask anything. School, business, code, stories, maths, translate, pictures, music, video.</p>
 <div class="sug">
 <button onclick="sendText('Write a story about a boy in Soweto who builds a robot')">📖 Write a story about a boy in Soweto...</button>
 <button onclick="sendText('Explain photosynthesis like I am 10 years old')">🧪 Explain photosynthesis like I'm 10</button>
@@ -82,6 +118,7 @@ body{font-family:Arial,sans-serif;background:#343541;color:#ececf1;display:flex;
 </div>
 </div>
 </div>
+
 <div class="tools">
 <button onclick="sendText('make picture: logo')">Picture</button>
 <button onclick="sendText('make video: foraneo promo')">Video</button>
@@ -94,23 +131,24 @@ body{font-family:Arial,sans-serif;background:#343541;color:#ececf1;display:flex;
 <button onclick="sendText('help with school')">School</button>
 <button onclick="sendText('help')">Help</button>
 </div>
-<div class="input-wrap"><div class="input-box"><button class="icon" onclick="startVoice()">🎤</button><input id="userInput" placeholder="Message foraneo_ai..." onkeydown="if(event.key==='Enter') sendMsg()"><button onclick="sendMsg()">↑</button></div></div>
-<div class="small">foraneo_ai can make mistakes. Check important info. • foraneo (pty) ltd • foraneo net • forego • R1100/month • BEST + FAST + REAL</div>
+<div class="input-wrap"><div class="input-box"><button class="icon" onclick="startVoice()">🎤</button><input id="userInput" placeholder="Message FORANEO_AI..." onkeydown="if(event.key==='Enter') sendMsg()"><button onclick="sendMsg()">↑</button></div></div>
+<div class="small">FORANEO_AI can make mistakes. Check important info. • FORANEO (PTY) LTD • FORANEO NET • forego • R1100/month</div>
 </div>
 
-<div id="adminModal" class="modal"><div><h3>Admin — foraneo (pty) ltd</h3><input id="adminEmail" placeholder="Admin email"><input id="adminPhone" placeholder="Login number"><button onclick="adminLogin()">Login</button><p id="adminMsg"></p><div id="adminPanel" style="display:none"><input id="clientName" placeholder="Client name"><input id="clientSite" placeholder="Client website"><input id="clientPhone" placeholder="Client WhatsApp"><button onclick="addClient()">Add Client + Key</button><div id="clientList"></div></div><button style="background:#555" onclick="closeModal('adminModal')">Close</button></div></div>
-<div id="bizModal" class="modal"><div><h3>My Business</h3><input id="bizName" placeholder="Business name"><input id="bizPhone" placeholder="WhatsApp"><input id="bizLocation" placeholder="Location"><textarea id="bizServices" rows="4" placeholder="Products / Services + Prices"></textarea><button onclick="saveBusiness()">Save Business</button><button style="background:#555" onclick="closeModal('bizModal')">Close</button></div></div>
-<div id="embedModal" class="modal"><div><h3>Embed foraneo_ai</h3><p style="font-size:13px;color:#aaa">Copy, paste before &lt;/body&gt; in your website. R1100/mo</p><div id="embedCode" style="background:#000;color:#7dd3fc;padding:12px;border-radius:8px;font-size:12px;white-space:pre-wrap"></div><button onclick="copyEmbed()">Copy Embed Code</button><button style="background:#555" onclick="closeModal('embedModal')">Close</button></div></div>
+<div id="adminModal" class="modal"><div><h3>Admin — FORANEO (PTY) LTD</h3><input id="adminEmail" placeholder="Admin email"><input id="adminPhone" placeholder="Login number"><button onclick="adminLogin()">Login</button><p id="adminMsg" style="color:#0A5CFF"></p><div id="adminPanel" style="display:none"><input id="clientName" placeholder="Client name"><input id="clientSite" placeholder="Client website"><input id="clientPhone" placeholder="Client WhatsApp"><button onclick="addClient()">Add Client + Key</button><div id="clientList"></div></div><button style="background:#EAF2FF;color:#0A5CFF" onclick="closeModal('adminModal')">Close</button></div></div>
+<div id="bizModal" class="modal"><div><h3>My Business</h3><input id="bizName" placeholder="Business name"><input id="bizPhone" placeholder="WhatsApp"><input id="bizLocation" placeholder="Location"><textarea id="bizServices" rows="4" placeholder="Products / Services + Prices"></textarea><button onclick="saveBusiness()">Save Business</button><button style="background:#EAF2FF;color:#0A5CFF" onclick="closeModal('bizModal')">Close</button></div></div>
+<div id="embedModal" class="modal"><div><h3>Embed FORANEO_AI</h3><p style="font-size:13px;color:#5A7AB5">Copy, paste before &lt;/body&gt; in your website. R1100/mo</p><div id="embedCode" style="background:#0B2A5A;color:#fff;padding:12px;border-radius:12px;font-size:12px;white-space:pre-wrap"></div><button onclick="copyEmbed()">Copy Embed Code</button><button style="background:#EAF2FF;color:#0A5CFF" onclick="closeModal('embedModal')">Close</button></div></div>
 
 <script>
-let chats = JSON.parse(localStorage.getItem('foraneo_gpt_chats') || '[]');
+let chats = JSON.parse(localStorage.getItem('foraneo_chats') || '[]');
 let currentId = null;
 let typing = false;
+let userName = localStorage.getItem('foraneo_user_name') || 'You';
 
-function saveChats(){ localStorage.setItem('foraneo_gpt_chats', JSON.stringify(chats)); renderHist(); }
+function saveChats(){ localStorage.setItem('foraneo_chats', JSON.stringify(chats)); renderHist(); }
 function renderHist(){
   const h = document.getElementById('histList');
-  if(!chats.length){ h.innerHTML = '<div style="color:#888">No chats yet</div>'; return; }
+  if(!chats.length){ h.innerHTML = '<div style="color:#5A7AB5">No chats yet</div>'; return; }
   h.innerHTML = '';
   chats.forEach(c => {
     const d = document.createElement('div');
@@ -125,14 +163,14 @@ function newChat(){
   chats.unshift({id: currentId, title: 'New chat', messages: []});
   saveChats();
   document.getElementById('chat').innerHTML = '';
-  addMsg('ai', 'Hello! I am foraneo_ai — ChatGPT-style. Ask me anything. School, business, code, stories, maths, translate, pictures, video, beats. Motto: forego.');
+  addMsg('ai', 'Hello! I am FORANEO_AI. Ask me anything. School, business, code, stories, maths, translate, pictures, video, beats. Motto: forego.');
 }
 function openChat(id){
   currentId = id;
   const c = chats.find(x => x.id === id);
   if(!c) return;
   document.getElementById('chat').innerHTML = '';
-  c.messages.forEach(m => renderMsg(m.role, m.content));
+  c.messages.forEach(m => renderMsg(m.role === 'user' ? 'me' : 'ai', m.content));
   renderHist();
 }
 function clearChats(){ chats = []; currentId = null; saveChats(); location.reload(); }
@@ -144,13 +182,30 @@ function renderMsg(who, text){
   const w = document.getElementById('welcome');
   if(w) w.remove();
   const c = document.getElementById('chat');
-  const d = document.createElement('div');
-  d.className = 'msg ' + (who === 'me' ? 'me' : 'ai');
-  d.innerHTML = '<div class="avatar">' + (who === 'me' ? '🧑' : '🤖') + '</div><div class="msg-body"></div>';
-  d.querySelector('.msg-body').innerText = text;
-  c.appendChild(d);
+  const row = document.createElement('div');
+  row.className = 'row ' + (who === 'me' ? 'me' : 'ai');
+  // Avatar + Bubble
+  const avatar = document.createElement('div');
+  avatar.className = 'avatar';
+  avatar.innerText = who === 'me' ? '👤' : 'F';
+  const wrap = document.createElement('div');
+  wrap.style.flex = '1'; wrap.style.display = 'flex'; wrap.style.flexDirection = 'column';
+  if(who === 'me') wrap.style.alignItems = 'flex-end';
+  const name = document.createElement('div');
+  name.className = 'name';
+  name.innerText = who === 'me' ? userName : 'FORANEO_AI';
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble';
+  bubble.innerText = text;
+  wrap.appendChild(name);
+  wrap.appendChild(bubble);
+  row.appendChild(avatar);
+  row.appendChild(wrap);
+  c.appendChild(row);
   c.scrollTop = c.scrollHeight;
-  return d;
+  // Return bubble element for image/video/audio insert
+  row.querySelector('.bubble').classList.add('msg-body');
+  return row;
 }
 function addMsg(who, text){
   ensureChat();
@@ -160,73 +215,88 @@ function addMsg(who, text){
   saveChats();
   return renderMsg(who, text);
 }
+async function pollStatus(job_id, th, onDone){
+  for(let i=0;i<30;i++){
+    await new Promise(r=>setTimeout(r,3000));
+    try{
+      const s = await (await fetch('/api/status?id=' + job_id)).json();
+      if(s.status==='succeeded' && s.output){ onDone(s.output); return; }
+      if(s.status==='failed'){ th.querySelector('.bubble').innerText = 'Failed - try again. — forego'; return; }
+      th.querySelector('.bubble').innerText = 'FORANEO is working... ' + (i*3) + 's - please wait...';
+    }catch(e){}
+  }
+  th.querySelector('.bubble').innerText = 'Taking long - try again. — forego';
+}
 async function sendMsg(){
   const inp = document.getElementById('userInput');
   const text = inp.value.trim();
   if(!text || typing) return;
   const low = text.toLowerCase();
 
-  // PICTURE - BEST + FAST + REAL - FLUX via Replicate
+  if(low.includes('my name is')){
+    const n = text.replace(/my name is/gi,'').trim();
+    if(n){ userName = n; localStorage.setItem('foraneo_user_name', n); }
+  }
+
+  // PICTURE
   if(low.includes('make picture') || low.includes('make image') || low.includes('make logo') || low.includes('draw ')){
     inp.value = '';
     const p = text.replace(/make picture|make image|make logo|draw /gi, '').trim() || 'foraneo logo';
     addMsg('me', 'Make picture: ' + p);
-    const th = addMsg('ai', '🎨 FLUX is drawing REAL picture: ' + p + '... 2-5 sec, please wait...');
+    const th = addMsg('ai', '🎨 FORANEO is drawing REAL picture: ' + p + '... 2-5 sec...');
     try{
-      const r = await fetch('/api/picture?prompt=' + encodeURIComponent(p));
-      const d = await r.json();
-      if(d.photo){
-        const body = th.querySelector('.msg-body');
-        body.innerText = 'Real FLUX picture — ' + p + ' — forego';
-        const im = document.createElement('img'); im.src = d.photo; body.appendChild(im);
-        const dl = document.createElement('button'); dl.innerText = '⬇️ Download Picture'; dl.onclick = () => { const a=document.createElement('a'); a.href=d.photo; a.download='foraneo-picture.jpg'; a.target='_blank'; a.click(); }; body.appendChild(dl);
-      } else {
-        th.querySelector('.msg-body').innerText = d.error || 'Picture failed - check REPLICATE_API_TOKEN in Vercel';
-      }
-    }catch(e){ th.querySelector('.msg-body').innerText = 'Picture error - try again. — forego'; }
+      const d = await (await fetch('/api/picture?prompt=' + encodeURIComponent(p))).json();
+      if(d.error){ th.querySelector('.bubble').innerText = d.error; return; }
+      pollStatus(d.job_id, th, (url)=>{
+        const body = th.querySelector('.bubble');
+        body.innerText = 'Real picture — ' + p + ' — forego';
+        const im = document.createElement('img'); im.src = url; body.appendChild(im);
+        const dl = document.createElement('button'); dl.innerText = '⬇️ Download Picture'; dl.onclick = () => { const a=document.createElement('a'); a.href=url; a.download='foraneo-picture.jpg'; a.target='_blank'; a.click(); }; body.appendChild(dl);
+      });
+    }catch(e){ th.querySelector('.bubble').innerText = 'Picture error - try again. — forego'; }
     return;
   }
 
-  // VIDEO - BEST + REAL - Luma via Replicate
+  // VIDEO
   if(low.includes('make video') || low.includes('create video')){
     inp.value = '';
     const p = text.replace(/make video|create video/gi, '').trim() || 'foraneo promo';
     addMsg('me', 'Make video: ' + p);
-    const th = addMsg('ai', '🎬 Luma is making REAL video: ' + p + '... Real video takes 20-40 sec, please wait...');
+    const th = addMsg('ai', '🎬 FORANEO is making REAL video: ' + p + '... 20-40 sec...');
     try{
-      const r = await fetch('/api/video?prompt=' + encodeURIComponent(p));
-      const d = await r.json();
-      if(d.video){
-        const body = th.querySelector('.msg-body');
+      const d = await (await fetch('/api/video?prompt=' + encodeURIComponent(p))).json();
+      if(d.error){ th.querySelector('.bubble').innerText = d.error; return; }
+      pollStatus(d.job_id, th, (url)=>{
+        const body = th.querySelector('.bubble');
         body.innerText = 'Real video — ' + p + ' — forego';
-        const v = document.createElement('video'); v.src = d.video; v.controls = true; v.autoplay = true; body.appendChild(v);
-      } else {
-        th.querySelector('.msg-body').innerText = d.script || 'Video failed - check REPLICATE_API_TOKEN';
-      }
-    }catch(e){ th.querySelector('.msg-body').innerText = 'Video error - try again. — forego'; }
+        const v = document.createElement('video'); v.src = url; v.controls = true; v.autoplay = true; body.appendChild(v);
+      });
+    }catch(e){ th.querySelector('.bubble').innerText = 'Video error - try again. — forego'; }
     return;
   }
 
-  // BEAT - BEST + REAL - MusicGen via Replicate + Tone.js instant
-  if(low.includes('drill') || low.includes('amapiano') || low.includes('afrobeat') || low.includes('make beat') || low.includes('make music') || low.includes('trap beat')){
+  // BEAT
+  if(low.includes('drill') || low.includes('amapiano') || low.includes('afrobeat') || low.includes('make beat') || low.includes('make music') || low.includes('trap beat') || low.includes('gqom')){
     inp.value = '';
     addMsg('me', text);
-    const th = addMsg('ai', '🥁 MusicGen is making REAL beat: ' + text + '... 10-20 sec...');
+    const th = addMsg('ai', '🥁 FORANEO is making REAL beat: ' + text + '... 10-20 sec...');
     try{
-      const r = await fetch('/api/beat?prompt=' + encodeURIComponent(text));
-      const d = await r.json();
-      const body = th.querySelector('.msg-body');
+      const d = await (await fetch('/api/beat?prompt=' + encodeURIComponent(text))).json();
+      const body = th.querySelector('.bubble');
       body.innerText = 'Real Beat: ' + d.type + ' • ' + d.bpm + ' BPM\n' + d.pattern + '\n— forego';
-      if(d.audio){
-        const a = document.createElement('audio'); a.src = d.audio; a.controls = true; a.autoplay = true; body.appendChild(a);
+      if(d.job_id){
+        pollStatus(d.job_id, th, (url)=>{
+          const b2 = th.querySelector('.bubble');
+          b2.innerText = 'Real Beat: ' + d.type + ' • ' + d.bpm + ' BPM — forego';
+          const a = document.createElement('audio'); a.src = url; a.controls = true; a.autoplay = true; b2.appendChild(a);
+        });
       } else {
-        // Instant Tone.js beat - plays in 1 sec while real loads
-        const btn = document.createElement('button'); btn.innerText = '▶️ Play Instant Beat (Tone.js)';
+        const btn = document.createElement('button'); btn.innerText = '▶️ Play Instant Beat';
         btn.onclick = async () => { await playToneBeat(d.bpm); };
         body.appendChild(btn);
         playToneBeat(d.bpm);
       }
-    }catch(e){ th.querySelector('.msg-body').innerText = 'Beat error - try again.'; }
+    }catch(e){ th.querySelector('.bubble').innerText = 'Beat error - try again.'; }
     return;
   }
 
@@ -236,7 +306,7 @@ async function sendMsg(){
     return;
   }
 
-  // CHAT - Groq, ChatGPT-style, with typing effect
+  // CHAT - FORANEO_AI brain
   addMsg('me', text);
   inp.value = '';
   typing = true;
@@ -248,7 +318,7 @@ async function sendMsg(){
     const d = await r.json();
     const reply = d.reply || 'No reply';
     let i = 0;
-    const el = th.querySelector('.msg-body');
+    const el = th.querySelector('.bubble');
     el.innerText = '';
     const timer = setInterval(() => {
       el.innerText = reply.substring(0, i);
@@ -263,7 +333,7 @@ async function sendMsg(){
       document.getElementById('chat').scrollTop = document.getElementById('chat').scrollHeight;
     }, 10);
   }catch(e){
-    th.querySelector('.msg-body').innerText = 'Sorry, try again. — forego';
+    th.querySelector('.bubble').innerText = 'Sorry, try again. — forego';
     typing = false;
   }
 }
@@ -289,7 +359,7 @@ async function playToneBeat(bpm){
   }catch(e){}
 }
 function showPiano(){
-  const th = addMsg('ai', 'Piano — Tap keys! foraneo • forego');
+  const th = addMsg('ai', 'Piano — Tap keys! FORANEO • forego');
   const div = document.createElement('div');
   div.style.display = 'flex'; div.style.gap = '5px'; div.style.flexWrap = 'wrap'; div.style.marginTop = '10px';
   ['C','D','E','F','G','A','B','C5'].forEach(n => {
@@ -304,7 +374,7 @@ function showPiano(){
     };
     div.appendChild(b);
   });
-  th.querySelector('.msg-body').appendChild(div);
+  th.querySelector('.bubble').appendChild(div);
 }
 function startVoice(){
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -330,7 +400,7 @@ async function addClient(){
 }
 function openBusiness(){ document.getElementById('bizModal').style.display = 'flex'; }
 function saveBusiness(){ localStorage.setItem('biz', document.getElementById('bizName').value); closeModal('bizModal'); addMsg('ai', 'Business saved! — forego'); }
-function openEmbed(){ document.getElementById('embedCode').innerText = '<script src="' + location.origin + '/embed.js"><\/script>\n<!-- foraneo_ai • foraneo (pty) ltd • forego -->'; document.getElementById('embedModal').style.display = 'flex'; }
+function openEmbed(){ document.getElementById('embedCode').innerText = '<script src="' + location.origin + '/embed.js"><\/script>\n<!-- FORANEO_AI • FORANEO (PTY) LTD • forego -->'; document.getElementById('embedModal').style.display = 'flex'; }
 function copyEmbed(){ navigator.clipboard.writeText(document.getElementById('embedCode').innerText).then(() => alert('Copied!')); }
 renderHist();
 </script>
