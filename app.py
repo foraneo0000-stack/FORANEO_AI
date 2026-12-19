@@ -3,28 +3,86 @@ import os
 app = Flask(__name__)
 app.secret_key = "foraneo-secret"
 
-# --- Serve YOUR index.html ---
+# --- Fix lowercase JS -> correct JS, without changing your details ---
+FIXES = [
+    ("localstorage", "localStorage"),
+    ("getelementbyid", "getElementById"),
+    ("queryselector", "querySelector"),
+    ("createelement", "createElement"),
+    ("appendchild", "appendChild"),
+    ("getitem", "getItem"),
+    ("setitem", "setItem"),
+    ("removeitem", "removeItem"),
+    ("json.parse", "JSON.parse"),
+    ("json.stringify", "JSON.stringify"),
+    ("math.floor", "Math.floor"),
+    ("math.random", "Math.random"),
+    ("date.now", "Date.now"),
+    ("new date()", "new Date()"),
+    ("encodeuricomponent", "encodeURIComponent"),
+    ("new filereader", "new FileReader"),
+    ("readasdataurl", "readAsDataURL"),
+    ("readastext", "readAsText"),
+    ("tolowercase", "toLowerCase"),
+    ("touppercase", "toUpperCase"),
+    ("indexof", "indexOf"),
+    ("tolocaletimestring", "toLocaleTimeString"),
+    ("getusermedia", "getUserMedia"),
+    ("srcobject", "srcObject"),
+    ("gettracks", "getTracks"),
+    ("innerhtml", "innerHTML"),
+    ("innertext", "innerText"),
+    ("textcontent", "textContent"),
+    ("classname", "className"),
+    ("bordercolor", "borderColor"),
+    ("fontsize", "fontSize"),
+    ("margintop", "marginTop"),
+    ("textalign", "textAlign"),
+    ("foreach", "forEach"),
+    ("findindex", "findIndex"),
+    ("urlsearchparams", "URLSearchParams"),
+    ("clipboard.writetext", "clipboard.writeText"),
+    ("settimeout", "setTimeout"),
+    ("speechsynthesisutterance", "SpeechSynthesisUtterance"),
+    ("speechsynthesis", "speechSynthesis"),
+    ("speechrecognition", "SpeechRecognition"),
+    ("webkitspeechrecognition", "webkitSpeechRecognition"),
+    ("tone.start", "Tone.start"),
+    ("tone.transport", "Tone.Transport"),
+    ("tone.membranesynth", "Tone.MembraneSynth"),
+    ("tone.noisesynth", "Tone.NoiseSynth"),
+    ("tone.metalsynth", "Tone.MetalSynth"),
+    ("tone.synth", "Tone.Synth"),
+    ("tone.loop", "Tone.Loop"),
+    ("triggerattackrelease", "triggerAttackRelease"),
+    ("todestination", "toDestination"),
+    ("pitchdecay", "pitchDecay"),
+]
+
 @app.route("/")
 def home():
     here = os.path.dirname(__file__)
-    # look in root and in api/ folder (Vercel runs from api/)
     for path in [os.path.join(here, "index.html"),
                  os.path.join(here, "..", "index.html"),
                  "index.html"]:
         if os.path.exists(path):
             with open(path, encoding="utf-8", errors="ignore") as f:
                 html = f.read()
-            # render the {% if user %} parts in your index.html
+            # Fix casing - keep all your details, just fix JS names
+            for old, new in FIXES:
+                html = html.replace(old, new)
+            # Fix Tone.Transport capital T in .bpm etc is already ok
+            # Fix localStorage.getItem etc after first pass
+            html = html.replace("localStorage.getitem", "localStorage.getItem")
+            html = html.replace("localStorage.setitem", "localStorage.setItem")
             return render_template_string(html, user=None, tenant=None)
-    return "index.html missing - check file list"
+    return "index.html missing"
 
-# --- THIS is what your index.html buttons call ---
 @app.route("/api/chat", methods=["GET", "POST"])
 def api_chat():
     data = request.get_json(silent=True) or {}
     msg = (data.get("message") or request.args.get("msg") or request.args.get("message") or "").lower()
     orig = data.get("message") or request.args.get("msg") or ""
-
     if "price" in msg or "rental" in msg or "rent" in msg or "1100" in msg:
         reply = "RENTAL: R1100 / month. Includes FORANEO NET + FOREGO + AI. Contact 0671764450 / foraneo0000@gmail.com"
     elif "timetable" in msg:
@@ -45,7 +103,6 @@ def api_chat():
         reply = "I hear you: " + orig + ". I am FORANEO_AI - ask me about Price, Services, Company, or Contact. Motto: FOREGO."
     return jsonify({"reply": reply})
 
-# --- Admin - what your index.html admin modal calls ---
 @app.route("/api/admin/login", methods=["POST"])
 def admin_login():
     d = request.get_json(silent=True) or {}
@@ -84,4 +141,4 @@ def logout():
 
 @app.route("/health")
 def health():
-    return {"status": "ok", "version": "FIXED for index.html"}
+    return {"status": "ok", "version": "FIXED-CASING"}
