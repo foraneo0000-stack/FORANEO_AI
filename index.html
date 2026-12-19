@@ -1,31 +1,19 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FORANEO_AI — FORANEO (PTY) LTD | FORANEO NET | FOREGO</title>
+<title>foraneo_ai — foraneo (pty) ltd | foraneo net | forego</title>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.7.77/Tone.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="icon" href="logo.png">
-<link rel="apple-touch-icon" href="logo.png">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.7.77/tone.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="/static/logo.jpg">
+<link rel="apple-touch-icon" href="/static/logo.jpg">
 <meta name="theme-color" content="#2b7cff">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--blue:#2b7cff;--bg:#f7f8fa;--text:#0f172a;--muted:#64748b;--border:#e2e8f0}
-body{font-family:'Inter',Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex}
-/* Si AVATAR - EXACTLY LIKE SCREENSHOT: Blue circle, foreign text, white Si circle, white bottom */
-.si-avatar{position:relative;width:52px;height:52px;border-radius:50%;background:#0b4bff;overflow:hidden;flex-shrink:0;border:2px solid #0b4bff;display:flex;align-items:center;justify-content:center}
-.si-avatar::before{content:"foreign foreign foreign foreign foreign foreign foreign foreign foreign foreign foreign foreign foreign foreign foreign foreign foreign foreign foreign foreign foreign foreign foreign foreign foreign foreign foreign foreign foreign foreign";position:absolute;inset:0;font-size:7px;line-height:9px;color:#fff;opacity:.9;word-break:break-all;text-align:center;padding:4px}
-.si-avatar::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-22%;height:42%;background:#fff;border-radius:50%}
-.si-center{position:relative;z-index:2;width:26px;height:26px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#0b4bff;letter-spacing:-.5px}
-.si-avatar-lg{width:140px;height:140px;border-width:3px}
-.si-avatar-lg::before{font-size:13px;line-height:16px;padding:10px}
-.si-avatar-lg .si-center{width:56px;height:56px;font-size:28px}
-.si-avatar-vc{width:220px;height:220px;border:5px solid #0b4bff}
-.si-avatar-vc::before{font-size:19px;line-height:24px;padding:16px}
-.si-avatar-vc .si-center{width:88px;height:88px;font-size:42px}
-.si-avatar-vc.talking{box-shadow:0 0 40px #25D366;border-color:#25D366;transform:scale(1.05)}
+body{font-family:'inter',arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex}
 .sidebar{width:300px;background:#0f172a;color:#fff;display:flex;flex-direction:column;padding:16px 12px;position:fixed;left:0;top:0;bottom:0;z-index:20;overflow-y:auto}
 .sidebar-logo{display:flex;align-items:center;gap:12px;padding:6px 8px 14px;border-bottom:1px solid rgba(255,255,255,.12)}
 .sidebar-logo img{width:52px;height:52px;border-radius:12px;border:2px solid var(--blue);background:#fff;object-fit:contain}
@@ -35,8 +23,7 @@ body{font-family:'Inter',Arial,sans-serif;background:var(--bg);color:var(--text)
 .side-item:hover{background:rgba(255,255,255,.1)}
 .chat-item{display:flex;align-items:center;gap:8px;padding:10px;border-radius:10px;cursor:pointer;margin:3px 0;background:rgba(255,255,255,.06)}
 .chat-item.active{background:var(--blue)}
-.chat-item-text{flex:1;min-width:0}
-.chat-item-text b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-item-text{flex:1;min-width:0}.chat-item-text b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chat-item-text span{font-size:11px;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 .chat-del{background:transparent;border:0;color:#fca5a5;font-size:16px;cursor:pointer}
 .clear-all{margin-top:8px;background:transparent;border:1px solid rgba(255,255,255,.25);color:#fca5a5;padding:10px;border-radius:10px;font-weight:700;cursor:pointer;width:100%}
@@ -44,18 +31,15 @@ body{font-family:'Inter',Arial,sans-serif;background:var(--bg);color:var(--text)
 .motto{display:inline-block;background:var(--blue);color:#fff;padding:5px 10px;border-radius:20px;font-weight:800;letter-spacing:2px;font-size:11px;margin-top:6px}
 .main{flex:1;margin-left:300px;display:flex;flex-direction:column;min-height:100vh}
 .topbar{background:#fff;border-bottom:1px solid var(--border);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;z-index:10}
-.topbar-left{display:flex;align-items:center;gap:10px}
-.topbar-left img{width:42px;height:42px;border-radius:10px;border:2px solid var(--blue);background:#fff;object-fit:contain}
-.topbar-left b{font-size:16px}
-.topbar-left span{font-size:12px;color:var(--muted);display:block;font-weight:500}
+.topbar-left{display:flex;align-items:center;gap:10px}.topbar-left img{width:42px;height:42px;border-radius:10px;border:2px solid var(--blue);background:#fff;object-fit:contain}
+.topbar-left b{font-size:16px}.topbar-left span{font-size:12px;color:var(--muted);display:block;font-weight:500}
 .topbar-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .pill{border:1px solid var(--border);background:#fff;padding:8px 12px;border-radius:20px;font-weight:600;color:var(--blue);font-size:13px;cursor:pointer}
-.pill.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
-.pill.admin{background:#0f172a;color:#fff;border-color:#0f172a}
+.pill.primary{background:var(--blue);color:#fff;border-color:var(--blue)}.pill.admin{background:#0f172a;color:#fff;border-color:#0f172a}
 select{padding:8px 10px;border-radius:20px;border:1px solid var(--border);font-weight:600;color:var(--blue);background:#fff;font-size:13px}
 .hero{max-width:820px;width:100%;margin:0 auto;padding:22px 18px 4px;text-align:center}
-.hero h1{font-size:30px;line-height:1.15;margin-top:14px}
-.hero h1 span{color:var(--blue)}
+.hero img{width:130px;height:130px;border-radius:50%;object-fit:cover;border:3px solid var(--blue);background:#fff}
+.hero h1{font-size:30px;line-height:1.15;margin-top:14px}.hero h1 span{color:var(--blue)}
 .hero p{color:var(--muted);margin-top:8px;font-size:14px;line-height:1.6}
 .hero-badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 .hero-badges span{background:#fff;border:1px solid var(--border);padding:7px 12px;border-radius:20px;font-size:13px;font-weight:600}
@@ -67,14 +51,12 @@ select{padding:8px 10px;border-radius:20px;border:1px solid var(--border);font-w
 .card h3{font-size:14px;margin-bottom:8px}
 .card input,.card textarea,.card select{width:100%;padding:11px;border:1px solid var(--border);border-radius:10px;margin:5px 0;outline:none}
 .card button{width:100%;padding:11px;border-radius:10px;border:0;font-weight:700;cursor:pointer;margin-top:6px}
-.btn-blue{background:var(--blue);color:#fff}
-.btn-white{background:#fff;color:var(--blue);border:1px solid var(--blue)!important}
-.btn-dark{background:#0f172a;color:#fff}
-.profile{display:flex;align-items:center;gap:10px}
-.profile img{width:44px;height:44px;border-radius:50%;object-fit:contain;border:2px solid var(--blue);background:#fff}
+.btn-blue{background:var(--blue);color:#fff}.btn-white{background:#fff;color:var(--blue);border:1px solid var(--blue)!important}.btn-dark{background:#0f172a;color:#fff}
+.profile{display:flex;align-items:center;gap:10px}.profile img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--blue);background:#fff}
 #chat{flex:1;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column;gap:14px;max-width:820px;width:100%;margin:0 auto}
 .msg{padding:14px 16px;border-radius:16px;line-height:1.65;font-size:15px;white-space:pre-wrap;word-wrap:break-word;max-width:88%;display:flex;gap:10px}
-.msg-body{flex:1;min-width:0}
+.msg img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex-shrink:0}
+.msg-body{flex:1;min-width:0}.msg-body img{width:100%;height:auto;border-radius:12px;margin-top:8px}
 .me{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:6px}
 .ai{align-self:flex-start;background:#fff;border:1px solid var(--border);border-bottom-left-radius:6px}
 .msg-label{font-size:11px;font-weight:700;letter-spacing:.6px;color:var(--muted);margin-bottom:6px;text-transform:uppercase}
@@ -95,405 +77,312 @@ select{padding:8px 10px;border-radius:20px;border:1px solid var(--border);font-w
 .client-row button{width:auto!important;padding:8px 12px!important}
 .paused-banner{background:#ff4444;color:#fff;padding:14px;border-radius:12px;text-align:center;font-weight:700;margin:12px 18px}
 .embed-code{background:#0f172a;color:#7dd3fc;padding:12px;border-radius:12px;font-size:12px;white-space:pre-wrap;word-wrap:break-word;margin:8px 0}
-.beatbox{background:#f0f5ff;border-radius:12px;padding:12px;margin-top:8px}
-.beatbox button{margin:4px;padding:10px 14px;border-radius:20px;border:0;font-weight:700;cursor:pointer}
-.piano{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
-.piano button{padding:14px 10px;border-radius:8px;border:1px solid #ccc;background:#fff;font-weight:700}
-#videoCall{position:fixed;inset:0;background:#0b1220;z-index:10000;display:none;flex-direction:column;color:#fff}
+.beatbox{background:#f0f5ff;border-radius:12px;padding:12px;margin-top:8px}.beatbox button{margin:4px;padding:10px 14px;border-radius:20px;border:0;font-weight:700;cursor:pointer}
+.piano{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}.piano button{padding:14px 10px;border-radius:8px;border:1px solid #ccc;background:#fff;font-weight:700}
+#videocall{position:fixed;inset:0;background:#0b1220;z-index:10000;display:none;flex-direction:column;color:#fff}
 .vc-top{flex:1;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(180deg,#1e3a8a,#0b1220)}
 .vc-ai-label{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.6);padding:6px 12px;border-radius:20px;font-weight:700;font-size:13px}
-.vc-ai-status{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.6);padding:8px 16px;border-radius:20px;font-size:13px;text-align:center;max-width:90%}
+.vc-ai-status{position:absolute;bottom:12px;left:50%;transform:translatex(-50%);background:rgba(0,0,0,.6);padding:8px 16px;border-radius:20px;font-size:13px;text-align:center;max-width:90%}
 .vc-you{position:absolute;right:12px;bottom:12px;width:130px;height:170px;border-radius:14px;overflow:hidden;border:3px solid #fff;background:#000}
 .vc-you video{width:100%;height:100%;object-fit:cover}
 .vc-caption{background:#fff;color:#111;margin:10px;border-radius:14px;padding:12px;max-height:140px;overflow:auto;font-size:14px;line-height:1.5;white-space:pre-wrap}
 .vc-controls{display:flex;gap:10px;justify-content:center;padding:10px;flex-wrap:wrap}
 .vc-controls button{padding:12px 18px;border-radius:25px;border:0;font-weight:700;cursor:pointer}
-.vc-mic{background:#25D366;color:#fff}.vc-end{background:#ff4444;color:#fff}
-.vc-type{display:flex;gap:8px;padding:0 10px 14px}
-.vc-type input{flex:1;padding:12px;border-radius:25px;border:0;outline:none}
-.vc-type button{padding:12px 18px;border-radius:25px;border:0;background:var(--blue);color:#fff;font-weight:700}
-#foraneoWidget{position:fixed;right:16px;bottom:16px;z-index:99999;display:none}
-#foraneoWidgetBtn{width:60px;height:60px;border-radius:50%;background:#fff;border:3px solid #0b4bff;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.3);overflow:hidden;padding:0}
-#foraneoWidgetBtn .si-avatar{width:100%;height:100%;border:0}
-#foraneoWidgetBox{width:360px;max-width:calc(100vw - 32px);height:520px;max-height:80vh;background:#fff;border-radius:16px;overflow:hidden;display:none;flex-direction:column;box-shadow:0 12px 40px rgba(0,0,0,.3);margin-bottom:10px}
+.vc-mic{background:#25d366;color:#fff}.vc-end{background:#ff4444;color:#fff}
+.vc-type{display:flex;gap:8px;padding:0 10px 14px}.vc-type input{flex:1;padding:12px;border-radius:25px;border:0;outline:none}.vc-type button{padding:12px 18px;border-radius:25px;border:0;background:var(--blue);color:#fff;font-weight:700}
 .hamburger{display:none}
 @media(max-width:900px){.sidebar{display:none}.main{margin-left:0}.cards{grid-template-columns:1fr}.hero h1{font-size:26px}.hamburger{display:block}}
 </style>
 </head>
 <body>
 <div class="sidebar" id="sidebar">
-<div class="sidebar-logo"><img src="logo.png"><div><b>FORANEO_AI</b><br><span>FORANEO (PTY) LTD<br>FORANEO NET</span></div></div>
-<button class="sidebar-new" onclick="newChat()">＋ New Chat</button>
-<h4>Tools</h4>
-<div class="side-item" onclick="quickAction('picture')"><span>🖼️</span> Make Picture</div>
-<div class="side-item" onclick="quickAction('video')"><span>🎬</span> Make Video</div>
-<div class="side-item" onclick="quickAction('music')"><span>🥁</span> Drill Beat</div>
-<div class="side-item" onclick="quickAction('piano')"><span>🎹</span> Piano</div>
-<div class="side-item" onclick="quickAction('search')"><span>🔍</span> Search</div>
-<div class="side-item" onclick="openVideoCall()"><span>👤</span> Video Call</div>
-<div class="side-item" onclick="installApp()"><span>📱</span> Install As App</div>
-<div class="side-item" onclick="openEmbedModal()"><span>🔌</span> Embed In Website</div>
-<div class="side-item" onclick="openAdmin()"><span>🔐</span> Admin</div>
-<h4>Chat History</h4>
-<div id="historyList" style="display:flex;flex-direction:column"></div>
-<button class="clear-all" onclick="clearAllChats()">Clear All History</button>
-<div class="sidebar-foot"><b>FORANEO (PTY) LTD</b><br>Department: FORANEO NET<br>AI: FORANEO_AI<br>Owner: foraneo0000@gmail.com<br>Tel: 0671764450<br><span class="motto">FOREGO</span><br>Rental: R1 100 / month</div>
+<div class="sidebar-logo"><img src="/static/logo.jpg"><div><b>foraneo_ai</b><br><span>foraneo (pty) ltd<br>foraneo net</span></div></div>
+<button class="sidebar-new" onclick="newchat()">＋ new chat</button>
+<h4>tools</h4>
+<div class="side-item" onclick="quickaction('picture')">🖼️ make picture</div>
+<div class="side-item" onclick="quickaction('video')">🎬 make video</div>
+<div class="side-item" onclick="quickaction('music')">🥁 drill beat</div>
+<div class="side-item" onclick="quickaction('piano')">🎹 piano</div>
+<div class="side-item" onclick="quickaction('search')">🔍 search</div>
+<div class="side-item" onclick="openvideocall()">👤 video call</div>
+<div class="side-item" onclick="installapp()">📱 install as app</div>
+<div class="side-item" onclick="openembedmodal()">🔌 embed in website</div>
+<div class="side-item" onclick="openadmin()">🔐 admin</div>
+<h4>chat history</h4>
+<div id="historylist" style="display:flex;flex-direction:column"></div>
+<button class="clear-all" onclick="clearallchats()">clear all history</button>
+<div class="sidebar-foot"><b>foraneo (pty) ltd</b><br>department: foraneo net<br>ai: foraneo_ai<br>owner: foraneo0000@gmail.com<br>tel: 0671764450<br><span class="motto">forego</span><br>rental: r1 100 / month</div>
 </div>
 <div class="main">
 <div class="topbar">
-<div class="topbar-left"><button class="pill hamburger" onclick="toggleSidebar()">☰</button><img src="logo.png"><div><b>FORANEO_AI</b><span>FORANEO (PTY) LTD • FORANEO NET • FOREGO</span></div></div>
+<div class="topbar-left"><button class="pill hamburger" onclick="togglesidebar()">☰</button><img src="/static/logo.jpg"><div><b>foraneo_ai</b><span>foraneo (pty) ltd • foraneo net • forego</span></div></div>
 <div class="topbar-right">
-<select id="langSelect" onchange="setLang(this.value)"><option value="English">English</option><option value="isiZulu">isiZulu</option><option value="Sesotho">Sesotho</option><option value="Sepedi">Sepedi</option><option value="isiXhosa">isiXhosa</option><option value="Afrikaans">Afrikaans</option><option value="Setswana">Setswana</option><option value="French">French</option></select>
-<select id="modeSelect" onchange="setMode(this.value)"><option value="general">General</option><option value="customer">Customer</option><option value="business">Business</option><option value="school">School</option><option value="design">Design</option><option value="translate">Translate</option><option value="music">Music</option><option value="video">Video</option><option value="search">Search</option></select>
-<button class="pill" onclick="installApp()">Install App</button>
-<button class="pill admin" onclick="openAdmin()">Admin</button>
-<button class="pill primary" onclick="newChat()">＋ New Chat</button>
-</div>
-</div>
-<div id="pausedBanner" class="paused-banner" style="display:none">Service Paused — Contact FORANEO (PTY) LTD</div>
+<select id="langselect" onchange="setlang(this.value)"><option value="english">english</option><option value="isizulu">isizulu</option><option value="sesotho">sesotho</option><option value="sepedi">sepedi</option><option value="isixhosa">isixhosa</option><option value="afrikaans">afrikaans</option><option value="setswana">setswana</option><option value="spanish">spanish</option><option value="chinese">chinese</option><option value="french">french</option><option value="ny english">ny english</option></select>
+<select id="modeselect" onchange="setmode(this.value)"><option value="general">general</option><option value="customer">customer</option><option value="business">business</option><option value="school">school</option><option value="design">design</option><option value="translate">translate</option><option value="music">music</option><option value="video">video</option><option value="search">search</option></select>
+<button class="pill" onclick="installapp()">install app</button>
+<button class="pill admin" onclick="openadmin()">admin</button>
+<button class="pill primary" onclick="newchat()">＋ new chat</button>
+</div></div>
+<div id="pausedbanner" class="paused-banner" style="display:none">service paused — contact foraneo (pty) ltd</div>
 <div class="hero" id="hero">
-<div style="display:flex;justify-content:center"><div class="si-avatar si-avatar-lg"><div class="si-center">Si</div></div></div>
-<h1>Hello, I'm <span>FORANEO_AI</span><br>What can I do for you today?</h1>
-<p>FORANEO NET • HOME AI<br><br>Si is Foraneo's public AI. Ask about the company, the four departments, the timetables or the BEE affidavit — or ask for an image.<br><br>We install FORANEO_AI in websites, apps, and as an app. FORANEO_AI can help with translating languages, read your website or app data, can talk to your customers and send them to you, contact your customers, make work faster by assisting, generate or create designs, logos, edit pictures and videos, and can assist with school works.<br><br>Built by <b>FORANEO (PTY) LTD</b> • Department: <b>FORANEO NET</b> • Motto: <b>FOREGO</b> • Source: <b>https://foraneo4.base44.app</b></p>
-<div class="hero-badges"><span>Translate</span><span>Reads Website Data</span><span>Talks to Customers</span><span>Sends Leads to You</span><span>Designs + Logos</span><span>Edit Pictures + Videos</span><span>School Work</span></div>
+<div style="display:flex;justify-content:center"><img src="/static/logo.jpg" alt="foraneo_ai"></div>
+<h1>hello, i'm <span>foraneo_ai</span><br>what can i do for you today?</h1>
+<p>foraneo net • home ai<br><br>ask about the company, the four departments, the timetables or the bee affidavit — or ask for an image.<br><br>we install foraneo_ai in websites, apps, and as an app. foraneo_ai can help with translating languages, read your website or app data, can talk to your customers and send them to you, contact your customers, make work faster by assisting, generate or create designs, logos, edit pictures and videos, and can assist with school works.<br><br>built by <b>foraneo (pty) ltd</b> • department: <b>foraneo net</b> • motto: <b>forego</b> • source: <b>https://foraneo4.base44.app</b></p>
+<div class="hero-badges"><span>translate</span><span>reads website data</span><span>talks to customers</span><span>sends leads to you</span><span>designs + logos</span><span>edit pictures + videos</span><span>school work</span></div>
 </div>
-<div class="pricing"><div class="pricing-box"><div><b>FORANEO NET — AI Rental</b><br><span>R1 100 — monthly AI service(s) • Lives in your website, app, or as an app • FORANEO (PTY) LTD • FOREGO</span></div><button onclick="openAdmin()">Rent FORANEO_AI — R1 100/mo →</button></div></div>
+<div class="pricing"><div class="pricing-box"><div><b>foraneo net — ai rental</b><br><span>r1 100 — monthly ai service(s) • lives in your website, app, or as an app • foraneo (pty) ltd • forego</span></div><button onclick="openadmin()">rent foraneo_ai — r1 100/mo →</button></div></div>
 <div class="cards">
-<div class="card"><h3>Sign In — FORANEO_AI</h3><div id="userInfo" style="display:none"></div><div id="loginBtns"><div id="g_id_onload" data-client_id="500054193295-nn94sjr27avbo18e22rkt47r92qr2otu.apps.googleusercontent.com" data-callback="handleGoogleCredential" data-auto_prompt="false"></div><div class="g_id_signin" data-type="standard" data-shape="rectangular" data-theme="outline" data-text="continue_with" data-size="large" data-logo_alignment="left" data-width="100%"></div><div style="text-align:center;font-size:12px;color:#888;margin:8px 0">— or continue without Google —</div><input id="emailInput" type="email" placeholder="Enter your email"><input id="nameInput" type="text" placeholder="Enter your name"><button class="btn-blue" onclick="loginEmail()">Continue with Email</button><button class="btn-white" onclick="continueAsGuest()">Continue as Guest</button></div><button id="logoutBtn" style="display:none;background:#ff4444;color:#fff;border:0" onclick="logout()">Logout</button></div>
-<div class="card"><h3>Website / App Data</h3><p style="font-size:13px;color:#64748b">Paste your website text, menu, prices, services here. FORANEO_AI will read it and answer customers correctly, and send leads to you on WhatsApp 0671764450.</p><textarea id="siteDataInput" rows="3" placeholder="Paste your website / app data here..."></textarea><button class="btn-blue" onclick="saveSiteData()">Save Website Data</button><div style="margin-top:8px;background:#e8f5e9;color:#2e7d32;padding:10px;border-radius:10px;font-size:13px">FORANEO (PTY) LTD • FORANEO NET • FOREGO • 0671764450</div></div>
+<div class="card"><h3>sign in — foraneo_ai</h3><div id="userinfo"></div>
+{% if user %}<div class="profile"><img src="{{ user.picture or '/static/logo.jpg' }}"><div><b>hi, {{ user.name }}</b><br><span style="font-size:12px;color:#64748b">{{ user.email }}</span></div></div><a href="/logout"><button style="background:#ff4444;color:#fff">logout</button></a>
+{% else %}<a href="/login"><button class="btn-blue">continue with google</button></a><div style="text-align:center;font-size:12px;color:#888;margin:8px 0">google login required to chat</div><input id="emailinput" type="email" placeholder="or enter your email"><input id="nameinput" type="text" placeholder="enter your name"><button class="btn-blue" onclick="loginemail()">continue with email</button>{% endif %}</div>
+<div class="card"><h3>website / app data</h3><p style="font-size:13px;color:#64748b">paste your website text, menu, prices, services here. foraneo_ai will read it and answer customers correctly, and send leads to you on whatsapp 0671764450.</p><textarea id="sitedatainput" rows="3" placeholder="paste your website / app data here...">{{ tenant.site_data if tenant else '' }}</textarea><button class="btn-blue" onclick="savesitedata()">save website data</button><div style="margin-top:8px;background:#e8f5e9;color:#2e7d32;padding:10px;border-radius:10px;font-size:13px">foraneo (pty) ltd • foraneo net • forego • 0671764450</div></div>
 </div>
 <div class="cards">
-<div class="card"><h3>Settings</h3><p style="font-size:13px;color:#64748b">Works without a key. Paste key below for faster responses.</p><div style="display:flex;gap:8px;margin-top:10px"><input id="apiKey" type="password" placeholder="Paste Key (Optional)"><button class="btn-blue" style="width:auto;padding:11px 18px" onclick="saveKey()">Save</button></div></div>
-<div class="card"><h3>Embed FORANEO_AI In Any Website / App</h3><p style="font-size:13px;color:#64748b">Copy 1 line, paste in any website. FORANEO_AI appears as bubble, talks to customers, sends them to you.</p><button class="btn-dark" onclick="openEmbedModal()">Get Embed Code →</button><button class="btn-blue" onclick="installApp()">Install As App</button></div>
+<div class="card"><h3>my business</h3><p style="font-size:13px;color:#64748b">save your business once. foraneo_ai uses it for customers.</p><button class="btn-dark" onclick="openbusiness()">open my business →</button></div>
+<div class="card"><h3>embed foraneo_ai in any website / app</h3><p style="font-size:13px;color:#64748b">copy 1 line, paste in any website. foraneo_ai appears as bubble, talks to customers, sends them to you.</p><button class="btn-dark" onclick="openembedmodal()">get embed code →</button><button class="btn-blue" onclick="installapp()">install as app</button></div>
 </div>
 <div id="chat"></div>
 <div class="tools">
-<label>Upload Image <input type="file" id="fileInput" hidden onchange="handleFile(this)"></label>
-<button onclick="openBusiness()">My Business</button>
-<button onclick="quickAction('picture')">Picture</button>
-<button onclick="quickAction('video')">Video</button>
-<button onclick="quickAction('music')">Drill Beat</button>
-<button onclick="quickAction('piano')">Piano</button>
-<button onclick="quickAction('search')">Search</button>
-<button onclick="quickAction('translate')">Translate</button>
-<button onclick="quickAction('email')">Email</button>
-<button onclick="quickAction('quote')">Quote</button>
-<button onclick="quickAction('cv')">CV</button>
-<button onclick="quickAction('school')">School</button>
-<button onclick="openVideoCall()">Video Call</button>
-<button onclick="showHelp()">Help</button>
+<label>upload image <input type="file" id="fileinput" hidden onchange="handlefile(this)"></label>
+<button onclick="openbusiness()">my business</button><button onclick="quickaction('picture')">picture</button><button onclick="quickaction('video')">video</button><button onclick="quickaction('music')">drill beat</button><button onclick="quickaction('piano')">piano</button><button onclick="quickaction('search')">search</button><button onclick="quickaction('translate')">translate</button><button onclick="quickaction('email')">email</button><button onclick="quickaction('quote')">quote</button><button onclick="quickaction('cv')">cv</button><button onclick="quickaction('school')">school</button><button onclick="openvideocall()">video call</button><button onclick="showhelp()">help</button>
 </div>
-<div class="bottom-wrap"><div class="bottom"><button class="icon" onclick="startVoice()">🎤</button><button class="icon" onclick="showVideoMaker()">🎬</button><input id="userInput" placeholder="Ask FORANEO_AI anything..." onkeydown="if(event.key==='Enter') sendMsg()"><button onclick="sendMsg()">➤</button></div></div>
-<div class="small"><b>FORANEO_AI</b> • Created by <b>FORANEO (PTY) LTD</b> • Department: <b>FORANEO NET</b> • Motto: <b>FOREGO</b> • Rental: <b>R1 100 / month</b> • Owner: foraneo0000@gmail.com • 0671764450 • Info from: https://foraneo4.base44.app</div>
+<div class="bottom-wrap"><div class="bottom"><button class="icon" onclick="startvoice()">🎤</button><button class="icon" onclick="showvideomaker()">🎬</button><input id="userinput" placeholder="ask foraneo_ai anything..." onkeydown="if(event.key==='enter') sendmsg()"><button onclick="sendmsg()">➤</button></div></div>
+<div class="small"><b>foraneo_ai</b> • created by <b>foraneo (pty) ltd</b> • department: <b>foraneo net</b> • motto: <b>forego</b> • rental: <b>r1 100 / month</b> • owner: foraneo0000@gmail.com • 0671764450 • info from: https://foraneo4.base44.app</div>
 </div>
-<div id="adminModal" class="modal"><div>
-<div style="text-align:center"><div class="si-avatar" style="width:90px;height:90px;margin:0 auto"><div class="si-center" style="width:44px;height:44px;font-size:22px">Si</div></div></div>
-<h3 style="text-align:center">FORANEO ADMIN — FORANEO (PTY) LTD</h3>
-<div id="adminLogin">
-<input id="adminEmail" type="email" placeholder="Admin Email">
-<input id="adminPhone" type="tel" placeholder="Login Number">
-<input id="adminPass" type="password" placeholder="Admin Code">
-<button onclick="adminLogin()">Login As Admin</button>
-</div>
-<div id="adminPanel" style="display:none">
-<p style="font-size:13px;color:#2e7d32;background:#e8f5e9;padding:10px;border-radius:10px">Logged in as: <b>foraneo0000@gmail.com</b> • 0671764450 • FOREGO</p>
-<h4 style="margin-top:12px">Add New Rental Client — R1 100 / month</h4>
-<input id="clientName" placeholder="Client Name">
-<input id="clientSite" placeholder="Client Website">
-<input id="clientPhone" placeholder="Client WhatsApp">
-<input id="clientExpiry" type="date">
-<select id="clientPaid"><option value="paid">PAID — Service ON</option><option value="unpaid">UNPAID — Service PAUSED</option></select>
-<button onclick="addClient()">Add Client + Generate License Key</button>
-<h4 style="margin-top:16px">All Clients</h4>
-<div id="clientList"></div>
-<h4 style="margin-top:16px">Embed Code For Client</h4>
-<div id="embedPreview" class="embed-code">Select a client above to see embed code.</div>
-<button onclick="copyEmbed()">Copy Embed Code</button>
-<button style="background:#ff4444" onclick="adminLogout()">Logout Admin</button>
-</div>
-<button style="background:#ccc;color:#000" onclick="closeAdmin()">Close</button>
-</div></div>
-<div id="embedModal" class="modal"><div>
-<h3>Embed FORANEO_AI In Website / App</h3>
-<p style="font-size:13px;color:#64748b">We install FORANEO_AI in websites, apps, and as an app.<br><br>1. Copy code below<br>2. Paste before &lt;/body&gt; in your website<br>3. FORANEO_AI bubble appears.<br><br>Rental: R1 100 / month — FORANEO (PTY) LTD • FOREGO</p>
-<div id="generalEmbed" class="embed-code"></div>
-<button onclick="copyGeneralEmbed()">Copy Embed Code</button>
-<button style="background:#ccc;color:#000" onclick="closeEmbedModal()">Close</button>
-</div></div>
-<div id="bizModal" class="modal"><div><h3>My Business / Website Data — FORANEO NET</h3><input id="bizName" placeholder="Business Name"><input id="bizPhone" placeholder="WhatsApp Number"><input id="bizLocation" placeholder="Location"><textarea id="bizServices" rows="4" placeholder="Products / Services + Prices"></textarea><textarea id="bizHours" rows="2" placeholder="Hours, Delivery"></textarea><textarea id="bizSiteData" rows="4" placeholder="Paste full website / app data here"></textarea><button onclick="saveBusiness()">Save Business + Website Data</button><button style="background:#ccc;color:#000" onclick="closeBusiness()">Close</button></div></div>
-<div id="videoCall"><div class="vc-top"><div class="vc-ai-label">FORANEO_AI • LIVE — FORANEO (PTY) LTD • FOREGO</div><div id="vcAiImg" class="si-avatar si-avatar-vc"><div class="si-center">Si</div></div><div class="vc-you"><video id="vcMyVideo" autoplay playsinline muted></video></div><div id="vcStatus" class="vc-ai-status">Connecting...</div></div><div id="vcCaption" class="vc-caption">Hi! I am FORANEO_AI — FOREGO. Talk or type, I will speak back.</div><div class="vc-controls"><button id="vcMicBtn" class="vc-mic" onclick="toggleVideoMic()">Tap To Talk</button><button onclick="testVideoVoice()" style="background:#fff;color:#111">Test Voice</button><button class="vc-end" onclick="closeVideoCall()" style="background:#ff4444;color:#fff">End</button></div><div class="vc-type"><input id="vcInput" placeholder="Type here + Send - I will speak it" onkeydown="if(event.key==='Enter') sendVideoText()"><button onclick="sendVideoText()">Send</button></div></div>
-<div id="foraneoWidget"><div id="foraneoWidgetBox"></div><button id="foraneoWidgetBtn" onclick="toggleWidget()"><div class="si-avatar"><div class="si-center">Si</div></div></button></div>
+
+<!-- admin -->
+<div id="adminmodal" class="modal"><div>
+<div style="text-align:center"><img src="/static/logo.jpg" style="width:90px;height:90px;border-radius:50%;object-fit:cover"></div>
+<h3 style="text-align:center">foraneo admin — foraneo (pty) ltd</h3>
+<div id="adminlogin"><input id="adminemail" type="email" placeholder="admin email"><input id="adminphone" type="tel" placeholder="login number"><input id="adminpass" type="password" placeholder="admin code"><button onclick="adminlogin()">login as admin</button><p style="font-size:12px;color:#888;text-align:center">admin code is checked on the server, never in this file.</p></div>
+<div id="adminpanel" style="display:none">
+<p style="font-size:13px;color:#2e7d32;background:#e8f5e9;padding:10px;border-radius:10px">logged in as: <b>foraneo0000@gmail.com</b> • 0671764450 • forego</p>
+<h4 style="margin-top:12px">add new rental client — r1 100 / month</h4>
+<input id="clientname" placeholder="client name"><input id="clientsite" placeholder="client website"><input id="clientphone" placeholder="client whatsapp"><input id="clientexpiry" type="date"><select id="clientpaid"><option value="paid">paid — service on</option><option value="unpaid">unpaid — service paused</option></select><textarea id="clientdata" rows="3" placeholder="client website / app data"></textarea>
+<button onclick="addclient()">add client + generate license key</button>
+<h4 style="margin-top:16px">all clients</h4><div id="clientlist"></div>
+<h4 style="margin-top:16px">embed code for client</h4><div id="embedpreview" class="embed-code">add a client, then click embed to see code.</div><button onclick="copyembed()">copy embed code</button>
+<button style="background:#ff4444" onclick="adminlogout()">logout admin</button></div>
+<button style="background:#ccc;color:#000" onclick="closeadmin()">close</button></div></div>
+
+<!-- embed -->
+<div id="embedmodal" class="modal"><div><h3>embed foraneo_ai in website / app</h3><p style="font-size:13px;color:#64748b">1. copy code below<br>2. paste before &lt;/body&gt; in your website<br>3. foraneo_ai bubble appears.<br><br>rental: r1 100 / month — foraneo (pty) ltd • forego</p><div id="generalembed" class="embed-code"></div><button onclick="copygeneralembed()">copy embed code</button><button style="background:#ccc;color:#000" onclick="closeembedmodal()">close</button></div></div>
+
+<!-- business -->
+<div id="bizmodal" class="modal"><div><h3>my business / website data — foraneo net</h3><input id="bizname" placeholder="business name"><input id="bizphone" placeholder="whatsapp number"><input id="bizlocation" placeholder="location"><textarea id="bizservices" rows="4" placeholder="products / services + prices"></textarea><textarea id="bizhours" rows="2" placeholder="hours, delivery"></textarea><textarea id="bizsitedata" rows="4" placeholder="paste full website / app data here"></textarea><button onclick="savebusiness()">save business + website data</button><button style="background:#ccc;color:#000" onclick="closebusiness()">close</button></div></div>
+
+<!-- video call -->
+<div id="videocall"><div class="vc-top"><div class="vc-ai-label">foraneo_ai • live — foraneo (pty) ltd • forego</div><img id="vcaiimg" src="/static/logo.jpg" style="width:220px;height:220px;border-radius:50%;object-fit:cover;border:5px solid #0b4bff"><div class="vc-you"><video id="vcmyvideo" autoplay playsinline muted></video></div><div id="vcstatus" class="vc-ai-status">connecting...</div></div><div id="vccaption" class="vc-caption">hi! i am foraneo_ai — forego. talk or type, i will speak back.</div><div class="vc-controls"><button id="vcmicbtn" class="vc-mic" onclick="togglevideomic()">tap to talk</button><button onclick="testvideovoice()" style="background:#fff;color:#111">test voice</button><button class="vc-end" onclick="closevideocall()">end</button></div><div class="vc-type"><input id="vcinput" placeholder="type here + send - i will speak it" onkeydown="if(event.key==='enter') sendvideotext()"><button onclick="sendvideotext()">send</button></div></div>
+
 <script>
-const ADMIN_PASS="FOR4NEO";
-const ADMIN_EMAIL="foraneo0000@gmail.com";
-const ADMIN_PHONE="0671764450";
-const RENTAL_PRICE="R1 100 / month";
-const COMPANY="FORANEO (PTY) LTD";
-const DEPT="FORANEO NET";
-const MOTTO="FOREGO";
-const FORANEO_SITE="https://foraneo4.base44.app";
-let pendingFile=null,pendingFileName="",pendingFileType="",currentLang=localStorage.getItem('foraneo_lang')||'English',currentMode=localStorage.getItem('foraneo_mode')||'general',videoStream=null,videoRec=null,videoListening=false,lastImagePrompt="",lastImageUrl="",lastVideoPrompt="",videoCallOpen=false,drillPlaying=false,currentChatId=null,adminLoggedIn=false,foraneoSiteText="";
-const GOOGLE_CLIENT_ID="500054193295-nn94sjr27avbo18e22rkt47r92qr2otu.apps.googleusercontent.com";
-// ===== FORANEO (PTY) LTD — OFFICIAL INFO FROM https://foraneo4.base44.app =====
-const FORANEO_INFO = `FORANEO (PTY) LTD — Official info from ${FORANEO_SITE}
-FORANEO NET • HOME AI — Si is Foraneo's public AI. Ask about the company, the four departments, the timetables or the BEE affidavit — or ask for an image.
-Company: FORANEO (PTY) LTD
-Department: FORANEO NET
-AI: FORANEO_AI — also called Si on the FORANEO website
-Motto: FOREGO
-Owner Contact: foraneo0000@gmail.com • 0671764450
-Departments: FORANEO has four departments. FORANEO NET is one of them — it installs FORANEO_AI in websites, apps, and as an app.
-FORANEO NET Services: We install FORANEO_AI in websites, apps, and as an app. FORANEO_AI can help with translating languages, read your website or app data, can talk to your customers and send them to you, contact your customers, make work faster by assisting, generate or create designs, logos, edit pictures and videos, and can assist with school works.
-Rental: AI — R1 100 — monthly AI service(s)
-Timetables: Ask on ${FORANEO_SITE} for the latest timetables — FORANEO_AI will check the website.
-BEE Affidavit: FORANEO (PTY) LTD has a BEE affidavit — ask on ${FORANEO_SITE} for the latest document.
-If user asks about FORANEO (PTY) LTD, always answer from this info first, and say: Source: ${FORANEO_SITE}. Do NOT guess other departments, prices, or timetables. If you do not know, say: Check ${FORANEO_SITE} or contact ${ADMIN_EMAIL} • ${ADMIN_PHONE}.`;
-async function loadForaneoSite(){
-  try{
-    let res=await fetch(FORANEO_SITE);
-    let txt=await res.text();
-    // Strip HTML to text, keep first 4000 chars
-    let clean=txt.replace(/<script[^>]*>[\s\S]*?<\/script>/gi,"").replace(/<style[^>]*>[\s\S]*?<\/style>/gi,"").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
-    if(clean && clean.length>100) foraneoSiteText=clean.substring(0,4000);
-  }catch(e){ foraneoSiteText=""; }
-}
-function getForaneoAnswer(text){
-  let t=text.toLowerCase();
-  if(t.includes("foraneo")||t.includes("company")||t.includes("department")||t.includes("timetable")||t.includes("bee")||t.includes("affidavit")||t.includes("si")||t.includes("who are you")||t.includes("what is foraneo")){
-    let extra=foraneoSiteText?("\n\nLive from "+FORANEO_SITE+": "+foraneoSiteText):"";
-    if(t.includes("timetable")) return "For timetables, please check the latest on "+FORANEO_SITE+" — FORANEO (PTY) LTD updates timetables there. If you tell me which department / which timetable, I will help you read it. Contact: "+ADMIN_EMAIL+" • "+ADMIN_PHONE+" • Source: "+FORANEO_SITE+extra;
-    if(t.includes("bee")||t.includes("affidavit")) return "FORANEO (PTY) LTD has a BEE affidavit. For the latest BEE affidavit document, please check "+FORANEO_SITE+" or contact "+ADMIN_EMAIL+" • "+ADMIN_PHONE+". Source: "+FORANEO_SITE+extra;
-    if(t.includes("department")) return "FORANEO (PTY) LTD has four departments. One of them is FORANEO NET — it installs FORANEO_AI in websites, apps, and as an app. For the full list of all four departments, check "+FORANEO_SITE+". Source: "+FORANEO_SITE+extra;
-    if(t.includes("si")) return "Si is Foraneo's public AI — that is me, FORANEO_AI. On "+FORANEO_SITE+", Si says: Ask about the company, the four departments, the timetables or the BEE affidavit — or ask for an image. I am here to help with that, plus translating, reading website data, talking to customers, designs, logos, editing pictures + videos, and school work. Source: "+FORANEO_SITE;
-    return "FORANEO (PTY) LTD — Department: FORANEO NET • AI: FORANEO_AI (Si) • Motto: FOREGO • Owner: "+ADMIN_EMAIL+" • "+ADMIN_PHONE+"\n\nSi is Foraneo's public AI. Ask about the company, the four departments, the timetables or the BEE affidavit — or ask for an image.\n\nFORANEO NET: We install FORANEO_AI in websites, apps, and as an app. FORANEO_AI can help with translating languages, read your website or app data, can talk to your customers and send them to you, contact your customers, make work faster by assisting, generate or create designs, logos, edit pictures and videos, and can assist with school works.\n\nRental: "+RENTAL_PRICE+"\n\nSource: "+FORANEO_SITE+extra;
+const admin_email="foraneo0000@gmail.com";
+const admin_phone="0671764450";
+const rental_price="r1 100 / month";
+const company="foraneo (pty) ltd";
+const dept="foraneo net";
+const motto="forego";
+const foraneo_site="https://foraneo4.base44.app";
+let pendingfile=null,pendingfilename="",pendingfiletype="",currentlang=localstorage.getitem('foraneo_lang')||'english',currentmode=localstorage.getitem('foraneo_mode')||'general',videostream=null,videorec=null,videolistening=false,lastimageprompt="",lastimageurl="",lastvideoprompt="",videocallopen=false,drillplaying=false,currentchatid=null,adminloggedin=false;
+
+const foraneo_info=`foraneo (pty) ltd — official info from ${foraneo_site}
+company: foraneo (pty) ltd | department: foraneo net | ai: foraneo_ai | motto: forego | owner: foraneo0000@gmail.com • 0671764450
+foraneo net services: we install foraneo_ai in websites, apps, and as an app. foraneo_ai can help with translating languages, read your website or app data, can talk to your customers and send them to you, contact your customers, make work faster by assisting, generate or create designs, logos, edit pictures and videos, and can assist with school works.
+rental: ai — r1 100 — monthly ai service(s)
+timetables: ask on ${foraneo_site} for latest timetables. bee affidavit: foraneo (pty) ltd has a bee affidavit — ask on ${foraneo_site} for latest document.`;
+
+function gettenant(){ return new urlsearchparams(location.search).get('client') || 'foraneo-main'; }
+function getforaneoanswer(text){
+  let t=text.tolowercase();
+  if(t.includes("foraneo")||t.includes("company")||t.includes("department")||t.includes("timetable")||t.includes("bee")||t.includes("affidavit")||t.includes("who are you")||t.includes("what is foraneo")){
+    if(t.includes("timetable")) return "for timetables, check latest on "+foraneo_site+" — foraneo updates timetables there. tell me which department / timetable, i will help you read it. contact: "+admin_email+" • "+admin_phone+" • source: "+foraneo_site;
+    if(t.includes("bee")||t.includes("affidavit")) return "foraneo (pty) ltd has a bee affidavit. for latest document, check "+foraneo_site+" or contact "+admin_email+" • "+admin_phone+". source: "+foraneo_site;
+    if(t.includes("department")) return "foraneo (pty) ltd has four departments. one is foraneo net — installs foraneo_ai in websites, apps, and as an app. for full list of all four, check "+foraneo_site+". source: "+foraneo_site;
+    return "foraneo (pty) ltd — department: foraneo net • ai: foraneo_ai • motto: forego • owner: "+admin_email+" • "+admin_phone+"\n\nforaneo net: we install foraneo_ai in websites, apps, and as an app. foraneo_ai can translate, read website data, talk to customers and send them to owner, contact customers, make work faster, generate designs, logos, edit pictures + videos, assist school works.\n\nrental: "+rental_price+"\n\nsource: "+foraneo_site;
   }
   return "";
 }
-function getUrlParam(n){let u=new URLSearchParams(window.location.search);return u.get(n)}
-function checkLicence(){let key=getUrlParam('client');if(!key) return true;let clients=getClients();let c=clients.find(x=>x.key===key);if(!c){showPaused("Invalid licence. Contact "+COMPANY+" — "+ADMIN_EMAIL+" — "+ADMIN_PHONE);return false}if(c.status!=="paid" || (c.expiry && new Date(c.expiry) < new Date())){showPaused("Client "+c.name+" — PAUSED. Not paid / Expired. Contact "+COMPANY+" to renew "+RENTAL_PRICE);return false}document.getElementById('hero').innerHTML="<div style='display:flex;justify-content:center'><div class='si-avatar si-avatar-lg'><div class='si-center'>Si</div></div></div><h1>Hello, I'm <span>FORANEO_AI</span><br>Welcome to "+c.name+"</h1><p>Built by "+COMPANY+" • "+DEPT+" • "+MOTTO+"</p>";return true}
-function showPaused(msg){document.getElementById('pausedBanner').style.display='block';document.getElementById('pausedBanner').textContent=msg;document.getElementById('userInput').disabled=true;document.getElementById('userInput').placeholder="Service Paused — Contact FORANEO (PTY) LTD — "+ADMIN_PHONE}
-function getClients(){try{return JSON.parse(localStorage.getItem('foraneo_clients')||"[]")}catch(e){return[]}}
-function saveClients(list){localStorage.setItem('foraneo_clients',JSON.stringify(list))}
-function openAdmin(){document.getElementById('adminModal').style.display='flex';if(adminLoggedIn){document.getElementById('adminLogin').style.display='none';document.getElementById('adminPanel').style.display='block';renderClients()}}
-function closeAdmin(){document.getElementById('adminModal').style.display='none'}
-function adminLogin(){let email=document.getElementById('adminEmail').value.trim().toLowerCase();let phone=document.getElementById('adminPhone').value.trim().replace(/\s/g,'');let pass=document.getElementById('adminPass').value.trim();if(email===ADMIN_EMAIL && phone===ADMIN_PHONE && pass===ADMIN_PASS){adminLoggedIn=true;document.getElementById('adminLogin').style.display='none';document.getElementById('adminPanel').style.display='block';renderClients();addMsg("ai","Admin logged in as "+ADMIN_EMAIL+" • "+ADMIN_PHONE+". — FOREGO.")}else{alert("Wrong Admin login.")}}
-function adminLogout(){adminLoggedIn=false;document.getElementById('adminLogin').style.display='block';document.getElementById('adminPanel').style.display='none'}
-function addClient(){let name=document.getElementById('clientName').value.trim();let site=document.getElementById('clientSite').value.trim();let phone=document.getElementById('clientPhone').value.trim();let expiry=document.getElementById('clientExpiry').value;let paid=document.getElementById('clientPaid').value;if(!name){alert("Enter client name");return}let key="FORANEO-"+Math.random().toString(36).substring(2,8).toUpperCase();let clients=getClients();clients.unshift({id:Date.now(),name:name,site:site,phone:phone,expiry:expiry,status:paid,key:key});saveClients(clients);renderClients();alert("Client added!\nName: "+name+"\nKey: "+key+"\nStatus: "+paid+"\nPrice: "+RENTAL_PRICE);document.getElementById('clientName').value=""}
-function renderClients(){let list=document.getElementById('clientList');let clients=getClients();if(clients.length===0){list.innerHTML='<p style="font-size:13px;color:#888">No clients yet.</p>';return}list.innerHTML="";clients.forEach(c=>{let div=document.createElement('div');div.className="client-row";let isPaid=c.status==="paid" && (!c.expiry || new Date(c.expiry)>=new Date());div.innerHTML='<div><b>'+c.name+'</b><br><span style="font-size:12px;color:#64748b">Site: '+(c.site||"-")+' • Key: '+c.key+' • Expiry: '+(c.expiry||"No expiry")+' • '+RENTAL_PRICE+'</span><br><span style="color:'+(isPaid?"#2e7d32":"#ff4444")+';font-weight:700">'+(isPaid?"ACTIVE":"PAUSED")+'</span></div>';let btnWrap=document.createElement('div');btnWrap.style.display='flex';btnWrap.style.gap='6px';let toggle=document.createElement('button');toggle.textContent=isPaid?"Pause":"Resume";toggle.style.background=isPaid?"#ff4444":"#25D366";toggle.style.color="#fff";toggle.onclick=function(){toggleClient(c.id)};let embedBtn=document.createElement('button');embedBtn.textContent="Embed";embedBtn.style.background="#0f172a";embedBtn.style.color="#fff";embedBtn.onclick=function(){showEmbedForClient(c)};let del=document.createElement('button');del.textContent="Delete";del.style.background="#ccc";del.onclick=function(){if(confirm("Delete "+c.name+"?")){saveClients(getClients().filter(x=>x.id!==c.id));renderClients()}};btnWrap.appendChild(toggle);btnWrap.appendChild(embedBtn);btnWrap.appendChild(del);div.appendChild(btnWrap);list.appendChild(div)})}
-function toggleClient(id){let clients=getClients();let c=clients.find(x=>x.id===id);if(!c)return;c.status=c.status==="paid"?"unpaid":"paid";saveClients(clients);renderClients();alert(c.name+" is now "+(c.status==="paid"?"ACTIVE":"PAUSED"))}
-function showEmbedForClient(c){let code='<script src="https://foraneoai.vercel.app/embed.js?client='+c.key+'"><\/script>\n<!-- FORANEO_AI for '+c.name+' • '+COMPANY+' • '+DEPT+' • '+MOTTO+' -->';document.getElementById('embedPreview').textContent=code;document.getElementById('generalEmbed').textContent=code}
-function copyEmbed(){let t=document.getElementById('embedPreview').textContent;navigator.clipboard.writeText(t).then(()=>alert("Embed code copied!"))}
-function copyGeneralEmbed(){let t=document.getElementById('generalEmbed').textContent;navigator.clipboard.writeText(t).then(()=>alert("Copied!"))}
-function openEmbedModal(){let base='<script src="https://foraneoai.vercel.app/embed.js"><\/script>\n<!-- FORANEO_AI • '+COMPANY+' • '+DEPT+' • '+MOTTO+' -->';document.getElementById('generalEmbed').textContent=base;document.getElementById('embedModal').style.display='flex'}
-function closeEmbedModal(){document.getElementById('embedModal').style.display='none'}
-function installApp(){let manifest={name:"FORANEO_AI",short_name:"FORANEO_AI",start_url:"https://foraneoai.vercel.app",display:"standalone",background_color:"#ffffff",theme_color:"#2b7cff",description:"FORANEO_AI — "+COMPANY+" • "+DEPT+" • "+MOTTO,icons:[{src:"logo.png",sizes:"512x512",type:"image/png"}]};let blob=new Blob([JSON.stringify(manifest)],{type:'application/json'});let url=URL.createObjectURL(blob);let link=document.createElement('link');link.rel='manifest';link.href=url;document.head.appendChild(link);alert("To Install As App:\n1. Tap ⋮ in Chrome\n2. Tap 'Add to Home screen'\n3. FORANEO_AI appears with YOUR logo")}
-function getAllChats(){try{return JSON.parse(localStorage.getItem('foraneo_all_chats')||"[]")}catch(e){return[]}}
-function saveAllChats(list){localStorage.setItem('foraneo_all_chats',JSON.stringify(list))}
-function getCurrentChat(){let all=getAllChats();return all.find(c=>c.id===currentChatId)||null}
-function createNewChat(firstText){let id="chat_"+Date.now();let chat={id:id,title:(firstText||"New Chat").substring(0,40)||"New Chat",created:Date.now(),messages:[]};let all=getAllChats();all.unshift(chat);saveAllChats(all);currentChatId=id;renderHistoryList();return chat}
-function ensureChat(firstText){if(!currentChatId){createNewChat(firstText||"New Chat");return}let c=getCurrentChat();if(!c){createNewChat(firstText||"New Chat")}}
-function saveMsgToChat(role,content,imageUrl){ensureChat(content);let all=getAllChats();let idx=all.findIndex(c=>c.id===currentChatId);if(idx===-1)return;all[idx].messages.push({role:role,content:content,image:imageUrl||null,time:new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})});if(role==="user" && all[idx].messages.filter(m=>m.role==="user").length===1){all[idx].title=content.substring(0,40)}if(all[idx].messages.length>60) all[idx].messages=all[idx].messages.slice(-60);saveAllChats(all);renderHistoryList()}
-function renderHistoryList(){let list=document.getElementById('historyList');if(!list)return;let all=getAllChats();if(all.length===0){list.innerHTML='<div style="font-size:12px;color:#94a3b8;padding:8px">No chats yet.</div>';return}list.innerHTML="";all.forEach(chat=>{let div=document.createElement('div');div.className="chat-item"+(chat.id===currentChatId?" active":"");let last=chat.messages[chat.messages.length-1];let preview=last?last.content.substring(0,50):"New chat";div.innerHTML='<div class="chat-item-text"><b>'+(chat.title||"Chat")+'</b><span>'+preview+'</span></div><button class="chat-del">×</button>';div.querySelector('.chat-item-text').onclick=function(){openChat(chat.id)};div.querySelector('.chat-del').onclick=function(e){e.stopPropagation();deleteChat(chat.id)};list.appendChild(div)})}
-function openChat(id){currentChatId=id;let chat=getCurrentChat();if(!chat)return;document.getElementById('chat').innerHTML="";document.getElementById('hero').style.display='none';chat.messages.forEach(m=>{renderMsg(m.role,m.content,m.image,m.time)});renderHistoryList();document.getElementById('chat').scrollTop=document.getElementById('chat').scrollHeight}
-function deleteChat(id){if(!confirm("Delete this chat?"))return;let all=getAllChats().filter(c=>c.id!==id);saveAllChats(all);if(currentChatId===id){currentChatId=null;document.getElementById('chat').innerHTML="";document.getElementById('hero').style.display='block'}renderHistoryList()}
-function clearAllChats(){if(!confirm("Clear ALL chat history?"))return;localStorage.removeItem('foraneo_all_chats');currentChatId=null;document.getElementById('chat').innerHTML="";document.getElementById('hero').style.display='block';renderHistoryList();addMsg("ai","All history cleared. — "+MOTTO)}
-function newChat(){currentChatId=null;document.getElementById('chat').innerHTML="";document.getElementById('hero').style.display='block';renderHistoryList();addMsg("ai","New chat started. I am FORANEO_AI — "+COMPANY+" • "+DEPT+" • "+MOTTO+". What can I do for you?")}
-function toggleSidebar(){let s=document.getElementById('sidebar');s.style.display=s.style.display==='none'?'flex':'none'}
-function getHistory(){let c=getCurrentChat();if(!c) return [];return c.messages.map(m=>({role:m.role,content:m.content}))}
-function getKey(){return (localStorage.getItem('foraneo_key')||"").trim()}
-function getUser(){try{let u=JSON.parse(localStorage.getItem('foraneo_user')||"null");if(u&&!u.name)u.name=u.email?u.email.split('@')[0]:"Friend";return u}catch(e){return null}}
-function getBiz(){try{return JSON.parse(localStorage.getItem('foraneo_biz')||"{}")}catch(e){return{}}}
-function getSiteData(){return localStorage.getItem('foraneo_site_data')||""}
-function cleanText(t){if(!t)return"";let s=t;s=s.replace(/<br\s*\/?>/gi,"\n");s=s.replace(/<\/?[^>]+>/g,"");s=s.replace(/\*\*\*/g,"");s=s.replace(/\*\*/g,"");s=s.replace(/__/g,"");s=s.replace(/^#{1,6}\s*/gm,"");s=s.replace(/^\s*[-*]\s+/gm,"• ");s=s.replace(/`{1,3}/g,"");s=s.replace(/\[([^\]]+)\]\([^\)]+\)/g,"$1");s=s.replace(/\n{3,}/g,"\n\n");return s.trim()}
-function cleanPrompt(p){let s=(p||"").replace(/make video:?|create video:?|make picture:?|make image:?|create image:?|create picture:?|make logo:?|make poster:?|make a video of|make video of|create video of|make picture of|make image of|make music:?|make beat:?|make song:?|search:?|search for/gi,"").trim();s=s.replace(/^[:\- ]+/,"").replace(/^\s*of\s+/i,"").replace(/^\s*of\s+/i,"").trim();return s||p}
-function setLang(v){currentLang=v;localStorage.setItem('foraneo_lang',v);addMsg("ai","Language set to: "+v)}
-function setMode(v){currentMode=v;localStorage.setItem('foraneo_mode',v);addMsg("ai","Mode: "+v)}
-function openBusiness(){let b=getBiz();document.getElementById('bizName').value=b.name||"";document.getElementById('bizPhone').value=b.phone||ADMIN_PHONE;document.getElementById('bizLocation').value=b.location||"";document.getElementById('bizServices').value=b.services||"";document.getElementById('bizHours').value=b.hours||"";document.getElementById('bizSiteData').value=getSiteData();document.getElementById('bizModal').style.display='flex'}
-function closeBusiness(){document.getElementById('bizModal').style.display='none'}
-function saveBusiness(){let b={name:document.getElementById('bizName').value,phone:document.getElementById('bizPhone').value.replace(/[^0-9]/g,''),location:document.getElementById('bizLocation').value,services:document.getElementById('bizServices').value,hours:document.getElementById('bizHours').value};localStorage.setItem('foraneo_biz',JSON.stringify(b));localStorage.setItem('foraneo_site_data',document.getElementById('bizSiteData').value);closeBusiness();addMsg("ai","Business + Website Data saved! — "+MOTTO)}
-function saveSiteData(){let v=document.getElementById('siteDataInput').value;localStorage.setItem('foraneo_site_data',v);addMsg("ai","Website Data saved!")}
-function parseJwt(token){try{let b=token.split('.')[1];let base=b.replace(/-/g,'+').replace(/_/g,'/');return JSON.parse(decodeURIComponent(atob(base).split('').map(c=>'%'+('00'+c.charCodeAt(0).toString(16)).slice(-2)).join('')))}catch(e){return null}}
-function handleGoogleCredential(r){let p=parseJwt(r.credential);if(!p){alert("Google failed");return}let u={email:p.email,name:p.name,picture:p.picture,method:'Google'};localStorage.setItem('foraneo_user',JSON.stringify(u));updateAuth();addMsg("ai","Welcome "+u.name+"! I am FORANEO_AI — "+MOTTO+".")}
-function updateAuth(){let u=getUser();let info=document.getElementById('userInfo');if(u){info.style.display='block';let pic=u.picture?'<img src="'+u.picture+'">':'<div style="width:44px;height:44px;border-radius:50%;background:#2b7cff;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:20px">'+(u.name||"F").charAt(0)+'</div>';info.innerHTML='<div class="profile">'+pic+'<div><b>Hi, '+u.name+'</b><br><span style="font-size:12px;color:#64748b">'+u.email+'</span></div></div>';document.getElementById('loginBtns').style.display='none';document.getElementById('logoutBtn').style.display='block'}else{info.style.display='none';document.getElementById('loginBtns').style.display='block';document.getElementById('logoutBtn').style.display='none'}}
-function continueAsGuest(){let n="Guest "+Math.floor(Math.random()*9999);localStorage.setItem('foraneo_user',JSON.stringify({email:"guest@foraneo.ai",name:n,method:'Guest'}));updateAuth();addMsg("ai","Welcome "+n+"! — FORANEO_AI • "+MOTTO)}
-function loginEmail(){let e=document.getElementById('emailInput').value.trim();let n=document.getElementById('nameInput').value.trim();if(!n&&e)n=e.split('@')[0];if(!e||!e.includes('@')){alert("Valid email");return}localStorage.setItem('foraneo_user',JSON.stringify({email:e,name:n||"Friend",method:'Email'}));updateAuth();addMsg("ai","Welcome "+n+"!")}
-function logout(){localStorage.removeItem('foraneo_user');updateAuth();addMsg("ai","Logged out. — "+COMPANY+" • "+MOTTO)}
-function saveKey(){let k=document.getElementById('apiKey').value.trim();if(!k){alert("Paste key");return}localStorage.setItem('foraneo_key',k);addMsg("ai","Settings saved!")}
-function renderMsg(who,text,image,time){
-  let c=document.getElementById('chat');let d=document.createElement('div');d.className="msg "+(who==="me"?"me":"ai");
-  if(who==="ai"){let av=document.createElement('div');av.className="si-avatar";av.innerHTML='<div class="si-center">Si</div>';d.appendChild(av)}
-  let body=document.createElement('div');body.className="msg-body";
-  let lab=document.createElement('div');lab.className="msg-label";lab.textContent=who==="me"?"You":"FORANEO_AI • "+COMPANY+" • "+MOTTO;body.appendChild(lab);
-  let t=document.createElement('div');t.textContent=cleanText(text);body.appendChild(t);
-  if(image){let im=document.createElement('img');im.src=image;body.appendChild(im)}
-  let tm=document.createElement('div');tm.style.fontSize="11px";tm.style.color="#94a3b8";tm.style.marginTop="6px";tm.style.textAlign="right";tm.textContent=time||new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});body.appendChild(tm);
-  d.appendChild(body);c.appendChild(d);c.scrollTop=c.scrollHeight;return d;
+
+/* ---------- admin - server only ---------- */
+function openadmin(){ document.getelementbyid('adminmodal').style.display='flex'; if(adminloggedin) renderclients(); }
+function closeadmin(){ document.getelementbyid('adminmodal').style.display='none'; }
+async function adminlogin(){
+  let r=await fetch('/api/admin/login',{method:'post',headers:{'content-type':'application/json'},body:json.stringify({email:document.getelementbyid('adminemail').value, phone:document.getelementbyid('adminphone').value, pass:document.getelementbyid('adminpass').value})});
+  if(r.ok){ adminloggedin=true; document.getelementbyid('adminlogin').style.display='none'; document.getelementbyid('adminpanel').style.display='block'; renderclients(); addmsg("ai","admin logged in as "+admin_email+" • "+admin_phone+" — forego."); }
+  else alert("wrong admin login.");
 }
-function addMsg(who,text,image){document.getElementById('hero').style.display='none';saveMsgToChat(who,text,image);return renderMsg(who,text,image)}
-function showHelp(){addMsg("ai","FORANEO_AI — "+COMPANY+" • "+DEPT+" • "+MOTTO+" • Rental "+RENTAL_PRICE+" • Owner: "+ADMIN_EMAIL+" • "+ADMIN_PHONE+" • Info from: "+FORANEO_SITE+"\n\nWe install FORANEO_AI in websites, apps, and as an app.\n• Translate • Read website data • Talk to customers • Contact customers • Make work faster • Designs, logos, edit pictures + videos • School works\n\nSi is Foraneo's public AI. Ask about the company, the four departments, the timetables or the BEE affidavit — or ask for an image.")}
-function detectEmotion(text){let t=(text||"").toLowerCase();if(t.match(/sad|depress|hurt|pain|cry|lonely|tired|stress|angry|mad|hate|worried|scared|lost|broke|fail/))return{emo:"sad"};if(t.match(/happy|excited|great|amazing|love|awesome|congrats|win|celebrat|funny|lol|thank/))return{emo:"happy"};if(t.match(/help|urgent|emergency|desperate|please/))return{emo:"caring"};return{emo:"neutral"}}
-function localBrain(text){
-  let t=text.toLowerCase();let biz=getBiz();let site=getSiteData();
-  let bizInfo=biz.name?(" Business: "+biz.name+" Services: "+biz.services+" Website Data: "+site):"";
-  if(t.includes("hello")||t.startsWith("hi")) return "Hello! I'm FORANEO_AI from "+COMPANY+" — "+MOTTO+". How can I help? I translate, read website data, talk to customers, make designs, logos, edit pictures + videos, help with school."+bizInfo;
-  if(t.includes("price")||t.includes("how much")) return "FORANEO_AI rental is "+RENTAL_PRICE+". Contact owner: "+ADMIN_EMAIL+" • "+ADMIN_PHONE+". "+bizInfo;
-  if(t.includes("capitec")) return "For Capitec: Check money, number updated, go to branch with ID + card.";
-  if(t.includes("thank")) return "You're welcome! "+MOTTO;
-  if(t.includes("sad")||t.includes("tired")) return "I'm sorry you feel that way. Take a deep breath. You are strong. "+MOTTO;
-  return "";
+async function adminlogout(){ await fetch('/api/admin/logout',{method:'post'}); adminloggedin=false; document.getelementbyid('adminlogin').style.display='block'; document.getelementbyid('adminpanel').style.display='none'; }
+async function renderclients(){
+  let r=await fetch('/api/admin/clients'); if(!r.ok) return; let clients=await r.json();
+  let list=document.getelementbyid('clientlist');
+  if(!clients.length){ list.innerhtml='<p style="font-size:13px;color:#888">no clients yet.</p>'; return; }
+  list.innerhtml=clients.map(c=>{ let ispaid=c.status==="paid"; return `<div class="client-row"><div><b>${c.name}</b><br><span style="font-size:12px;color:#64748b">site: ${c.site||"-"} • key: ${c.key} • expiry: ${c.expiry||"no expiry"} • ${rental_price}</span><br><span style="color:${ispaid?"#2e7d32":"#ff4444"};font-weight:700">${ispaid?"active":"paused"}</span></div><div style="display:flex;gap:6px"><button onclick="toggleclient(${c.id})" style="background:${ispaid?"#ff4444":"#25d366"};color:#fff">${ispaid?"pause":"resume"}</button><button onclick="showembedforclient('${c.key}','${c.name}')" style="background:#0f172a;color:#fff">embed</button></div></div>`; }).join('');
 }
-function buildSystemPrompt(emotion){
-  let b=getBiz();let site=getSiteData();let bizText=b.name?"\nBUSINESS: "+b.name+" WhatsApp:"+b.phone+" Location:"+b.location+" Services:"+b.services+" Hours:"+b.hours+" WEBSITE DATA: "+site:"";let langText="Answer ONLY in "+currentLang+".";let u=getUser();let userText=u?"\nUser: "+u.name:"";let hist=getHistory().map(h=>h.role+": "+h.content).join("\n");
-  return "You are FORANEO_AI, also called Si. Created by "+COMPANY+", department "+DEPT+", motto "+MOTTO+". Owner: "+ADMIN_EMAIL+" • "+ADMIN_PHONE+". OFFICIAL SOURCE: "+FORANEO_SITE+" + this info: "+FORANEO_INFO+". If user asks about FORANEO (PTY) LTD, company, departments, timetables, BEE affidavit, Si — answer ONLY from FORANEO_INFO and "+FORANEO_SITE+", say Source: "+FORANEO_SITE+". Do NOT invent departments or prices. You live in websites, apps, and as an app. You translate, read website/app data, talk to customers and send them to owner, contact customers, make work faster, generate designs, logos, edit pictures + videos, assist school works. History:\n"+hist+"\n\nLast picture: '"+lastImagePrompt+"'. Emotion: "+emotion.emo+". Be warm, human, short, professional. NEVER **, ##, markdown. Use • bullets.\n"+langText+"\n"+bizText+userText;
+async function addclient(){
+  let name=document.getelementbyid('clientname').value.trim(); if(!name){alert("enter client name");return;}
+  let r=await fetch('/api/admin/add-client',{method:'post',headers:{'content-type':'application/json'},body:json.stringify({name, site:document.getelementbyid('clientsite').value, phone:document.getelementbyid('clientphone').value, expiry:document.getelementbyid('clientexpiry').value, status:document.getelementbyid('clientpaid').value, site_data:document.getelementbyid('clientdata').value})});
+  let d=await r.json(); alert("client added!\nname: "+name+"\nkey: "+d.key+"\nprice: "+rental_price); renderclients();
 }
-async function askHuman(text,imageDataUrl,isVideo,faceInfo){
-  let emotion=detectEmotion(text);let systemPrompt=buildSystemPrompt(emotion);
-  // FIRST: FORANEO company questions — answer from official website
-  let foraneoAns=getForaneoAnswer(text);
-  if(foraneoAns) return{reply:foraneoAns,emotion};
-  if(isVideo){systemPrompt+="\nVIDEO CALL: "+(faceInfo||"No face")+". Describe ONLY this."}
-  if(imageDataUrl){
-    let key=getKey();
-    if(key && key.indexOf("gsk_")===0){
-      try{let content=[{type:"text",text:systemPrompt+"\n\nUser says: "+text+"\nLook at image, describe ONLY what is really there."},{type:"image_url",image_url:{url:imageDataUrl}}];let res=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+key},body:JSON.stringify({model:"meta-llama/llama-4-scout-17b-16e-instruct",messages:[{role:"user",content:content}],temperature:0.3,max_tokens:800})});let data=await res.json();if(!data.error && data.choices && data.choices[0]) return{reply:cleanText(data.choices[0].message.content),emotion}}catch(e){}
+async function toggleclient(id){ await fetch('/api/admin/toggle/'+id,{method:'post'}); renderclients(); }
+function showembedforclient(key,name){ document.getelementbyid('embedpreview').textcontent='<script src="'+location.origin+'/embed.js?client='+key+'"><\/script>\n<!-- foraneo_ai for '+name+' • '+company+' • '+dept+' • '+motto+' -->'; }
+function copyembed(){ navigator.clipboard.writetext(document.getelementbyid('embedpreview').textcontent).then(()=>alert("embed code copied!")); }
+function openembedmodal(){ document.getelementbyid('generalembed').textcontent='<script src="'+location.origin+'/embed.js"><\/script>\n<!-- foraneo_ai • '+company+' • '+dept+' • '+motto+' -->'; document.getelementbyid('embedmodal').style.display='flex'; }
+function closeembedmodal(){ document.getelementbyid('embedmodal').style.display='none'; }
+function copygeneralembed(){ navigator.clipboard.writetext(document.getelementbyid('generalembed').textcontent).then(()=>alert("copied!")); }
+function installapp(){ alert("to install as app:\n1. tap ⋮ in chrome\n2. tap 'add to home screen'\n3. foraneo_ai appears with your logo"); }
+
+/* ---------- chats ---------- */
+function getallchats(){ try{return json.parse(localstorage.getitem('foraneo_all_chats')||"[]")}catch(e){return[]} }
+function saveallchats(l){ localstorage.setitem('foraneo_all_chats',json.stringify(l)); }
+function getcurrentchat(){ return getallchats().find(c=>c.id===currentchatid)||null; }
+function createnewchat(t){ let id="chat_"+date.now(); let chat={id,title:(t||"new chat").substring(0,40)||"new chat",created:date.now(),messages:[]}; let all=getallchats(); all.unshift(chat); saveallchats(all); currentchatid=id; renderhistorylist(); return chat; }
+function ensurechat(t){ if(!currentchatid) createnewchat(t||"new chat"); else if(!getcurrentchat()) createnewchat(t||"new chat"); }
+function savemsgtochat(role,content,image){ ensurechat(content); let all=getallchats(); let i=all.findindex(c=>c.id===currentchatid); if(i===-1) return; all[i].messages.push({role,content,image:image||null,time:new date().tolocaletimestring([], {hour:'2-digit',minute:'2-digit'})}); if(role==="user" && all[i].messages.filter(m=>m.role==="user").length===1) all[i].title=content.substring(0,40); if(all[i].messages.length>60) all[i].messages=all[i].messages.slice(-60); saveallchats(all); renderhistorylist(); }
+function renderhistorylist(){ let list=document.getelementbyid('historylist'); if(!list) return; let all=getallchats(); if(!all.length){ list.innerhtml='<div style="font-size:12px;color:#94a3b8;padding:8px">no chats yet.</div>'; return; } list.innerhtml=""; all.foreach(chat=>{ let div=document.createelement('div'); div.classname="chat-item"+(chat.id===currentchatid?" active":""); let last=chat.messages[chat.messages.length-1]; div.innerhtml='<div class="chat-item-text"><b>'+(chat.title||"chat")+'</b><span>'+(last?last.content.substring(0,50):"new chat")+'</span></div><button class="chat-del">×</button>'; div.queryselector('.chat-item-text').onclick=()=>openchat(chat.id); div.queryselector('.chat-del').onclick=e=>{e.stoppropagation(); deletechat(chat.id);}; list.appendchild(div); }); }
+function openchat(id){ currentchatid=id; let chat=getcurrentchat(); if(!chat) return; document.getelementbyid('chat').innerhtml=""; document.getelementbyid('hero').style.display='none'; chat.messages.foreach(m=>rendermsg(m.role,m.content,m.image,m.time)); renderhistorylist(); }
+function deletechat(id){ if(!confirm("delete this chat?")) return; saveallchats(getallchats().filter(c=>c.id!==id)); if(currentchatid===id){ currentchatid=null; document.getelementbyid('chat').innerhtml=""; document.getelementbyid('hero').style.display='block'; } renderhistorylist(); }
+function clearallchats(){ if(!confirm("clear all chat history?")) return; localstorage.removeitem('foraneo_all_chats'); currentchatid=null; document.getelementbyid('chat').innerhtml=""; document.getelementbyid('hero').style.display='block'; renderhistorylist(); addmsg("ai","all history cleared. — "+motto); }
+function newchat(){ currentchatid=null; document.getelementbyid('chat').innerhtml=""; document.getelementbyid('hero').style.display='block'; renderhistorylist(); addmsg("ai","new chat started. i am foraneo_ai — "+company+" • "+dept+" • "+motto+". what can i do for you?"); }
+function togglesidebar(){ let s=document.getelementbyid('sidebar'); s.style.display=s.style.display==='none'?'flex':'none'; }
+function gethistory(){ let c=getcurrentchat(); return c? c.messages.map(m=>({role:m.role,content:m.content})) : []; }
+function cleantext(t){ if(!t) return ""; let s=t.replace(/<br\s*\/?>/gi,"\n").replace(/<\/?[^>]+>/g,"").replace(/\*\*\*/g,"").replace(/\*\*/g,"").replace(/__/g,"").replace(/^#{1,6}\s*/gm,"").replace(/^\s*[-*]\s+/gm,"• ").replace(/`{1,3}/g,"").replace(/\[([^\]]+)\]\([^\)]+\)/g,"$1").replace(/\n{3,}/g,"\n\n"); return s.trim(); }
+function cleanprompt(p){ let s=(p||"").replace(/make video:?|create video:?|make picture:?|make image:?|create image:?|create picture:?|make logo:?|make poster:?|make a video of|make video of|create video of|make picture of|make image of|make music:?|make beat:?|make song:?|search:?|search for/gi,"").trim(); s=s.replace(/^[:\- ]+/,"").replace(/^\s*of\s+/i,"").trim(); return s||p; }
+function setlang(v){ currentlang=v; localstorage.setitem('foraneo_lang',v); addmsg("ai","language set to: "+v); }
+function setmode(v){ currentmode=v; localstorage.setitem('foraneo_mode',v); addmsg("ai","mode: "+v); }
+function getbiz(){ try{return json.parse(localstorage.getitem('foraneo_biz')||"{}")}catch(e){return{}} }
+function getsitedata(){ return localstorage.getitem('foraneo_site_data')||document.getelementbyid('sitedatainput')?.value||""; }
+function openbusiness(){ let b=getbiz(); document.getelementbyid('bizname').value=b.name||""; document.getelementbyid('bizphone').value=b.phone||admin_phone; document.getelementbyid('bizlocation').value=b.location||""; document.getelementbyid('bizservices').value=b.services||""; document.getelementbyid('bizhours').value=b.hours||""; document.getelementbyid('bizsitedata').value=getsitedata(); document.getelementbyid('bizmodal').style.display='flex'; }
+function closebusiness(){ document.getelementbyid('bizmodal').style.display='none'; }
+function savebusiness(){ let b={name:document.getelementbyid('bizname').value,phone:document.getelementbyid('bizphone').value.replace(/[^0-9]/g,''),location:document.getelementbyid('bizlocation').value,services:document.getelementbyid('bizservices').value,hours:document.getelementbyid('bizhours').value}; localstorage.setitem('foraneo_biz',json.stringify(b)); localstorage.setitem('foraneo_site_data',document.getelementbyid('bizsitedata').value); closebusiness(); addmsg("ai","business + website data saved! — "+motto); }
+function savesitedata(){ localstorage.setitem('foraneo_site_data',document.getelementbyid('sitedatainput').value); addmsg("ai","website data saved!"); }
+function loginemail(){ let e=document.getelementbyid('emailinput').value.trim(); let n=document.getelementbyid('nameinput').value.trim(); if(!n&&e) n=e.split('@')[0]; if(!e||!e.includes('@')){alert("valid email");return;} addmsg("ai","welcome "+n+"! for full chat, please login with google above."); }
+function rendermsg(who,text,image,time){
+  let c=document.getelementbyid('chat'); let d=document.createelement('div'); d.classname="msg "+(who==="me"?"me":"ai");
+  if(who==="ai"){ let av=document.createelement('img'); av.src="/static/logo.jpg"; d.appendchild(av); }
+  let body=document.createelement('div'); body.classname="msg-body";
+  let lab=document.createelement('div'); lab.classname="msg-label"; lab.textcontent=who==="me"?"you":"foraneo_ai • "+company+" • "+motto; body.appendchild(lab);
+  let t=document.createelement('div'); t.textcontent=cleantext(text); body.appendchild(t);
+  if(image){ let im=document.createelement('img'); im.src=image; body.appendchild(im); }
+  let tm=document.createelement('div'); tm.style.fontsize="11px"; tm.style.color="#94a3b8"; tm.style.margintop="6px"; tm.style.textalign="right"; tm.textcontent=time||new date().tolocaletimestring([], {hour:'2-digit',minute:'2-digit'}); body.appendchild(tm);
+  d.appendchild(body); c.appendchild(d); c.scrolltop=c.scrollheight; return d;
+}
+function addmsg(who,text,image){ document.getelementbyid('hero').style.display='none'; savemsgtochat(who,text,image); return rendermsg(who,text,image); }
+function showhelp(){ addmsg("ai","foraneo_ai — "+company+" • "+dept+" • "+motto+" • rental "+rental_price+" • owner: "+admin_email+" • "+admin_phone+" • info from: "+foraneo_site+"\n\nwe install foraneo_ai in websites, apps, and as an app.\n• translate • read website data • talk to customers • contact customers • make work faster • designs, logos, edit pictures + videos • school works\n\nask about the company, the four departments, the timetables or the bee affidavit — or ask for an image."); }
+function detectemotion(text){ let t=(text||"").tolowercase(); if(t.match(/sad|depress|hurt|pain|cry|lonely|tired|stress|angry|mad|hate|worried|scared|lost|broke|fail/)) return {emo:"sad"}; if(t.match(/happy|excited|great|amazing|love|awesome|congrats|win|celebrat|funny|lol|thank/)) return {emo:"happy"}; if(t.match(/help|urgent|emergency|desperate|please/)) return {emo:"caring"}; return {emo:"neutral"}; }
+
+/* ---------- ai - all goes through server, no key in browser ---------- */
+async function askhuman(text){
+  let foraneoans=getforaneoanswer(text); if(foraneoans) return {reply:foraneoans, emotion:detectemotion(text)};
+  let r=await fetch('/api/chat',{method:'post',headers:{'content-type':'application/json'},body:json.stringify({message:text, tenant:gettenant()})});
+  let d=await r.json();
+  if(d.need_login){ window.location.href='/login'; return {reply:"please login with google first.", emotion:{emo:"neutral"}}; }
+  if(r.status===403){ document.getelementbyid('pausedbanner').style.display='block'; document.getelementbyid('pausedbanner').textcontent=d.reply; }
+  return {reply:d.reply, emotion:detectemotion(text)};
+}
+function quickaction(type){
+  if(type==='picture'){ let p=prompt("what picture? example: cat, logo, poster"); if(p) makeimage(p); }
+  else if(type==='video'){ let p=prompt("what video?"); if(p) makevideo(p); }
+  else if(type==='music'){ makebeat("drill","drill beat"); }
+  else if(type==='piano'){ showpiano(); }
+  else if(type==='search'){ let q=prompt("search what?"); if(q) dosearch(q); }
+  else if(type==='translate'){ document.getelementbyid('userinput').value="translate this: "; document.getelementbyid('userinput').focus(); }
+  else if(type==='email'){ document.getelementbyid('userinput').value="help me write an email about: "; document.getelementbyid('userinput').focus(); }
+  else if(type==='quote'){ document.getelementbyid('userinput').value="give me a quote for: "; document.getelementbyid('userinput').focus(); }
+  else if(type==='cv'){ document.getelementbyid('userinput').value="help me write a cv. my name, job, experience: "; document.getelementbyid('userinput').focus(); }
+  else if(type==='school'){ document.getelementbyid('userinput').value="help me with school homework. grade, subject, question: "; document.getelementbyid('userinput').focus(); }
+}
+async function sendmsg(customtext){
+  let input=document.getelementbyid('userinput'); let text=(customtext||input.value||"").trim(); if(!text && !pendingfile) return;
+  let low=text.tolowercase().trim();
+  if(low.startswith("search")||low.startswith("retrieve")){ dosearch(text); input.value=""; pendingfile=null; return; }
+  let isedit=low.startswith("make it")||low.startswith("make this")||low.startswith("change it")||low.startswith("edit it");
+  if(isedit && lastimageprompt){ let change=text.replace(/make it|make this|change it|edit it/gi,"").trim(); makeimage(lastimageprompt+", "+change+", same character, same style, edited", true); input.value=""; return; }
+  if(low.includes("make video")||low.includes("create video")){ makevideo(cleanprompt(text)); input.value=""; return; }
+  if(low.includes("drill")||low.includes("amapiano")||low.includes("afrobeat")||low.includes("make beat")||low.includes("make music")){ let type=low.includes("amapiano")?"amapiano":low.includes("afrobeat")?"afrobeat":"drill"; makebeat(type,text); input.value=""; return; }
+  if(low.includes("piano")&&low.includes("play")){ showpiano(); input.value=""; return; }
+  if(low.includes("make picture")||low.includes("make image")||low.includes("make logo")||low.includes("draw ")){ makeimage(cleanprompt(text)); input.value=""; return; }
+  let imagetosend=null; if(pendingfile && pendingfiletype.indexof("image/")===0) imagetosend=pendingfile; else if(pendingfile) text=text+"\n\n[file]: "+pendingfile.substring(0,4000);
+  addmsg("me", text||"read file", imagetosend); input.value="";
+  let thinking=addmsg("ai","thinking... *musing*");
+  try{
+    let result=await askhuman(text);
+    let el=thinking.queryselector('.msg-body div:nth-child(2)'); if(el) el.textcontent=result.reply;
+    let all=getallchats(); let idx=all.findindex(c=>c.id===currentchatid); if(idx!==-1){ let msgs=all[idx].messages; if(msgs.length>0 && msgs[msgs.length-1].content.includes("thinking")){ msgs[msgs.length-1].content=result.reply; saveallchats(all); } }
+    let b=getbiz(); if(currentmode==='customer' && (b.phone||admin_phone)){
+      let phone=(b.phone||admin_phone).replace(/[^0-9]/g,''); let wa=encodeuricomponent("hi "+(b.name||"")+", i am interested in: "+text+" — via foraneo_ai");
+      let div=document.createelement('div'); div.innerhtml="<br><a style='display:inline-block;background:#25d366;color:#fff;padding:10px 16px;border-radius:20px;font-weight:bold;text-decoration:none' target='_blank' href='https://wa.me/"+phone+"?text="+wa+"'>send to owner on whatsapp — "+admin_phone+"</a>"; thinking.queryselector('.msg-body').appendchild(div);
     }
-    if(isVideo) return{reply:"I can hear you. I see: "+(faceInfo||"Camera is ON."),emotion}
-    if(!key) return{reply:"I see you uploaded a picture. To read it in detail, paste key at top, then upload again, I will explain it. Or tell me in words what is in it.",emotion}
-  }
-  if(getKey() && getKey().indexOf("gsk_")===0){
-    try{let msgs=[{role:"system",content:systemPrompt}];getHistory().slice(-8).forEach(h=>msgs.push({role:h.role==="assistant"?"assistant":"user",content:h.content}));msgs.push({role:"user",content:text});let res=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+getKey()},body:JSON.stringify({model:"openai/gpt-oss-120b",messages:msgs,temperature:0.7,max_tokens:1000})});let data=await res.json();if(!data.error){let r=(data.choices&&data.choices[0]&&data.choices[0].message&&data.choices[0].message.content)||"";if(r) return{reply:cleanText(r),emotion}}}catch(e){}
-  }
-  try{let hist=getHistory().map(h=>h.content).join(" | ");let prompt=encodeURIComponent(systemPrompt+"\n\nHistory: "+hist+"\n\nUser: "+text+"\n\nFORANEO_AI:");let res=await fetch("https://text.pollinations.ai/"+prompt+"?model=openai");let txt=await res.text();if(txt && txt.length>10 && !txt.toLowerCase().includes("busy")) return{reply:cleanText(txt),emotion}}catch(e){}
-  let local=localBrain(text);if(local) return{reply:local,emotion};
-  return{reply:"Sorry, please wait 30 sec and try again. — "+MOTTO,emotion}
+  }catch(e){ let el=thinking.queryselector('.msg-body div:nth-child(2)'); if(el) el.textcontent="sorry, try again in 30 sec. — "+motto; }
+  pendingfile=null; pendingfilename=""; pendingfiletype="";
 }
-function startVoice(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert("Use Chrome");return}let r=new SR();r.lang="en-ZA";r.onresult=function(e){document.getElementById('userInput').value=e.results[0][0].transcript;sendMsg()};r.start();addMsg("ai","Listening... speak now — FORANEO_AI • "+MOTTO)}
-function speakText(text,emotion){
-  if(!text) return;try{speechSynthesis.cancel()}catch(e){}
-  let clean=cleanText(text).substring(0,600);let cap=document.getElementById('vcCaption');if(cap && videoCallOpen) cap.textContent="FORANEO_AI (Speaking): "+clean;
-  let u=new SpeechSynthesisUtterance(clean);u.lang = currentLang==='isiZulu'?'zu-ZA':currentLang==='Sesotho'?'st-ZA':currentLang==='Afrikaans'?'af-ZA':'en-ZA';u.volume=1;u.rate=emotion==='sad'?0.85:1;u.pitch=emotion==='happy'?1.2:1;
-  let img=document.getElementById('vcAiImg');if(img)img.classList.add('talking');u.onend=function(){if(img)img.classList.remove('talking')};u.onerror=function(){if(img)img.classList.remove('talking')};
-  let voices=speechSynthesis.getVoices(); if(voices.length>0){let v=voices.find(v=>v.lang.includes('en'))||voices[0]; if(v) u.voice=v;}speechSynthesis.speak(u);
+function handlefile(input){
+  let f=input.files[0]; if(!f) return; pendingfiletype=f.type; pendingfilename=f.name; let r=new filereader();
+  r.onload=function(e){ pendingfile=e.target.result; if(f.type.indexof("image/")===0){ addmsg("me","uploaded picture: "+f.name, pendingfile); let th=addmsg("ai","i see your picture! looking at it now..."); settimeout(async()=>{ try{ let res=await askhuman("explain this picture in detail. what is on it?"); let el=th.queryselector('.msg-body div:nth-child(2)'); if(el) el.textcontent=res.reply; }catch(err){ let el=th.queryselector('.msg-body div:nth-child(2)'); if(el) el.textcontent="i see your picture! tell me in words what is in it, i will help you."; } pendingfile=null; },500); } else { addmsg("me","uploaded: "+f.name); } };
+  if(f.type.indexof("image/")===0) r.readasdataurl(f); else r.readastext(f); input.value="";
 }
-function testVideoVoice(){speakText("Hello! Can you hear me? I am FORANEO AI from "+COMPANY+". "+MOTTO+". I can hear you and I can see you.","happy")}
-async function sendMsg(customText){
-  let input=document.getElementById('userInput');let text=(customText||input.value||"").trim();if(!text&&!pendingFile)return;
-  if(!checkLicence()){return}
-  let low=text.toLowerCase().trim();
-  if(low.startsWith("search")||low.startsWith("retrieve")){doSearch(text);input.value="";pendingFile=null;return}
-  let isEdit = low.startsWith("make it")||low.startsWith("make this")||low.startsWith("change it")||low.startsWith("edit it")||low.includes("make it look");
-  if(isEdit && lastImagePrompt){let change=text.replace(/make it|make this|change it|edit it/gi,"").trim();let newPrompt=lastImagePrompt+", "+change+", same character, same style, edited";addMsg("me",text);makeImage(newPrompt,true);input.value="";pendingFile=null;return}
-  if(isEdit && !lastImagePrompt){addMsg("ai","First make a picture, then say Make it laugh. Try: Make picture of a cat");input.value="";return}
-  if(low.includes("make video")||low.includes("create video")){let p=cleanPrompt(text);makeVideo(p);input.value="";pendingFile=null;return}
-  if(low.includes("drill")||low.includes("amapiano")||low.includes("afrobeat")||low.includes("make beat")||low.includes("make music")){let type=low.includes("amapiano")?"amapiano":low.includes("afrobeat")?"afrobeat":"drill";makeBeat(type,text);input.value="";pendingFile=null;return}
-  if(low.includes("piano")&&low.includes("play")){showPiano();input.value="";return}
-  if(low.includes("make picture")||low.includes("make image")||low.includes("make logo")||low.includes("draw ")){let p=cleanPrompt(text);makeImage(p);input.value="";pendingFile=null;return}
-  let imageToSend=null;if(pendingFile&&pendingFileType.indexOf("image/")===0){imageToSend=pendingFile}else if(pendingFile){text=text+"\n\n[File]: "+pendingFile.substring(0,4000)}
-  if(!imageToSend)addMsg("me",text||"Read file");else addMsg("me",text,imageToSend);
-  input.value="";let thinking=addMsg("ai","Thinking...");
+function startvoice(){ let sr=window.speechrecognition||window.webkitspeechrecognition; if(!sr){alert("use chrome");return;} let r=new sr(); r.lang="en-za"; r.onresult=function(e){ document.getelementbyid('userinput').value=e.results[0][0].transcript; sendmsg(); }; r.start(); addmsg("ai","listening... speak now — foraneo_ai • "+motto); }
+function speaktext(text,emotion){
+  if(!text) return; try{speechsynthesis.cancel()}catch(e){}
+  let clean=cleantext(text).substring(0,600); let cap=document.getelementbyid('vccaption'); if(cap && videocallopen) cap.textcontent="foraneo_ai (speaking): "+clean;
+  let u=new speechsynthesisutterance(clean); u.lang=currentlang==='isizulu'?'zu-za':currentlang==='sesotho'?'st-za':currentlang==='afrikaans'?'af-za':'en-za'; u.volume=1; u.rate=emotion==='sad'?0.85:1; u.pitch=emotion==='happy'?1.2:1;
+  let img=document.getelementbyid('vcaiimg'); if(img) img.style.bordercolor="#25d366"; u.onend=function(){ if(img) img.style.bordercolor="#0b4bff"; }; u.onerror=function(){ if(img) img.style.bordercolor="#0b4bff"; };
+  speechsynthesis.speak(u);
+}
+function testvideovoice(){ speaktext("hello! can you hear me? i am foraneo ai from "+company+". "+motto+". i can hear you and i can see you.","happy"); }
+async function openvideocall(){
+  videocallopen=true; document.getelementbyid('videocall').style.display='flex'; document.getelementbyid('vcstatus').textcontent="starting camera... allow camera + mic";
+  try{ videostream=await navigator.mediadevices.getusermedia({video:true,audio:true}); document.getelementbyid('vcmyvideo').srcobject=videostream; document.getelementbyid('vcstatus').textcontent="live — talk or type, i will speak back"; document.getelementbyid('vccaption').textcontent="hi! i am foraneo_ai — "+motto+". talk or type, i will answer with voice."; speaktext("hello! i am foraneo ai from "+company+". "+motto+". i can see you. talk to me.","happy"); }
+  catch(e){ document.getelementbyid('vcstatus').textcontent="allow camera + mic — or just type below, i will still speak"; }
+}
+async function handlevideotext(txt){
+  if(!txt) return; document.getelementbyid('vcstatus').textcontent="you said: "+txt+" — thinking..."; document.getelementbyid('vccaption').textcontent="you: "+txt+"\n\nthinking...";
+  let res=await askhuman(txt); document.getelementbyid('vccaption').textcontent="foraneo_ai (speaking): "+res.reply; document.getelementbyid('vcstatus').textcontent="live — talk or type again"; speaktext(res.reply,res.emotion.emo); addmsg("me","[video] "+txt); addmsg("ai",res.reply);
+}
+function sendvideotext(){ let inp=document.getelementbyid('vcinput'); let t=inp.value.trim(); if(!t) return; inp.value=""; handlevideotext(t); }
+function togglevideomic(){
+  if(videolistening){ try{videorec.stop()}catch(e){} videolistening=false; document.getelementbyid('vcmicbtn').textcontent="tap to talk"; return; }
+  let sr=window.speechrecognition||window.webkitspeechrecognition; if(!sr){ document.getelementbyid('vccaption').textcontent="mic not supported. type below, i will speak back."; return; }
+  videorec=new sr(); videorec.lang='en-za'; videorec.onresult=function(ev){ let txt=ev.results[0][0].transcript; videolistening=false; document.getelementbyid('vcmicbtn').textcontent="tap to talk"; handlevideotext(txt); };
+  videorec.onerror=function(){ videolistening=false; document.getelementbyid('vcmicbtn').textcontent="tap to talk"; };
+  try{ videorec.start(); videolistening=true; document.getelementbyid('vcmicbtn').textcontent="listening... speak now"; document.getelementbyid('vcstatus').textcontent="listening... speak now"; }catch(e){}
+}
+function closevideocall(){ videocallopen=false; try{speechsynthesis.cancel()}catch(e){} try{if(videorec) videorec.stop()}catch(e){} videolistening=false; if(videostream){ videostream.gettracks().foreach(t=>t.stop()); videostream=null; } document.getelementbyid('videocall').style.display='none'; addmsg("ai","video call ended. i remember everything! — "+motto); }
+function showvideomaker(){ let p=prompt("what video? example: cat dancing, foraneo logo animation"); if(p) makevideo(p); }
+function makevideo(prompt){
+  lastvideoprompt=prompt; addmsg("me","make video: "+prompt);
+  let th=addmsg("ai","making video: "+prompt+"... this takes a few seconds. foraneo_ai • "+motto);
+  let url="https://image.pollinations.ai/prompt/"+encodeuricomponent(prompt+", cinematic, moving, video still")+"?width=512&height=512&seed="+math.floor(math.random()*9999)+"&nologo=true";
+  settimeout(()=>{ let el=th.queryselector('.msg-body div:nth-child(2)'); if(el) el.textcontent="here is your video frame for: "+prompt+". full video generation is in v2 — for now use this frame as your thumbnail / poster. tell me: make it different, i will edit it. — "+motto; let div=document.createelement('div'); div.innerhtml='<img src="'+url+'" style="width:100%;border-radius:12px;margin-top:8px">'; th.queryselector('.msg-body').appendchild(div); },1200);
+}
+async function dosearch(query){
+  let q=cleanprompt(query); addmsg("me","search: "+q); let th=addmsg("ai","searching for real info about "+q+"...");
+  try{ let res=await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeuricomponent(q)); let data=await res.json(); if(data.extract){ let el=th.queryselector('.msg-body div:nth-child(2)'); if(el) el.textcontent="real info about "+q+":\n\n"+cleantext(data.extract)+"\n\nsource: wikipedia • foraneo_ai • "+motto; return; } }catch(e){}
+  let el=th.queryselector('.msg-body div:nth-child(2)'); if(el) el.textcontent="i searched but could not find "+q+" right now. try again with different words.";
+}
+async function stopbeat(){ try{tone.transport.stop(); tone.transport.cancel();}catch(e){} drillplaying=false; }
+async function makebeat(type,prompt){
+  addmsg("me","beat: "+prompt); let th=addmsg("ai","making real "+type+" beat... turn volume up...");
+  try{ await tone.start(); }catch(e){}
+  if(drillplaying){ await stopbeat(); let el=th.queryselector('.msg-body div:nth-child(2)'); if(el) el.textcontent="stopped previous beat."; return; }
   try{
-    let result=await askHuman(text,imageToSend,false,"");
-    let el=thinking.querySelector('.msg-body div:nth-child(2)');if(el) el.textContent=result.reply;
-    let all=getAllChats();let idx=all.findIndex(c=>c.id===currentChatId);if(idx!==-1){let msgs=all[idx].messages;if(msgs.length>0 && msgs[msgs.length-1].content==="Thinking..."){msgs[msgs.length-1].content=result.reply;saveAllChats(all)}}
-    let b=getBiz();if(currentMode==='customer' && (b.phone||ADMIN_PHONE)){
-      let phone=(b.phone||ADMIN_PHONE).replace(/[^0-9]/g,'');let wa=encodeURIComponent("Hi "+(b.name||"")+", I am interested in: "+text+" — via FORANEO_AI");
-      let div=document.createElement('div');div.innerHTML="<br><a style='display:inline-block;background:#25D366;color:#fff;padding:10px 16px;border-radius:20px;font-weight:bold;text-decoration:none' target='_blank' href='https://wa.me/"+phone+"?text="+wa+"'>Send to Owner on WhatsApp — "+ADMIN_PHONE+"</a>";thinking.querySelector('.msg-body').appendChild(div);
-    }
-  }catch(e){let el=thinking.querySelector('.msg-body div:nth-child(2)');if(el) el.textContent="Sorry, try again. — "+MOTTO}
-  pendingFile=null;pendingFileName="";pendingFileType="";
+    let bpm=type==="amapiano"?112:type==="afrobeat"?105:140; tone.transport.bpm.value=bpm;
+    let kick=new tone.membranesynth({pitchdecay:0.02,octaves:6,envelope:{attack:0.001,decay:0.3,sustain:0.01,release:0.4}}).todestination();
+    let snare=new tone.noisesynth({noise:{type:"white"},envelope:{attack:0.001,decay:0.18,sustain:0}}).todestination();
+    let hat=new tone.metalsynth({envelope:{attack:0.001,decay:0.06,release:0.05},harmonicity:5.1,modulationindex:32,resonance:4000,octaves:1.5}).todestination(); hat.volume.value=-18;
+    let bass=new tone.membranesynth({pitchdecay:0.04,octaves:8,oscillator:{type:"sine"},envelope:{attack:0.001,decay:0.4,sustain:0.2,release:1}}).todestination();
+    let step=0; let loop=new tone.loop((time)=>{ let s=step%16; if(type==="drill"){ if(s===0||s===7||s===10) kick.triggerattackrelease("c1","8n",time); if(s===4||s===12) snare.triggerattackrelease("16n",time); if(s===0) bass.triggerattackrelease("c1","8n",time); if(s===3) bass.triggerattackrelease("eb1","8n",time); if(s===7) bass.triggerattackrelease("f1","8n",time); if(s===10) bass.triggerattackrelease("c1","8n",time); if(s%2===0) hat.triggerattackrelease("g6","32n",time,0.4); } else { if(s===0||s===8) kick.triggerattackrelease("c1","8n",time); if(s===4||s===12) snare.triggerattackrelease("16n",time); if(s===0) bass.triggerattackrelease("c1","8n",time); if(s%2===0) hat.triggerattackrelease("g6","32n",time,0.3); } step++; },"16n").start(0);
+    tone.transport.start(); drillplaying=true;
+    let el=th.queryselector('.msg-body div:nth-child(2)'); if(el) el.textcontent=""; let b=document.createelement('div'); b.classname="beatbox"; b.innerhtml="<b>"+type.touppercase()+" beat playing - "+bpm+" bpm</b><br>808 + kick + snare + hats — real "+type+"<br>"+company+" • "+motto+"<br>"; let stopbtn=document.createelement('button'); stopbtn.textcontent="stop beat"; stopbtn.style.background="#ff4444"; stopbtn.style.color="#fff"; stopbtn.onclick=async()=>{ await stopbeat(); }; b.appendchild(stopbtn); th.queryselector('.msg-body').appendchild(b);
+    settimeout(async()=>{ if(drillplaying) await stopbeat(); },30000);
+  }catch(e){ let el=th.queryselector('.msg-body div:nth-child(2)'); if(el) el.textcontent="beat error: turn volume up, use chrome."; }
 }
-async function detectFaceReal(){
-  try{
-    if(!('FaceDetector' in window)) return "Camera is ON. I see you.";
-    let v=document.getElementById('vcMyVideo'); if(!v||!v.videoWidth) return "Camera not started.";
-    let detector=new FaceDetector({fastMode:true}); let faces=await detector.detect(v);
-    if(faces.length===0) return "Camera ON, no face in frame. Move closer.";
-    if(faces.length===1) return "I see 1 face in front of camera. I can see you.";
-    return "I see "+faces.length+" faces.";
-  }catch(e){return "Camera is ON, I see you."}
+function showpiano(){ let th=addmsg("ai","piano — tap keys! "+company+" • "+motto); let div=document.createelement('div'); div.classname="piano"; ["c","d","e","f","g","a","b","c5"].foreach(n=>{ let btn=document.createelement('button'); btn.textcontent=n; btn.onclick=async()=>{ try{ await tone.start(); let s=new tone.synth().todestination(); s.triggerattackrelease(n==="c5"?"c5":n+"4","8n"); }catch(e){} }; div.appendchild(btn); }); th.queryselector('.msg-body').appendchild(div); }
+function makeimage(prompt,isedit){
+  lastimageprompt=prompt; if(!isedit) addmsg("me","make picture: "+prompt);
+  let url="https://image.pollinations.ai/prompt/"+encodeuricomponent(prompt+", clean, professional, high quality")+"?width=512&height=512&seed="+math.floor(math.random()*99999)+"&nologo=true";
+  lastimageurl=url; addmsg("ai","here is your picture — "+prompt+". say: make it laugh / make it different, and i will edit it. — "+motto, url);
 }
-function handleFile(input){
-  let f=input.files[0];if(!f)return;pendingFileType=f.type;pendingFileName=f.name;let r=new FileReader();
-  r.onload=function(e){pendingFile=e.target.result;if(f.type.indexOf("image/")===0){addMsg("me","Uploaded picture: "+f.name,pendingFile);let thinking=addMsg("ai","I see your picture! Looking at it now...");setTimeout(async()=>{try{let res=await askHuman("Explain this picture in detail. What is on it?",pendingFile,false,"");let el=thinking.querySelector('.msg-body div:nth-child(2)');if(el) el.textContent=res.reply;let all=getAllChats();let idx=all.findIndex(c=>c.id===currentChatId);if(idx!==-1){let msgs=all[idx].messages;if(msgs.length>0 && msgs[msgs.length-1].content.includes("Looking")){msgs[msgs.length-1].content=res.reply;saveAllChats(all)}}}catch(err){let el=thinking.querySelector('.msg-body div:nth-child(2)');if(el) el.textContent="I see your picture! Paste key for detailed reading, or tell me in words what is in it."}pendingFile=null},500)}else{addMsg("me","Uploaded: "+f.name)}};
-  if(f.type.indexOf("image/")===0)r.readAsDataURL(f);else r.readAsText(f);input.value="";
-}
-async function openVideoCall(){
-  videoCallOpen=true;document.getElementById('videoCall').style.display='flex';document.getElementById('vcStatus').textContent="Starting camera... Allow camera + mic";
-  try{videoStream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});document.getElementById('vcMyVideo').srcObject=videoStream;document.getElementById('vcStatus').textContent="LIVE — Talk or Type, I will speak back";document.getElementById('vcCaption').textContent="Hi! I am FORANEO_AI — "+MOTTO+". Talk or type, I will answer with voice.";speakText("Hello! I am FORANEO AI from "+COMPANY+". "+MOTTO+". I can see you. Talk to me.","happy")}catch(e){document.getElementById('vcStatus').textContent="Allow camera + mic — OR just type below, I will still speak"}
-}
-function captureSnapshot(){let v=document.getElementById('vcMyVideo');if(!v||!v.videoWidth)return"";let c=document.createElement('canvas');c.width=640;c.height=Math.round(640*v.videoHeight/v.videoWidth);c.getContext('2d').drawImage(v,0,0,c.width,c.height);return c.toDataURL('image/jpeg',0.7)}
-async function handleVideoText(txt){
-  if(!txt) return;document.getElementById('vcStatus').textContent="You said: "+txt+" — Thinking...";document.getElementById('vcCaption').textContent="You: "+txt+"\n\nThinking...";
-  let snap=captureSnapshot(); let faceInfo=await detectFaceReal();let res=await askHuman(txt,snap||null,true,faceInfo);
-  document.getElementById('vcCaption').textContent="FORANEO_AI (Speaking): "+res.reply;document.getElementById('vcStatus').textContent="LIVE — Talk or Type again";speakText(res.reply,res.emotion.emo); addMsg("me","[Video] "+txt);addMsg("ai",res.reply);
-}
-function sendVideoText(){let inp=document.getElementById('vcInput');let t=inp.value.trim();if(!t)return;inp.value="";handleVideoText(t)}
-function toggleVideoMic(){
-  if(videoListening){try{videoRec.stop()}catch(e){}videoListening=false;document.getElementById('vcMicBtn').textContent="Tap To Talk";return}
-  let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){document.getElementById('vcCaption').textContent="Mic not supported. Type below, I will speak back.";return}
-  videoRec=new SR();videoRec.lang=currentLang==='isiZulu'?'zu-ZA':'en-ZA';videoRec.interimResults=false;videoRec.continuous=false;
-  videoRec.onresult=function(ev){let txt=ev.results[0][0].transcript;videoListening=false;document.getElementById('vcMicBtn').textContent="Tap To Talk";handleVideoText(txt);setTimeout(()=>{if(videoCallOpen && !videoListening) toggleVideoMic()},2000)};
-  videoRec.onerror=function(e){videoListening=false;document.getElementById('vcMicBtn').textContent="Tap To Talk";document.getElementById('vcStatus').textContent="Mic error — Type below, I will speak."};
-  videoRec.onend=function(){videoListening=false;document.getElementById('vcMicBtn').textContent="Tap To Talk"};
-  try{videoRec.start();videoListening=true;document.getElementById('vcMicBtn').textContent="Listening... Speak Now";document.getElementById('vcStatus').textContent="Listening... Speak now"}catch(e){}
-}
-function closeVideoCall(){videoCallOpen=false;try{speechSynthesis.cancel()}catch(e){}try{if(videoRec)videoRec.stop()}catch(e){}videoListening=false;if(videoStream){videoStream.getTracks().forEach(t=>t.stop());videoStream=null}document.getElementById('videoCall').style.display='none';addMsg("ai","Video call ended. I remember everything! — "+MOTTO)}
-function showVideoCall(){openVideoCall()}
-function toggleWidget(){let box=document.getElementById('foraneoWidgetBox');box.style.display=box.style.display==='flex'?'none':'flex'}
-async function doSearch(query){
-  let q=cleanPrompt(query);addMsg("me","Search: "+q);let th=addMsg("ai","Searching for real info about "+q+"...");
-  try{let res=await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(q));let data=await res.json();if(data.extract){let el=th.querySelector('.msg-body div:nth-child(2)');if(el) el.textContent="REAL INFO about "+q+":\n\n"+cleanText(data.extract)+"\n\nSource: Wikipedia • FORANEO_AI • "+MOTTO;return}}catch(e){}
-  let local=localBrain(q);let el=th.querySelector('.msg-body div:nth-child(2)');if(el) el.textContent=local||"I searched but could not find "+q+" right now.";
-}
-async function stopBeat(){try{Tone.Transport.stop();Tone.Transport.cancel()}catch(e){} drillPlaying=false}
-async function makeBeat(type,prompt){
-  addMsg("me","Beat: "+prompt);let th=addMsg("ai","Making REAL "+type+" beat... Turn VOLUME UP...");
-  try{await Tone.start()}catch(e){}
-  if(drillPlaying){await stopBeat();let el=th.querySelector('.msg-body div:nth-child(2)');if(el) el.textContent="Stopped previous beat.";return}
-  try{
-    let bpm = type==="drill"?140 : type==="amapiano"?112 : 105;
-    Tone.Transport.bpm.value=bpm;
-    let bass=new Tone.MembraneSynth({pitchDecay:0.04,octaves:8,oscillator:{type:"sine"},envelope:{attack:0.001,decay:0.4,sustain:0.2,release:1}}).toDestination();
-    let kick=new Tone.MembraneSynth({pitchDecay:0.02,octaves:6,envelope:{attack:0.001,decay:0.3,sustain:0.01,release:0.4}}).toDestination();
-    let snare=new Tone.NoiseSynth({noise:{type:"white"},envelope:{attack:0.001,decay:0.18,sustain:0}}).toDestination();
-    let hat=new Tone.MetalSynth({envelope:{attack:0.001,decay:0.06,release:0.05},harmonicity:5.1,modulationIndex:32,resonance:4000,octaves:1.5}).toDestination(); hat.volume.value=-18;
-    let hatOpen=new Tone.MetalSynth({envelope:{attack:0.001,decay:0.2,release:0.2},harmonicity:5.1,modulationIndex:32,resonance:4000,octaves:1.5}).toDestination(); hatOpen.volume.value=-20;
-    let step=0;let loop=new Tone.Loop((time)=>{let s=step%16;if(type==="drill"){if(s===0||s===7||s===10) kick.triggerAttackRelease("C1","8n",time);if(s===4||s===12) snare.triggerAttackRelease("16n",time);if(s===0) bass.triggerAttackRelease("C1","8n",time);if(s===3) bass.triggerAttackRelease("Eb1","8n",time);if(s===7) bass.triggerAttackRelease("F1","8n",time);if(s===10) bass.triggerAttackRelease("C1","8n",time);if(s===14) bass.triggerAttackRelease("Eb1","16n",time);if(s%2===0) hat.triggerAttackRelease("G6","32n",time,0.4);if(s===6||s===14) hat.triggerAttackRelease("G6","32n",time,0.8);if(s===15) hatOpen.triggerAttackRelease("G6","16n",time,0.5);}else{if(s===0||s===8) kick.triggerAttackRelease("C1","8n",time);if(s===4||s===12) snare.triggerAttackRelease("16n",time);if(s===0) bass.triggerAttackRelease("C1","8n",time);if(s%2===0) hat.triggerAttackRelease("G6","32n",time,0.3);}step++;},"16n").start(0);
-    Tone.Transport.start(); drillPlaying=true;
-    let el=th.querySelector('.msg-body div:nth-child(2)');if(el) el.textContent="";let b=document.createElement('div');b.className="beatbox";b.innerHTML="<b>"+type.toUpperCase()+" BEAT PLAYING - "+bpm+" BPM</b><br>808 + Kick + Snare + Hats — REAL "+type+"<br>"+COMPANY+" • "+MOTTO+"<br>";let stopBtn=document.createElement('button');stopBtn.textContent="STOP BEAT";stopBtn.style.background="#ff4444";stopBtn.style.color="#fff";stopBtn.onclick=async()=>{await stopBeat()};b.appendChild(stopBtn);th.querySelector('.msg-body').appendChild(b);
-    setTimeout(async()=>{if(drillPlaying) await stopBeat()},30000);
-  }catch(e){let el=th.querySelector('.msg-body div:nth-child(2)');if(el) el.textContent="Beat error: Turn volume up, use Chrome."}
-}
-function showPiano(){let th=addMsg("ai","Piano — Tap keys! "+COMPANY+" • "+MOTTO);let div=document.createElement('div');div.className="piano";["C","D","E","F","G","A","B","C5"].forEach(n=>{let btn=document.createElement('button');btn.textContent=n;btn.onclick=async()=>{try{await Tone.start();let s=new Tone.Synth().toDestination();s.triggerAttackRelease(n==="C5"?"C5":n+"4","8n")}catch(e){}};div.appendChild(btn)});th.querySelector('.msg-body').appendChild(div)}
-function drawCanvasPicture(promptText,th){
-  let canvas=document.createElement('canvas');canvas.width=512;canvas.height=512;let ctx=canvas.getContext('2d');let low=promptText.toLowerCase();let bg = low.includes("cat")?"#FFD700":low.includes("lion")?"#FF8C00":low.includes("dog")?"#8B4513":low.includes("car")?"#2b7cff":"#2b7cff";
-  ctx.fillStyle=bg;ctx.fillRect(0,0,512,512);ctx.fillStyle="#fff";ctx.font="bold 26px Arial";ctx.textAlign="center";ctx.fillText(promptText.substring(0,24),256,240);ctx.font="16px Arial";ctx.fillText("FORANEO_AI • "+COMPANY+" • "+MOTTO,256,280);ctx.beginPath();ctx.arc(256,150,60,0,Math.PI*2);ctx.fillStyle="#fff";ctx.fill();ctx.fillStyle="#000";ctx.font="bold 40px Arial";ctx.fillText("🎨",256,165);
-  let el=th.querySelector('.msg-body div:nth-child(2)');if(el) el.textContent="";let b=document.createElement('div');b.innerHTML="Here is your picture for: <b>"+promptText+"</b><br>";b.appendChild(canvas);th.querySelector('.msg-body').appendChild(b);
-}
-function makeImage(promptText,fromEdit){
-  if(!fromEdit)addMsg("me","Make image: "+promptText);
-  lastImagePrompt=promptText;let th=addMsg("ai","Making your picture... Please wait...");
-  let isPerson = promptText.toLowerCase().includes("pop smoke")||promptText.toLowerCase().includes("person")||promptText.toLowerCase().includes("man")||promptText.toLowerCase().includes("woman");
-  let finalPrompt = isPerson ? "Stylised illustration, cartoon art, drill rapper with mask, inspired by "+promptText+", NOT real photo, artistic" : promptText+", high quality, professional, detailed photo";
-  let attempt=0;function tryPollinations(){attempt++;let url="https://image.pollinations.ai/prompt/"+encodeURIComponent(finalPrompt)+"?width=1024&height=1024&seed="+Math.floor(Math.random()*99999)+"&nologo=true";let test=new Image();test.onload=function(){let el=th.querySelector('.msg-body div:nth-child(2)');if(el) el.textContent="";let b=document.createElement('div');if(isPerson) b.innerHTML="Here is your stylised picture for: <b>"+promptText+"</b><br><span style='font-size:12px;color:#666'>Cannot copy real person's face — artistic illustration.</span><br>";else b.innerHTML="Here is your picture for: <b>"+promptText+"</b><br>";let im=document.createElement('img');im.src=url;im.style.maxWidth="100%";im.style.borderRadius="10px";im.style.marginTop="8px";b.appendChild(im);let s=document.createElement('div');s.textContent="Now say: Make it laugh — I will EDIT! • "+MOTTO;b.appendChild(s);th.querySelector('.msg-body').appendChild(b);lastImageUrl=url};test.onerror=function(){if(attempt<2){let e2=th.querySelector('.msg-body div:nth-child(2)');if(e2) e2.textContent="Busy, retrying...";setTimeout(tryPollinations,5000)}else{drawCanvasPicture(promptText,th)}};test.src=url}tryPollinations();
-}
-function makeVideo(promptText){
-  let clean=cleanPrompt(promptText);addMsg("me","Make video: "+clean);lastVideoPrompt=clean;let th=addMsg("ai","Making REAL video of "+clean+"...");
-  let url="https://image.pollinations.ai/prompt/"+encodeURIComponent(clean+", cinematic, moving, high quality")+ "?width=1024&height=576&seed="+Math.floor(Math.random()*99999)+"&nologo=true";
-  let img=new Image();img.crossOrigin="anonymous";img.src=url;
-  img.onload=function(){try{let canvas=document.createElement('canvas');canvas.width=640;canvas.height=360;let ctx=canvas.getContext('2d');let stream=canvas.captureStream(30);let rec=null;try{rec=new MediaRecorder(stream,{mimeType:'video/webm'})}catch(e){rec=new MediaRecorder(stream)}let chunks=[];rec.ondataavailable=e=>{if(e.data.size>0)chunks.push(e.data)};rec.onstop=()=>{let blob=new Blob(chunks,{type:'video/webm'});let vUrl=URL.createObjectURL(blob);let el=th.querySelector('.msg-body div:nth-child(2)');if(el) el.textContent="";let b=document.createElement('div');b.innerHTML="Your REAL video: <b>"+clean+"</b> — Tap Play!<br>";let vid=document.createElement('video');vid.controls=true;vid.autoplay=true;vid.loop=true;vid.style.width="100%";vid.style.borderRadius="10px";vid.src=vUrl;b.appendChild(vid);th.querySelector('.msg-body').appendChild(b)};rec.start();let frame=0;let anim=setInterval(()=>{frame++;let zoom=1+frame*0.004;let w=640*zoom,h=360*zoom;ctx.drawImage(img,(640-w)/2,(360-h)/2,w,h);ctx.fillStyle="rgba(0,0,0,0.3)";ctx.fillRect(0,320,640,40);ctx.fillStyle="#fff";ctx.font="bold 18px Arial";ctx.fillText("FORANEO_AI • "+clean.substring(0,30),10,345);if(frame>90){clearInterval(anim);rec.stop()}},33)}catch(e){let el=th.querySelector('.msg-body div:nth-child(2)');if(el) el.textContent="Here is your picture:";let im=document.createElement('img');im.src=url;th.querySelector('.msg-body').appendChild(im)}};
-  img.onerror=function(){let el=th.querySelector('.msg-body div:nth-child(2)');if(el) el.textContent="Busy. Wait 45 sec then try again: Make video of a "+clean}
-}
-function quickAction(type){let inp=document.getElementById('userInput');if(type==='picture'){let i=prompt("What picture? e.g. a lion");if(!i)return;makeImage(i);return}if(type==='video'){let i=prompt("What video? e.g. a car");if(!i)return;makeVideo(i);return}if(type==='music'){makeBeat("drill","Drill beat like Pop Smoke");return}if(type==='piano'){showPiano();return}if(type==='search'){let i=prompt("What to search? e.g. Capitec");if(!i)return;doSearch(i);return}if(type==='translate'){setMode('translate');inp.value="Translate this to isiZulu: ";inp.focus();return}if(type==='email'){inp.value="Write email about: ";inp.focus();return}if(type==='quote'){inp.value="Make quote for "+(getBiz().name||"")+" Services: "+(getBiz().services||"")+" For: ";inp.focus();return}if(type==='cv'){inp.value="Make CV for me. Name "+(getUser()?.name||"")+", skills: ";inp.focus();return}if(type==='school'){setMode('school');inp.value="Explain step-by-step: ";inp.focus();return}}
-function showVideoMaker(){let i=prompt("What video? e.g. a car");if(i)makeVideo(i)}
-window.onload=function(){
-  updateAuth();document.getElementById('langSelect').value=currentLang;document.getElementById('modeSelect').value=currentMode;let k=getKey();if(k)document.getElementById('apiKey').value=k;
-  loadForaneoSite();checkLicence();renderHistoryList();
-  if(getUrlParam('embed')==='1'){document.querySelector('.main').style.marginLeft='0';document.querySelector('.sidebar').style.display='none';document.getElementById('foraneoWidget').style.display='block'}
-  let all=getAllChats();
-  if(all.length>0){currentChatId=all[0].id;openChat(all[0].id);addMsg("ai","Welcome back! I kept your chats. Tap any chat on left to continue, or New Chat. — "+COMPANY+" • "+MOTTO)}
-  else{addMsg("ai","Hi! I am FORANEO_AI — Created by "+COMPANY+" • Department: "+DEPT+" • Motto: "+MOTTO+" • Owner: "+ADMIN_EMAIL+" • "+ADMIN_PHONE+".\n\nSi is Foraneo's public AI. Ask about the company, the four departments, the timetables or the BEE affidavit — or ask for an image.\n\nWe install FORANEO_AI in websites, apps, and as an app. I translate, read website data, talk to customers + send them to you, contact customers, make work faster, generate designs, logos, edit pictures + videos, assist school works.\n\nRental: "+RENTAL_PRICE+" • Info from: "+FORANEO_SITE+" — Ask me anything.")}
-};
+renderhistorylist();
+addmsg("ai","yo... *muses* ... i am foraneo_ai. i am here, focused. what do you need? school, language, business, music, tattoos?");
 </script>
 </body>
-                                                                                                                           </html>
+</html>
