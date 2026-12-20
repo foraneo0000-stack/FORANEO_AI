@@ -4,87 +4,89 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FORANEO_AI | FORANEO (PTY) LTD</title>
+<link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.7.77/Tone.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,Helvetica,sans-serif;background:#F0F6FF;color:#0B2A5A;display:flex;height:100vh;overflow:hidden}
-a{color:#0A5CFF}
 
 /* SIDEBAR - WHITE + BLUE */
-.sidebar{width:270px;background:#FFFFFF;border-right:2px solid #D6E6FF;display:flex;flex-direction:column;padding:14px;z-index:2}
-.logo-box{display:flex;align-items:center;gap:10px;padding:6px 4px 14px;border-bottom:2px solid #EAF2FF;margin-bottom:12px}
-.logo-img{width:44px;height:44px;border-radius:50%;background:#0A5CFF;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;flex-shrink:0;box-shadow:0 4px 12px rgba(10,92,255,.25)}
-.logo-box b{font-size:17px;letter-spacing:.5px;color:#0A5CFF;line-height:1.1}
+.sidebar{width:280px;background:#FFFFFF;border-right:2px solid #D6E6FF;display:flex;flex-direction:column;padding:14px;z-index:2}
+.logo-box{display:flex;align-items:center;gap:12px;padding:6px 4px 14px;border-bottom:2px solid #EAF2FF;margin-bottom:12px}
+.logo-img{width:54px;height:54px;border-radius:50%;object-fit:cover;background:#fff;border:2.5px solid #0A5CFF;flex-shrink:0;box-shadow:0 4px 14px rgba(10,92,255,.3)}
+.logo-box b{font-size:18px;letter-spacing:.5px;color:#0A5CFF;line-height:1.1}
 .logo-box span{font-size:11px;color:#5A7AB5}
-.sidebar button{width:100%;padding:12px 14px;border:1.5px solid #D6E6FF;background:#FFFFFF;color:#0B2A5A;border-radius:12px;cursor:pointer;text-align:left;margin-bottom:8px;font-size:14px;font-weight:600}
+.sidebar button{width:100%;padding:12px 14px;border:1.5px solid #D6E6FF;background:#FFFFFF;color:#0B2A5A;border-radius:50px;cursor:pointer;text-align:left;margin-bottom:8px;font-size:14px;font-weight:600}
 .sidebar button:hover{background:#EAF2FF;border-color:#0A5CFF}
 .sidebar button.primary{background:#0A5CFF;color:#fff;border-color:#0A5CFF}
 .sidebar button.primary:hover{background:#084CCF}
 .hist{flex:1;overflow-y:auto;margin-top:4px}
-.hist div{padding:11px 12px;border-radius:10px;cursor:pointer;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#F0F6FF;margin-bottom:6px;border:1px solid #EAF2FF}
+.hist div{padding:11px 12px;border-radius:50px;cursor:pointer;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#F0F6FF;margin-bottom:6px;border:1px solid #EAF2FF}
 .hist div:hover{background:#D6E6FF}
 .hist div.active{background:#0A5CFF;color:#fff}
-.foot{background:#0A5CFF;color:#fff;border-radius:14px;padding:12px;margin-top:10px;font-size:12px;line-height:1.6}
+.foot{background:#0A5CFF;color:#fff;border-radius:20px;padding:12px;margin-top:10px;font-size:12px;line-height:1.6;text-align:center}
 .foot b{font-size:13px}
+.foot img{width:56px;height:56px;border-radius:50%;object-fit:cover;background:#fff;border:2px solid #fff;margin-bottom:6px}
 
-/* MAIN - WHITE */
+/* MAIN */
 .main{flex:1;display:flex;flex-direction:column;background:#FFFFFF;min-width:0}
-.top{background:#0A5CFF;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.top{background:#0A5CFF;color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom-left-radius:24px;border-bottom-right-radius:24px}
 .top-left{display:flex;align-items:center;gap:12px}
-.top-logo{width:42px;height:42px;border-radius:50%;background:#fff;color:#0A5CFF;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:19px;flex-shrink:0}
-.top b{font-size:18px;letter-spacing:.5px}
+.top-logo{width:48px;height:48px;border-radius:50%;object-fit:cover;background:#fff;border:2.5px solid #fff;flex-shrink:0}
+.top b{font-size:19px;letter-spacing:.5px}
 .top span{font-size:12px;opacity:.9}
-.top button{background:#fff;color:#0A5CFF;border:0;padding:10px 16px;border-radius:20px;font-weight:800;cursor:pointer;font-size:13px}
+.top button{background:#fff;color:#0A5CFF;border:0;padding:10px 16px;border-radius:50px;font-weight:800;cursor:pointer;font-size:13px}
 
-/* CHAT AREA */
+/* CHAT */
 #chat{flex:1;overflow-y:auto;padding:20px;background:#F0F6FF}
-.welcome{max-width:680px;margin:40px auto;text-align:center;background:#fff;border:2px solid #D6E6FF;border-radius:20px;padding:28px 22px}
-.welcome-logo{width:72px;height:72px;border-radius:50%;background:#0A5CFF;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:34px;margin:0 auto 14px;box-shadow:0 8px 20px rgba(10,92,255,.3)}
+.welcome{max-width:680px;margin:30px auto;text-align:center;background:#fff;border:2px solid #D6E6FF;border-radius:28px;padding:28px 22px;box-shadow:0 8px 24px rgba(10,92,255,.10)}
+.welcome-logo{width:110px;height:110px;border-radius:50%;object-fit:cover;background:#fff;border:3px solid #0A5CFF;margin:0 auto 14px;box-shadow:0 8px 20px rgba(10,92,255,.25)}
 .welcome h1{font-size:30px;color:#0A5CFF;margin-bottom:8px}
 .welcome p{color:#5A7AB5;line-height:1.6;font-size:14px}
 .sug{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:680px;margin:18px auto 0}
-.sug button{background:#F0F6FF;border:1.5px solid #D6E6FF;color:#0B2A5A;padding:14px;border-radius:14px;cursor:pointer;text-align:left;font-size:13px;font-weight:600}
+.sug button{background:#F0F6FF;border:1.5px solid #D6E6FF;color:#0B2A5A;padding:14px;border-radius:18px;cursor:pointer;text-align:left;font-size:13px;font-weight:600}
 .sug button:hover{background:#fff;border-color:#0A5CFF}
 
-/* BUBBLE CHATS */
-.row{display:flex;gap:10px;max-width:820px;margin:0 auto 14px;align-items:flex-end}
+/* BUBBLE CHATS - CIRCULAR AVATARS */
+.row{display:flex;gap:10px;max-width:820px;margin:0 auto 16px;align-items:flex-end}
 .row.me{flex-direction:row-reverse}
-.row .avatar{width:42px;height:42px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;box-shadow:0 3px 10px rgba(0,0,0,.12);overflow:hidden}
-.row.ai .avatar{background:#0A5CFF;color:#fff}
-.row.me .avatar{background:#EAF2FF;color:#0A5CFF;border:2px solid #0A5CFF}
-.bubble{max-width:78%;padding:14px 16px;border-radius:18px;line-height:1.65;font-size:15px;white-space:pre-wrap;word-wrap:break-word;box-shadow:0 2px 10px rgba(10,92,255,.08)}
-.row.ai .bubble{background:#FFFFFF;border:1.5px solid #D6E6FF;color:#0B2A5A;border-bottom-left-radius:6px}
-.row.me .bubble{background:#0A5CFF;color:#fff;border-bottom-right-radius:6px}
-.bubble img{width:100%;border-radius:12px;margin-top:10px;max-width:512px;display:block}
-.bubble video{width:100%;border-radius:12px;margin-top:10px;max-width:512px}
+.row .avatar{width:46px;height:46px;border-radius:50%;flex-shrink:0;object-fit:cover;background:#fff;border:2.5px solid #0A5CFF;box-shadow:0 3px 10px rgba(10,92,255,.20);display:flex;align-items:center;justify-content:center;font-size:20px}
+.row.me .avatar{background:#EAF2FF;color:#0A5CFF;border:2.5px solid #0A5CFF}
+.bubble{max-width:78%;padding:14px 16px;border-radius:22px;line-height:1.65;font-size:15px;white-space:pre-wrap;word-wrap:break-word;box-shadow:0 2px 10px rgba(10,92,255,.08)}
+.row.ai .bubble{background:#FFFFFF;border:1.5px solid #D6E6FF;color:#0B2A5A;border-bottom-left-radius:8px}
+.row.me .bubble{background:#0A5CFF;color:#fff;border-bottom-right-radius:8px}
+.bubble img{width:100%;border-radius:14px;margin-top:10px;max-width:512px;display:block}
+.bubble video{width:100%;border-radius:14px;margin-top:10px;max-width:512px}
 .bubble audio{width:100%;margin-top:10px}
-.bubble button{margin-top:10px;background:#0A5CFF;color:#fff;border:0;padding:9px 14px;border-radius:20px;cursor:pointer;font-weight:700}
+.bubble button{margin-top:10px;background:#0A5CFF;color:#fff;border:0;padding:9px 14px;border-radius:50px;cursor:pointer;font-weight:700}
 .row.me .bubble button{background:#fff;color:#0A5CFF}
 .name{font-size:11px;color:#5A7AB5;margin-bottom:4px;font-weight:700}
 .row.me .name{text-align:right}
 
-/* TOOLS */
+/* TOOLS - PILL BUTTONS */
 .tools{max-width:820px;margin:0 auto;padding:10px 20px 6px;display:flex;flex-wrap:wrap;gap:8px;background:#fff}
-.tools button{background:#F0F6FF;color:#0A5CFF;border:1.5px solid #D6E6FF;padding:9px 14px;border-radius:20px;cursor:pointer;font-size:12px;font-weight:700}
+.tools button{background:#F0F6FF;color:#0A5CFF;border:1.5px solid #D6E6FF;padding:9px 16px;border-radius:50px;cursor:pointer;font-size:12px;font-weight:700}
 .tools button:hover{background:#0A5CFF;color:#fff}
 .input-wrap{max-width:820px;width:100%;margin:0 auto;padding:0 20px 10px;background:#fff}
-.input-box{background:#F0F6FF;border:2px solid #D6E6FF;border-radius:24px;display:flex;align-items:center;padding:6px 6px 6px 16px}
+.input-box{background:#F0F6FF;border:2px solid #D6E6FF;border-radius:50px;display:flex;align-items:center;padding:6px 6px 6px 16px}
 .input-box:focus-within{border-color:#0A5CFF;background:#fff}
 .input-box input{flex:1;background:transparent;border:0;outline:none;color:#0B2A5A;font-size:15px;padding:10px 0}
-.input-box button{width:40px;height:40px;border-radius:50%;border:0;background:#0A5CFF;color:#fff;cursor:pointer;font-size:17px;flex-shrink:0}
+.input-box button{width:42px;height:42px;border-radius:50%;border:0;background:#0A5CFF;color:#fff;cursor:pointer;font-size:17px;flex-shrink:0}
 .input-box button.icon{background:transparent;color:#0A5CFF;font-size:19px}
 .small{text-align:center;font-size:11px;color:#5A7AB5;padding:0 20px 12px;background:#fff}
 .modal{position:fixed;inset:0;background:rgba(11,42,90,.5);display:none;align-items:center;justify-content:center;z-index:999;padding:16px}
-.modal>div{background:#fff;width:100%;max-width:500px;border-radius:20px;padding:22px;max-height:90vh;overflow:auto;border:2px solid #D6E6FF}
+.modal>div{background:#fff;width:100%;max-width:500px;border-radius:24px;padding:22px;max-height:90vh;overflow:auto;border:2px solid #D6E6FF;text-align:center}
 .modal h3{color:#0A5CFF;margin-bottom:10px}
-.modal input,.modal textarea,.modal select{width:100%;padding:12px;margin:6px 0;border-radius:12px;border:1.5px solid #D6E6FF;background:#F0F6FF;color:#0B2A5A}
-.modal button{width:100%;padding:13px;background:#0A5CFF;color:#fff;border:0;border-radius:12px;font-weight:800;margin-top:8px;cursor:pointer}
+.modal img{width:80px;height:80px;border-radius:50%;object-fit:cover;border:3px solid #0A5CFF;margin-bottom:8px}
+.modal input,.modal textarea,.modal select{width:100%;padding:12px;margin:6px 0;border-radius:50px;border:1.5px solid #D6E6FF;background:#F0F6FF;color:#0B2A5A;text-align:left}
+.modal button{width:100%;padding:13px;background:#0A5CFF;color:#fff;border:0;border-radius:50px;font-weight:800;margin-top:8px;cursor:pointer}
 @media(max-width:800px){.sidebar{display:none}.sug{grid-template-columns:1fr}.bubble{max-width:85%}}
 </style>
 </head>
 <body>
 <div class="sidebar">
-<div class="logo-box"><div class="logo-img">F</div><div><b>FORANEO</b><br><span>FORANEO (PTY) LTD • forego</span></div></div>
+<div class="logo-box"><img class="logo-img" src="logo.png" alt="FORANEO"><div><b>FORANEO</b><br><span>FORANEO (PTY) LTD • forego</span></div></div>
 <button class="primary" onclick="newChat()">＋ New Chat</button>
 <button onclick="sendText('make picture: cat wearing sunglasses')">🖼️ Make Picture</button>
 <button onclick="sendText('make video: cat dancing')">🎬 Make Video</button>
@@ -96,18 +98,18 @@ a{color:#0A5CFF}
 <button onclick="openEmbed()">🔌 Embed Code</button>
 <div class="hist" id="histList"></div>
 <button onclick="clearChats()">🗑️ Clear All</button>
-<div class="foot"><b>FORANEO (PTY) LTD</b><br>FORANEO NET • forego<br>R1100 / month<br>0671764450<br>foraneo0000@gmail.com</div>
+<div class="foot"><img src="logo.png" alt="FORANEO"><br><b>FORANEO (PTY) LTD</b><br>FORANEO NET • forego<br>R1100 / month<br>0671764450<br>foraneo0000@gmail.com</div>
 </div>
 
 <div class="main">
 <div class="top">
-<div class="top-left"><div class="top-logo">F</div><div><b>FORANEO_AI</b><br><span>FORANEO NET • forego • FORANEO (PTY) LTD</span></div></div>
+<div class="top-left"><img class="top-logo" src="logo.png" alt="FORANEO"><div><b>FORANEO_AI</b><br><span>FORANEO NET • forego • FORANEO (PTY) LTD</span></div></div>
 <button onclick="sendText('price')">R1100/mo — Rent →</button>
 </div>
 
 <div id="chat">
 <div class="welcome" id="welcome">
-<div class="welcome-logo">F</div>
+<img class="welcome-logo" src="logo.png" alt="FORANEO">
 <h1>FORANEO_AI</h1>
 <p>Your FORANEO AI by <b>FORANEO (PTY) LTD</b> — FORANEO NET • forego<br>Ask anything. School, business, code, stories, maths, translate, pictures, music, video.</p>
 <div class="sug">
@@ -135,16 +137,15 @@ a{color:#0A5CFF}
 <div class="small">FORANEO_AI can make mistakes. Check important info. • FORANEO (PTY) LTD • FORANEO NET • forego • R1100/month</div>
 </div>
 
-<div id="adminModal" class="modal"><div><h3>Admin — FORANEO (PTY) LTD</h3><input id="adminEmail" placeholder="Admin email"><input id="adminPhone" placeholder="Login number"><button onclick="adminLogin()">Login</button><p id="adminMsg" style="color:#0A5CFF"></p><div id="adminPanel" style="display:none"><input id="clientName" placeholder="Client name"><input id="clientSite" placeholder="Client website"><input id="clientPhone" placeholder="Client WhatsApp"><button onclick="addClient()">Add Client + Key</button><div id="clientList"></div></div><button style="background:#EAF2FF;color:#0A5CFF" onclick="closeModal('adminModal')">Close</button></div></div>
-<div id="bizModal" class="modal"><div><h3>My Business</h3><input id="bizName" placeholder="Business name"><input id="bizPhone" placeholder="WhatsApp"><input id="bizLocation" placeholder="Location"><textarea id="bizServices" rows="4" placeholder="Products / Services + Prices"></textarea><button onclick="saveBusiness()">Save Business</button><button style="background:#EAF2FF;color:#0A5CFF" onclick="closeModal('bizModal')">Close</button></div></div>
-<div id="embedModal" class="modal"><div><h3>Embed FORANEO_AI</h3><p style="font-size:13px;color:#5A7AB5">Copy, paste before &lt;/body&gt; in your website. R1100/mo</p><div id="embedCode" style="background:#0B2A5A;color:#fff;padding:12px;border-radius:12px;font-size:12px;white-space:pre-wrap"></div><button onclick="copyEmbed()">Copy Embed Code</button><button style="background:#EAF2FF;color:#0A5CFF" onclick="closeModal('embedModal')">Close</button></div></div>
+<div id="adminModal" class="modal"><div><img src="logo.png"><h3>Admin — FORANEO (PTY) LTD</h3><input id="adminEmail" placeholder="Admin email"><input id="adminPhone" placeholder="Login number"><button onclick="adminLogin()">Login</button><p id="adminMsg" style="color:#0A5CFF"></p><div id="adminPanel" style="display:none"><input id="clientName" placeholder="Client name"><input id="clientSite" placeholder="Client website"><input id="clientPhone" placeholder="Client WhatsApp"><button onclick="addClient()">Add Client + Key</button><div id="clientList"></div></div><button style="background:#EAF2FF;color:#0A5CFF" onclick="closeModal('adminModal')">Close</button></div></div>
+<div id="bizModal" class="modal"><div><img src="logo.png"><h3>My Business</h3><input id="bizName" placeholder="Business name"><input id="bizPhone" placeholder="WhatsApp"><input id="bizLocation" placeholder="Location"><textarea id="bizServices" rows="4" style="border-radius:18px" placeholder="Products / Services + Prices"></textarea><button onclick="saveBusiness()">Save Business</button><button style="background:#EAF2FF;color:#0A5CFF" onclick="closeModal('bizModal')">Close</button></div></div>
+<div id="embedModal" class="modal"><div><img src="logo.png"><h3>Embed FORANEO_AI</h3><p style="font-size:13px;color:#5A7AB5">Copy, paste before &lt;/body&gt; in your website. R1100/mo</p><div id="embedCode" style="background:#0A5CFF;color:#fff;padding:12px;border-radius:14px;font-size:12px;white-space:pre-wrap;text-align:left"></div><button onclick="copyEmbed()">Copy Embed Code</button><button style="background:#EAF2FF;color:#0A5CFF" onclick="closeModal('embedModal')">Close</button></div></div>
 
 <script>
 let chats = JSON.parse(localStorage.getItem('foraneo_chats') || '[]');
 let currentId = null;
 let typing = false;
 let userName = localStorage.getItem('foraneo_user_name') || 'You';
-
 function saveChats(){ localStorage.setItem('foraneo_chats', JSON.stringify(chats)); renderHist(); }
 function renderHist(){
   const h = document.getElementById('histList');
@@ -184,10 +185,18 @@ function renderMsg(who, text){
   const c = document.getElementById('chat');
   const row = document.createElement('div');
   row.className = 'row ' + (who === 'me' ? 'me' : 'ai');
-  // Avatar + Bubble
-  const avatar = document.createElement('div');
-  avatar.className = 'avatar';
-  avatar.innerText = who === 'me' ? '👤' : 'F';
+  // CIRCULAR AVATAR - FORANEO logo for AI, user pic for you
+  let avatar;
+  if(who === 'me'){
+    avatar = document.createElement('div');
+    avatar.className = 'avatar';
+    avatar.innerText = '👤';
+  } else {
+    avatar = document.createElement('img');
+    avatar.className = 'avatar';
+    avatar.src = 'logo.png';
+    avatar.alt = 'FORANEO_AI';
+  }
   const wrap = document.createElement('div');
   wrap.style.flex = '1'; wrap.style.display = 'flex'; wrap.style.flexDirection = 'column';
   if(who === 'me') wrap.style.alignItems = 'flex-end';
@@ -195,7 +204,7 @@ function renderMsg(who, text){
   name.className = 'name';
   name.innerText = who === 'me' ? userName : 'FORANEO_AI';
   const bubble = document.createElement('div');
-  bubble.className = 'bubble';
+  bubble.className = 'bubble msg-body';
   bubble.innerText = text;
   wrap.appendChild(name);
   wrap.appendChild(bubble);
@@ -203,8 +212,6 @@ function renderMsg(who, text){
   row.appendChild(wrap);
   c.appendChild(row);
   c.scrollTop = c.scrollHeight;
-  // Return bubble element for image/video/audio insert
-  row.querySelector('.bubble').classList.add('msg-body');
   return row;
 }
 function addMsg(who, text){
@@ -232,13 +239,10 @@ async function sendMsg(){
   const text = inp.value.trim();
   if(!text || typing) return;
   const low = text.toLowerCase();
-
   if(low.includes('my name is')){
     const n = text.replace(/my name is/gi,'').trim();
     if(n){ userName = n; localStorage.setItem('foraneo_user_name', n); }
   }
-
-  // PICTURE
   if(low.includes('make picture') || low.includes('make image') || low.includes('make logo') || low.includes('draw ')){
     inp.value = '';
     const p = text.replace(/make picture|make image|make logo|draw /gi, '').trim() || 'foraneo logo';
@@ -256,8 +260,6 @@ async function sendMsg(){
     }catch(e){ th.querySelector('.bubble').innerText = 'Picture error - try again. — forego'; }
     return;
   }
-
-  // VIDEO
   if(low.includes('make video') || low.includes('create video')){
     inp.value = '';
     const p = text.replace(/make video|create video/gi, '').trim() || 'foraneo promo';
@@ -274,8 +276,6 @@ async function sendMsg(){
     }catch(e){ th.querySelector('.bubble').innerText = 'Video error - try again. — forego'; }
     return;
   }
-
-  // BEAT
   if(low.includes('drill') || low.includes('amapiano') || low.includes('afrobeat') || low.includes('make beat') || low.includes('make music') || low.includes('trap beat') || low.includes('gqom')){
     inp.value = '';
     addMsg('me', text);
@@ -299,14 +299,11 @@ async function sendMsg(){
     }catch(e){ th.querySelector('.bubble').innerText = 'Beat error - try again.'; }
     return;
   }
-
   if(low.includes('piano')){
     inp.value = '';
     showPiano();
     return;
   }
-
-  // CHAT - FORANEO_AI brain
   addMsg('me', text);
   inp.value = '';
   typing = true;
