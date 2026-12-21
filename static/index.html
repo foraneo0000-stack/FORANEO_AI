@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FORANEO_AI</title>
+
+    <meta name="theme-color" content="#168bd2">
+    <meta name="description" content="FORANEO_AI - Your intelligent everyday assistant">
+
+    <link rel="manifest" href="/static/manifest.json">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="brand">
+            <img
+                src="/static/foraneo-logo.png"
+                alt="FORANEO NET Logo"
+                class="logo"
+            >
+            <h1>FORANEO_AI</h1>
+        </div>
+
+        <a href="/admin" class="admin-link">Admin</a>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <h2>Your World. Your Intelligence.</h2>
+
+            <p>
+                Learn, create, build, explore and grow with FORANEO_AI.
+            </p>
+
+            <div class="languages">
+                <span>New York English</span>
+                <span>Sepedi</span>
+                <span>Chinese</span>
+                <span>Spanish</span>
+            </div>
+        </section>
+
+        <section class="chat-card">
+
+            <div class="chat-heading">
+                <h2>Talk to FORANEO_AI</h2>
+                <p>Your intelligent everyday companion.</p>
+            </div>
+
+            <div id="chatMessages" class="chat-messages">
+                <div class="message assistant">
+                    Hello! I'm FORANEO_AI. What are we working on today?
+                </div>
+            </div>
+
+            <div class="suggestions">
+                <button onclick="sendSuggestion('Help me with my schoolwork')">
+                    Schoolwork
+                </button>
+
+                <button onclick="sendSuggestion('Teach me a language')">
+                    Learn languages
+                </button>
+
+                <button onclick="sendSuggestion('Help me with business ideas')">
+                    Business
+                </button>
+
+                <button onclick="sendSuggestion('Help me create original music')">
+                    Music
+                </button>
+            </div>
+
+            <form id="chatForm" class="chat-form">
+                <input
+                    type="text"
+                    id="messageInput"
+                    placeholder="Message FORANEO_AI..."
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit" id="sendButton">
+                    Send
+                </button>
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>FORANEO_AI — Modern Life, Intelligent Possibilities.</p>
+    </footer>
+
+    <script src="/static/app.js"></script>
+
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", function () {
+                navigator.serviceWorker.register("/static/sw.js");
+            });
+        }
+    </script>
+
+</body>
+</html>
