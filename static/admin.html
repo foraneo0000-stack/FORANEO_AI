@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>FORANEO_AI Admin Dashboard</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="brand">
+            <img
+                src="/static/foraneo-logo.png"
+                alt="FORANEO Logo"
+                class="logo"
+            >
+
+            <h1>FORANEO_AI ADMIN</h1>
+        </div>
+
+        <a href="/" class="admin-link">Main Website</a>
+    </header>
+
+    <main class="container">
+
+        <section class="chat-card">
+
+            <div id="loginPanel">
+
+                <h2>Owner Login</h2>
+
+                <p>
+                    Sign in using your authorised Google account
+                    to manage FORANEO_AI.
+                </p>
+
+                <a href="/auth/google" class="admin-link">
+                    Sign in with Google
+                </a>
+
+            </div>
+
+            <div id="dashboard" style="display:none;">
+
+                <h2>Customer Management</h2>
+
+                <p>
+                    Create customers, view their access keys,
+                    and pause or reactivate their accounts.
+                </p>
+
+                <div class="field">
+                    <label for="name">Customer name</label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter customer name"
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="email">Customer email</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter customer email"
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="price">Monthly price</label>
+
+                    <input
+                        type="text"
+                        id="price"
+                        placeholder="Enter price or leave blank"
+                    >
+                </div>
+
+                <button id="add" type="button">
+                    Create Customer
+                </button>
+
+                <div id="keyResult" class="notice"></div>
+
+                <hr>
+
+                <h3>Registered Customers</h3>
+
+                <div id="customers">
+                    Loading customers...
+                </div>
+
+                <button id="logout" type="button">
+                    Log Out
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="/static/admin.js"></script>
+
+</body>
+
+</html>
