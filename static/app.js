@@ -1,8 +1,8 @@
 
 const form = document.querySelector("#chatForm");
-const input = document.querySelector("#message");
-const messages = document.querySelector("#messages");
-const send = document.querySelector("#send");
+const input = document.querySelector("#messageInput");
+const messages = document.querySelector("#chatMessages");
+const send = document.querySelector("#sendButton");
 
 function addMessage(text, role) {
     const message = document.createElement("div");
@@ -27,8 +27,8 @@ async function askForaneo(text) {
     send.disabled = true;
 
     const waiting = addMessage(
-        "Taking a moment to think...",
-        "bot"
+        "FORANEO_AI is thinking...",
+        "assistant"
     );
 
     try {
@@ -44,14 +44,16 @@ async function askForaneo(text) {
 
         const data = await response.json();
 
-        waiting.textContent =
-            data.reply ||
-            data.error ||
-            "I could not complete that answer.";
+        if (!response.ok) {
+            throw new Error(data.error || "AI connection failed.");
+        }
+
+        waiting.textContent = data.reply ||
+            "I couldn't generate an answer.";
 
     } catch (error) {
-        waiting.textContent =
-            "Connection issue. Check that FORANEO_AI is online.";
+        waiting.textContent = error.message ||
+            "Connection issue. Please try again.";
 
     } finally {
         send.disabled = false;
@@ -59,20 +61,13 @@ async function askForaneo(text) {
     }
 }
 
+function sendSuggestion(text) {
+    askForaneo(text);
+}
+
 form.addEventListener("submit", function(event) {
     event.preventDefault();
     askForaneo(input.value);
 });
 
-document.querySelectorAll("[data-prompt]").forEach(button => {
-    button.addEventListener("click", function() {
-        askForaneo(button.dataset.prompt);
-    });
-});
-
-input.addEventListener("keydown", function(event) {
-    if (event.key === "Enter" && !event.shiftKey) {
-        event.preventDefault();
-        form.requestSubmit();
-    }
-});
+window.sendSuggestion = sendSuggestion;
